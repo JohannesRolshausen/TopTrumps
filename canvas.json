@@ -1,0 +1,48 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Option 1 · Late Night Deal",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Retro.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Option 2 · Family Game Night, 1979",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Holiday.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 7700,
+      "title": "Option 3 · Paperclip Christmas",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "AI Doom Quartett · Landing page, three options",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

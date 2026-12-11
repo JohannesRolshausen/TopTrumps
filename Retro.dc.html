@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Doom Quartett · Family Game Night, 1979</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EBD9}a{color:#A8331B}a:hover{color:#2B1B12}
+.mono{font-family:'Space Mono',ui-monospace,monospace}.soft{font-variation-settings:"SOFT" 100,"WONK" 1}
+.btn{transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #2B1B12!important}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2B1B12!important}.seg{transition:background .2s}.seg:hover{background:rgba(43,27,18,.14)}
+.spin{animation:spin 120s linear infinite}@keyframes spin{to{rotate:360deg}}.wob{animation:wob 3.2s ease-in-out infinite}@keyframes wob{0%,100%{rotate:-9deg}50%{rotate:6deg}}
+.deal{animation:deal 1s cubic-bezier(.2,.9,.25,1.15) both}@keyframes deal{from{opacity:0;transform:translateY(200px) rotate(0deg) scale(.85)}}
+.hc img{transition:translate .35s cubic-bezier(.3,1.5,.5,1),scale .35s}.hc:hover{z-index:20!important}.hc:hover img{translate:0 -34px;scale:1.07}
+.band{animation:band 45s linear infinite}@keyframes band{to{transform:translateX(-50%)}}
+.gc{display:block;text-decoration:none;transition:rotate .4s cubic-bezier(.3,1.6,.5,1),translate .4s cubic-bezier(.3,1.6,.5,1)}.gc img{display:block;width:100%;height:auto;border-radius:4.4%/2.9%;box-shadow:4px 6px 0 rgba(43,27,18,.85)}.gc:hover{rotate:0deg!important;translate:0 -10px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(43,27,18,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;animation:fade .25s ease both}@keyframes fade{from{opacity:0}}
+.sheet{animation:up .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes up{from{opacity:0;transform:translateY(50px) rotate(-2deg) scale(.95)}}.grow{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{width:0}}
+.flip{transform-style:preserve-3d;animation-duration:1.15s;animation-timing-function:cubic-bezier(.2,.75,.25,1);animation-fill-mode:both}.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4.4%/2.9%}
+@keyframes flipA{0%{transform:translateY(70vh) rotate(-24deg) rotateY(180deg)}55%{transform:translateY(0) rotate(3deg) rotateY(180deg)}100%{transform:none}}@keyframes flipB{0%{transform:translateY(70vh) rotate(24deg) rotateY(180deg)}55%{transform:translateY(0) rotate(-3deg) rotateY(180deg)}100%{transform:none}}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}.plus{transition:rotate .3s}details[open]>summary .plus{rotate:45deg}
+.tile{transition:translate .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}.tile:hover{translate:-3px -3px;box-shadow:8px 8px 0 #2B1B12!important}
+.hl{animation:hl 5s ease infinite}@keyframes hl{0%,8%{opacity:0}16%,92%{opacity:1}100%{opacity:0}}.lose{animation:lose 5s ease infinite}@keyframes lose{0%,38%,100%{opacity:1}48%,90%{opacity:.45}}
+.stamp{animation:stamp 5s cubic-bezier(.2,1.6,.4,1) infinite}@keyframes stamp{0%,46%{opacity:0;scale:2.4}54%,90%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+.cut{animation:cut 8s linear infinite}@keyframes cut{from{left:-30px}to{left:100%}}.spinner .arrow{transition:rotate 1.1s cubic-bezier(.2,.9,.2,1)}.spinner:hover .arrow{rotate:610deg}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 30%}.pop{animation:pop linear both;animation-timeline:view();animation-range:entry 20% cover 35%}.dr1{animation:dr1 linear both;animation-timeline:view()}}
+@keyframes rv{from{opacity:0;transform:translateY(60px)}}@keyframes pop{from{opacity:0;scale:.5;translate:0 40px}}@keyframes dr1{from{translate:0 60px}to{translate:0 -60px}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div data-page-root="" class="{{ rootClass }}" style="background: #F4EBD9; color: #2B1B12; font-family: 'Fraunces', Georgia, serif; min-height: 100vh; position: relative; overflow-x: clip">
+
+<header style="max-width: 1320px; margin: 0 auto; padding: 22px 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; position: relative; z-index: 5">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2B1B12">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 10px; border: 2.5px solid #2B1B12; overflow: clip; display: flex; flex-direction: column; box-sizing: border-box; rotate: -6deg"><span style="flex: 1; background: #F2A93B"></span><span style="flex: 1; background: #E8601C"></span><span style="flex: 1; background: #C8372D"></span><span style="flex: 1; background: #5A3420"></span></span>
+<span class="soft" style="font-size: 22px; font-weight: 900; letter-spacing: -.01em">AI Doom Quartett</span>
+</a>
+<nav class="mono" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14px; font-weight: 700; align-items: center">
+<a href="#cards" style="color: #2B1B12; text-decoration: none">Cards</a>
+<a href="#play" style="color: #2B1B12; text-decoration: none">How to play</a>
+<a href="#faq" style="color: #2B1B12; text-decoration: none">FAQ</a>
+<a href="#get" class="btn" style="color: #2B1B12; background: #F2A93B; padding: 10px 16px; border: 2.5px solid #2B1B12; border-radius: 12px; box-shadow: 3px 3px 0 #2B1B12; text-decoration: none">Get the deck</a>
+</nav>
+</header>
+
+<section id="top" style="position: relative; padding: 24px 24px 48px; overflow: clip; text-align: center">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 58%; width: 2800px; height: 2800px; margin: -1400px 0 0 -1400px; pointer-events: none">
+<div class="spin" style="width: 100%; height: 100%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #F4EBD9 0deg 6deg, #EEDCBB 6deg 12deg)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; top: 60%; height: 88px; rotate: -5deg; display: flex; flex-direction: column; pointer-events: none; transform: translateX(calc(var(--sy, 0) * -.5px))"><span style="flex: 1; background: #F2A93B"></span><span style="flex: 1; background: #E8601C"></span><span style="flex: 1; background: #C8372D"></span><span style="flex: 1; background: #5A3420"></span></div>
+
+<div style="position: relative; max-width: 1100px; margin: 0 auto; transform: translateY(calc(var(--sy, 0) * -.06px))">
+<p class="mono" style="display: inline-block; margin: 0; padding: 8px 18px; border: 2.5px solid #2B1B12; border-radius: 999px; background: #FBF5E9; font-size: 13px; font-weight: 700; letter-spacing: .1em; rotate: -2deg; box-shadow: 3px 3px 0 #2B1B12">NEW FOR THE HOLIDAYS · 32 REAL WARNINGS</p>
+<h1 class="soft" style="margin: 24px 0 0; font-size: clamp(72px, 11vw, 164px); line-height: .86; font-weight: 900; letter-spacing: -.035em">AI Doom<br><span style="font-style: italic; font-weight: 700; color: #C8372D">Quartett</span></h1>
+<p style="margin: 26px auto 0; max-width: 720px; font-size: 23px; line-height: 1.45; color: #3D2A1E">The family card game where the highest number wins, played with 32 real warnings about AI. From a Victorian novelist in 1863 to the AIs themselves.</p>
+<p class="mono" style="margin: 10px auto 0; font-size: 12.5px; color: #6B5443">Quartett (German): the card game where you compare stats and the highest one wins.</p>
+</div>
+
+<div style="position: relative; width: min(1060px, 100%); aspect-ratio: 1060 / 430; margin: 30px auto 0">
+<a href="#E2" class="hc deal" onClick="{{ op.E2 }}" aria-label="Open card E2, Yuval Noah Harari" style="position: absolute; left: 3.8%; top: 17%; width: 18.9%; z-index: 1; transform-origin: 50% 130%; transform: rotate(-21deg); animation-delay: .05s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 6px)); transition: transform .5s ease-out"><img src="./assets/56c698c5d526e7a612c3b46ff8e9e7e6.webp" alt="Card E2: Yuval Noah Harari" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#B3" class="hc deal" onClick="{{ op.B3 }}" aria-label="Open card B3, Demis Hassabis" style="position: absolute; left: 16%; top: 9.8%; width: 18.9%; z-index: 2; transform-origin: 50% 130%; transform: rotate(-14deg); animation-delay: .12s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px)); transition: transform .5s ease-out"><img src="./assets/4d4bf4e6447538d553814935dd9c939a.webp" alt="Card B3: Demis Hassabis" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#A2" class="hc deal" onClick="{{ op.A2 }}" aria-label="Open card A2, Yoshua Bengio" style="position: absolute; left: 28.3%; top: 5.7%; width: 18.9%; z-index: 3; transform-origin: 50% 130%; transform: rotate(-7deg); animation-delay: .19s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 14px)); transition: transform .5s ease-out"><img src="./assets/9072bbe59b796ab0bb4661c496f82419.webp" alt="Card A2: Yoshua Bengio" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#G3" class="hc deal" onClick="{{ op.G3 }}" aria-label="Open card G3, Doomsday Clock" style="position: absolute; left: 77.4%; top: 17%; width: 18.9%; z-index: 4; transform-origin: 50% 130%; transform: rotate(21deg); animation-delay: .47s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 6px)); transition: transform .5s ease-out"><img src="./assets/332263395aa654139ba99a6668690e1a.webp" alt="Card G3: Doomsday Clock" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#C1" class="hc deal" onClick="{{ op.C1 }}" aria-label="Open card C1, Donald Trump" style="position: absolute; left: 65.1%; top: 9.8%; width: 18.9%; z-index: 5; transform-origin: 50% 130%; transform: rotate(14deg); animation-delay: .4s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px)); transition: transform .5s ease-out"><img src="./assets/dcce524131a284f99eb1adc84608071a.webp" alt="Card C1: Donald Trump" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#H1" class="hc deal" onClick="{{ op.H1 }}" aria-label="Open card H1, Claude (Opus 4)" style="position: absolute; left: 52.8%; top: 5.7%; width: 18.9%; z-index: 6; transform-origin: 50% 130%; transform: rotate(7deg); animation-delay: .33s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 14px)); transition: transform .5s ease-out"><img src="./assets/9f3839758d922b224c6fe2a44925316e.webp" alt="Card H1: Claude (Opus 4)" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 5px 7px 0 rgba(43,27,18,.85)"></span></a>
+<a href="#F4" class="hc deal" onClick="{{ op.F4 }}" aria-label="Open card F4, Pope Leo XIV" style="position: absolute; left: 40.6%; top: 4.3%; width: 18.9%; z-index: 7; transform-origin: 50% 130%; animation-delay: .26s"><span style="display: block; transform: translate(calc(var(--mx, 0) * 26px), calc(var(--my, 0) * 18px)); transition: transform .5s ease-out"><img src="./assets/7a655f27721a1a4a2390de89d285188d.webp" alt="Card F4: Pope Leo XIV" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 6px 9px 0 rgba(43,27,18,.9)"></span></a>
+
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" aria-label="Printed deck, 3.99 dollars plus shipping and sales tax" class="wob" style="position: absolute; right: -1%; top: 48%; width: 16.5%; aspect-ratio: 1 / 1; z-index: 30; display: block; text-decoration: none">
+<svg viewBox="0 0 200 200" aria-hidden="true" style="width: 100%; height: 100%; display: block; overflow: visible">
+<polygon points="100.0,2.0 114.6,17.3 133.5,7.9 142.0,27.3 163.0,24.9 164.3,46.0 184.9,51.0 178.9,71.3 196.5,83.0 184.0,100.0 196.5,117.0 178.9,128.7 184.9,149.0 164.3,154.0 163.0,175.1 142.0,172.7 133.5,192.1 114.6,182.7 100.0,198.0 85.4,182.7 66.5,192.1 58.0,172.7 37.0,175.1 35.7,154.0 15.1,149.0 21.1,128.7 3.5,117.0 16.0,100.0 3.5,83.0 21.1,71.3 15.1,51.0 35.7,46.0 37.0,24.9 58.0,27.3 66.5,7.9 85.4,17.3" style="fill: #F2A93B; stroke: #2B1B12; stroke-width: 3.5; stroke-linejoin: round"></polygon>
+<text x="100" y="70" style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; fill: #2B1B12; text-anchor: middle; letter-spacing: 3px">ONLY</text>
+<text x="100" y="121" style="font-family: 'Fraunces', serif; font-size: 50px; font-weight: 900; fill: #A8331B; text-anchor: middle">$3.99</text>
+<text x="100" y="146" style="font-family: 'Space Mono', monospace; font-size: 11.5px; font-weight: 700; fill: #2B1B12; text-anchor: middle">+ SHIPPING &amp;</text>
+<text x="100" y="161" style="font-family: 'Space Mono', monospace; font-size: 11.5px; font-weight: 700; fill: #2B1B12; text-anchor: middle">SALES TAX</text>
+</svg>
+</a>
+</div>
+
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 26px">
+<div role="group" aria-label="Download free PDF" class="mono" style="display: flex; align-items: stretch; background: #E8601C; color: #2B1B12; border: 2.5px solid #2B1B12; border-radius: 14px; overflow: clip; min-height: 60px; box-shadow: 4px 4px 0 #2B1B12">
+<span style="display: flex; align-items: center; gap: 10px; padding: 0 16px 0 18px; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download free PDF</span>
+<a href="#pdf-a4" class="seg" style="display: flex; align-items: center; padding: 0 16px; color: #2B1B12; text-decoration: none; font-weight: 700; font-size: 14px; border-left: 2.5px solid #2B1B12; background: #F2A93B">A4</a>
+<a href="#pdf-letter" class="seg" style="display: flex; align-items: center; padding: 0 18px 0 16px; color: #2B1B12; text-decoration: none; font-weight: 700; font-size: 14px; border-left: 2.5px solid #2B1B12; background: #F2A93B">US Letter</a>
+</div>
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" class="btn mono" style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 14px; box-shadow: 4px 4px 0 #2B1B12; color: #2B1B12; text-decoration: none; min-height: 60px; box-sizing: border-box; text-align: left">
+<span style="font-size: 15px; font-weight: 700">Order printed deck · <span style="color: #A8331B">$3.99</span></span>
+<span style="font-size: 11.5px; color: #6B5443">via The Game Crafter · plus shipping &amp; sales tax</span>
+</a>
+</div>
+<button type="button" class="mono spinner" onClick="{{ draw }}" style="position: relative; margin-top: 20px; background: none; border: 0; color: #2B1B12; font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 12px; padding: 6px 8px; cursor: pointer; min-height: 52px">
+<span aria-hidden="true" style="position: relative; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #2B1B12; box-sizing: border-box; background: conic-gradient(#FF6F5E 0 45deg, #FFB648 45deg 90deg, #9BE36A 90deg 135deg, #59C6F5 135deg 180deg, #C99BEF 180deg 225deg, #FF85BD 225deg 270deg, #EDE36A 270deg 315deg, #46DCD6 315deg 360deg)"><svg class="arrow" viewBox="0 0 40 40" style="position: absolute; inset: -2.5px; width: 40px; height: 40px"><path d="M20 20 L20 6" style="stroke: #2B1B12; stroke-width: 3; stroke-linecap: round"></path><path d="M15.5 10 L20 4.5 L24.5 10 Z" style="fill: #2B1B12"></path><circle cx="20" cy="20" r="3.5" style="fill: #2B1B12"></circle></svg></span>
+<span style="border-bottom: 2.5px solid #2B1B12; padding-bottom: 2px">Draw a random card</span>
+</button>
+<div class="mono" style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; font-size: 12px; color: #3D2A1E">
+<span style="border: 1.5px dashed #6B5443; border-radius: 8px; padding: 6px 10px; background: #FBF5E9">36 cards</span><span style="border: 1.5px dashed #6B5443; border-radius: 8px; padding: 6px 10px; background: #FBF5E9">Ages 8 to extinction</span><span style="border: 1.5px dashed #6B5443; border-radius: 8px; padding: 6px 10px; background: #FBF5E9">Playing time: until dessert</span><span style="border: 1.5px dashed #6B5443; border-radius: 8px; padding: 6px 10px; background: #FBF5E9">No batteries required</span>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: relative; z-index: 2; rotate: -1.5deg; margin: 0 -40px; background: #2B1B12; color: #F4EBD9; border-top: 7px solid #F2A93B; border-bottom: 7px solid #E8601C; overflow: clip; padding: 16px 0">
+<div class="band mono" style="display: flex; width: max-content; white-space: nowrap; font-size: 15px; font-weight: 700; letter-spacing: .12em">
+<span style="padding-right: 48px">★ 32 REAL QUOTES ★ 8 GROUPS ★ 1863 TO 2026 ★ HIGHEST NUMBER WINS ★ EARLIEST YEAR WINS ★ NO BATTERIES REQUIRED ★ AGES 8 TO EXTINCTION</span><span style="padding-right: 48px">★ 32 REAL QUOTES ★ 8 GROUPS ★ 1863 TO 2026 ★ HIGHEST NUMBER WINS ★ EARLIEST YEAR WINS ★ NO BATTERIES REQUIRED ★ AGES 8 TO EXTINCTION</span>
+</div>
+</div>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 90px 48px 70px; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center">
+<div class="rv" style="flex: 1 1 460px; min-width: 0">
+<p class="mono" style="margin: 0 0 20px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A8331B">For the AI safety person in the family</p>
+<h2 class="soft" style="margin: 0; font-size: clamp(46px, 5.4vw, 80px); line-height: .98; font-weight: 900; letter-spacing: -.02em">Can’t explain short timelines to your family?</h2>
+<p style="margin: 26px 0 0; font-size: 21px; line-height: 1.55; color: #3D2A1E; max-width: 560px">Let the cards do it. Each one holds a real quote, a short bio and a source. It is hard to roll your eyes at a Nobel laureate, the Pope and the CEO of OpenAI all at once.</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="pop" style="align-self: flex-start; max-width: 340px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 22px 22px 22px 6px; padding: 13px 18px; font-size: 19px; box-shadow: 4px 4px 0 #2B1B12">So what is it you do again?</div>
+<div class="pop" style="align-self: flex-end; max-width: 360px; background: #F2A93B; border: 2.5px solid #2B1B12; border-radius: 22px 22px 6px 22px; padding: 13px 18px; font-size: 19px; box-shadow: 4px 4px 0 #2B1B12">I try to make sure AI doesn’t go badly.</div>
+<div class="pop" style="align-self: flex-start; max-width: 340px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 22px 22px 22px 6px; padding: 13px 18px; font-size: 19px; box-shadow: 4px 4px 0 #2B1B12">Like in the movies?</div>
+<div class="pop" style="align-self: flex-end; max-width: 360px; background: #E8601C; border: 2.5px solid #2B1B12; border-radius: 22px 22px 6px 22px; padding: 13px 18px; font-size: 19px; font-weight: 600; box-shadow: 4px 4px 0 #2B1B12">Here. Pick a card.</div>
+<div class="pop" style="position: relative; height: 290px; margin-top: 18px">
+<a href="#B1" class="gc" onClick="{{ op.B1 }}" style="position: absolute; left: calc(50% - 215px); top: 26px; width: 160px; rotate: -11deg"><img src="./assets/ae2ea88a33500509ae43d2514b500680.webp" alt="Card B1: Sam Altman" width="720" height="1120"></a>
+<a href="#H2" class="gc" onClick="{{ op.H2 }}" style="position: absolute; left: calc(50% + 55px); top: 26px; width: 160px; rotate: 11deg"><img src="./assets/b6dab707298f6c8cf531f1af26f4569a.webp" alt="Card H2: GPT-4" width="720" height="1120"></a>
+<a href="#D4" class="gc" onClick="{{ op.D4 }}" style="position: absolute; left: calc(50% - 80px); top: 0; width: 160px; rotate: 0deg; z-index: 2"><img src="./assets/308bcb5a1c680c75c03c7c857449940c.webp" alt="Card D4: Eliezer Yudkowsky" width="720" height="1120"></a>
+</div>
+</div>
+</section>
+
+<section id="cards" style="position: relative; padding: 80px 48px 60px; border-top: 2.5px solid #2B1B12; border-bottom: 2.5px solid #2B1B12; background-color: #F7EEDC; background-image: repeating-linear-gradient(0deg, rgba(200,55,45,.07) 0 22px, transparent 22px 44px), repeating-linear-gradient(90deg, rgba(200,55,45,.07) 0 22px, transparent 22px 44px)">
+<div style="max-width: 1224px; margin: 0 auto">
+<div style="text-align: center">
+<p class="mono" style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A8331B">The deck</p>
+<h2 class="soft rv" style="margin: 0; font-size: clamp(50px, 6.4vw, 96px); line-height: .95; font-weight: 900; letter-spacing: -.02em">All 32 cards, on the table</h2>
+<p style="margin: 20px auto 0; max-width: 760px; font-size: 20px; line-height: 1.55; color: #3D2A1E">Eight groups of four. Click a card for its source, the reasoning behind every number and the photo credit. Every card has its own link to share.</p>
+</div>
+<nav aria-label="Card groups" class="mono" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8"><a href="{{ g.anchor }}" class="btn" style="color: #2B1B12; background: #FBF5E9; border: 2px solid #2B1B12; border-radius: 999px; padding: 0 14px 0 6px; min-height: 44px; box-sizing: border-box; text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; gap: 9px; align-items: center; box-shadow: 2px 2px 0 #2B1B12"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{ g.color }}; border: 2px solid #2B1B12; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">{{ g.id }}</span>{{ g.name }}</a></sc-for>
+</nav>
+<sc-if value="{{ notLoaded }}" hint-placeholder-val="{{ false }}"><p class="mono" style="margin: 40px 0 0; text-align: center; color: #6B5443">Shuffling the deck…</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 36px 56px; margin-top: 46px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+<div id="{{ g.gid }}" class="rv" style="flex: 1 1 520px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px">
+<span class="soft" style="width: 52px; height: 52px; flex: 0 0 auto; border-radius: 14px; background: {{ g.color }}; border: 2.5px solid #2B1B12; box-shadow: 3px 3px 0 #2B1B12; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; box-sizing: border-box">{{ g.id }}</span>
+<span class="mono" style="font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">{{ g.name }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="4"><a href="{{ c.href }}" class="gc" onClick="{{ c.open }}" style="flex: 1 1 116px; min-width: 0; {{ c.tilt }}"><img src="{{ c.img }}" alt="Card {{ c.code }}: {{ c.name }}" loading="lazy" width="720" height="1120"><span class="mono" style="display: block; margin-top: 12px; font-size: 11.5px; line-height: 1.4; color: #2B1B12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>{{ c.code }}</b> {{ c.name }}</span></a></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="get" style="padding: 84px 48px 76px; position: relative">
+<div style="max-width: 1224px; margin: 0 auto">
+<div style="text-align: center">
+<h2 class="soft rv" style="margin: 0; font-size: clamp(60px, 8vw, 120px); line-height: .9; font-weight: 900; letter-spacing: -.03em">Still no <span style="font-style: italic; color: #C8372D">present?</span></h2>
+<p style="margin: 20px auto 0; max-width: 560px; font-size: 21px; line-height: 1.5; color: #3D2A1E">Two ways to put AI risk under the tree. Clip one.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 48px; align-items: stretch">
+<article style="flex: 1 1 480px; min-width: 0; background: #FBF5E9; border: 3px dashed #2B1B12; border-radius: 20px; padding: 36px 36px 32px; box-sizing: border-box; position: relative">
+<svg class="cut" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; top: -15px; fill: #FBF5E9; stroke: #2B1B12; stroke-width: 1.8; stroke-linecap: round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M20 4 8.1 15.9"></path><path d="M14.5 14.5 20 20"></path><path d="M8.1 8.1 12 12"></path></svg>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div><span class="mono" style="font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #6B5443">COUPON NO. 1</span><h3 class="soft" style="margin: 6px 0 0; font-size: 40px; line-height: 1; font-weight: 900">Print &amp; play</h3></div>
+<span class="soft" style="font-size: 50px; line-height: .9; font-weight: 900; color: #A8331B; rotate: 6deg">FREE</span>
+</div>
+<ol class="mono" style="margin: 26px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; color: #3D2A1E">
+<li style="display: flex; gap: 14px"><b style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #E8601C; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #2B1B12">1</b><span>Download the PDF in A4 or US Letter.</span></li>
+<li style="display: flex; gap: 14px"><b style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #E8601C; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #2B1B12">2</b><span>Print the 4 sheets on card stock, 160 to 250 g/m² (about 60 to 90 lb cover).</span></li>
+<li style="display: flex; gap: 14px"><b style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #E8601C; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #2B1B12">3</b><span>Backs are optional. Print them on the reverse and flip on the long edge, or skip them.</span></li>
+<li style="display: flex; gap: 14px"><b style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #E8601C; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #2B1B12">4</b><span>Cut along the marks. 32 game cards plus title, rules, sources and “What can I do?”.</span></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
+<a href="#pdf-a4" class="btn mono" style="background: #E8601C; color: #2B1B12; border: 2.5px solid #2B1B12; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; font-weight: 700; font-size: 14px; padding: 0 18px; min-height: 50px; border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box">Download A4</a>
+<a href="#pdf-letter" class="btn mono" style="background: #FBF5E9; color: #2B1B12; border: 2.5px solid #2B1B12; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; font-weight: 700; font-size: 14px; padding: 0 18px; min-height: 50px; border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box">Download US Letter</a>
+</div>
+</article>
+<article style="flex: 1 1 480px; min-width: 0; background: #F2A93B; border: 3px dashed #2B1B12; border-radius: 20px; padding: 36px 36px 32px; box-sizing: border-box; position: relative">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div><span class="mono" style="font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #3D2A1E">COUPON NO. 2</span><h3 class="soft" style="margin: 6px 0 0; font-size: 40px; line-height: 1; font-weight: 900">Printed deck</h3></div>
+<div style="text-align: right"><div class="soft" style="font-size: 54px; line-height: .9; font-weight: 900; color: #2B1B12">$3.99</div><div class="mono" style="font-size: 11.5px; font-weight: 700; margin-top: 6px">plus shipping &amp; sales tax</div></div>
+</div>
+<p style="margin: 26px 0 0; font-size: 19px; line-height: 1.55; color: #2B1B12">Printed on demand by The Game Crafter in Madison, Wisconsin, and shipped from the US. Delivery times vary, especially in December, so it may not arrive before Christmas. The PDF always does.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; align-items: center">
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" class="btn mono" style="background: #2B1B12; color: #F4EBD9; border: 2.5px solid #2B1B12; box-shadow: 4px 4px 0 #FBF5E9; text-decoration: none; font-weight: 700; font-size: 14px; padding: 0 20px; min-height: 50px; border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box">Order at The Game Crafter<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<p class="mono" style="margin: 22px 0 0; font-size: 11.5px; line-height: 1.6; color: #3D2A1E">Valid while The Game Crafter keeps printing. No cash value. Doom not included, sadly.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="play" style="padding: 84px 48px; background: #24665E; color: #F4EBD9; border-top: 2.5px solid #2B1B12; border-bottom: 2.5px solid #2B1B12">
+<div style="max-width: 1224px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="mono" style="margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F2A93B">How to play</p>
+<h2 class="soft rv" style="margin: 0; font-size: clamp(44px, 5vw, 74px); line-height: .98; font-weight: 900; letter-spacing: -.02em">The rules fit on a napkin.</h2>
+<ol style="list-style: none; padding: 0; margin: 34px 0 0; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.45">
+<li style="display: flex; gap: 16px"><span class="mono" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #F2A93B; color: #2B1B12; border: 2px solid #2B1B12; box-sizing: border-box; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><span>Shuffle and deal all cards face down. Hold your pile so you only see your top card.</span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #F2A93B; color: #2B1B12; border: 2px solid #2B1B12; box-sizing: border-box; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><span>The starting player picks a value on their card and reads it out. “Year, 1951!”</span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #F2A93B; color: #2B1B12; border: 2px solid #2B1B12; box-sizing: border-box; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><span>Everyone compares the same value. The highest number wins all top cards and picks next.</span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #F2A93B; color: #2B1B12; border: 2px solid #2B1B12; box-sizing: border-box; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><span>Year is the exception: the earliest year wins, because they warned first. A “?” loses against any number, and so does “no Wikipedia page yet”.</span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #F2A93B; color: #2B1B12; border: 2px solid #2B1B12; box-sizing: border-box; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">5</span><span>A tie sends the cards to the middle. The next winner takes them too. Whoever ends up with every card wins.</span></li>
+</ol>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: center; gap: 18px; align-items: flex-end">
+<figure style="margin: 0; flex: 0 1 160px; min-width: 0; text-align: center">
+<a href="#D2" class="lose" onClick="{{ op.D2 }}" style="position: relative; display: block; rotate: -6deg"><img src="./assets/b29f75e077ea2e9f03887930dd0cadd6.webp" alt="Card D2: Norbert Wiener, year 1960" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 4px 6px 0 #17423C"><span class="hl" style="position: absolute; left: 5.6%; right: 5.6%; top: 89.8%; height: 3%; border-radius: 3px; box-shadow: 0 0 0 2px #59C6F5"></span></a>
+<figcaption class="mono" style="margin-top: 16px; font-size: 13px">Year <b>1960</b></figcaption>
+</figure>
+<figure style="margin: 0; flex: 0 1 160px; min-width: 0; text-align: center">
+<a href="#A3" class="lose" onClick="{{ op.A3 }}" style="position: relative; display: block; rotate: 4deg"><img src="./assets/6487f61ba7a6d7b773af0acb17263c7e.webp" alt="Card A3: Alan Turing, year 1951" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 4px 6px 0 #17423C"><span class="hl" style="position: absolute; left: 5.6%; right: 5.6%; top: 89.8%; height: 3%; border-radius: 3px; box-shadow: 0 0 0 2px #FF6F5E"></span></a>
+<figcaption class="mono" style="margin-top: 16px; font-size: 13px">Year <b>1951</b></figcaption>
+</figure>
+<figure style="margin: 0; flex: 0 1 196px; min-width: 0; text-align: center">
+<a href="#D1" onClick="{{ op.D1 }}" style="position: relative; display: block; rotate: -2deg"><img src="./assets/2860a06847efcab678931dae13e57cc9.webp" alt="Card D1: Samuel Butler, year 1863" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 6px 8px 0 #17423C"><span class="hl" style="position: absolute; left: 5.6%; right: 5.6%; top: 89.8%; height: 3%; border-radius: 3px; box-shadow: 0 0 0 2.5px #F2A93B, 0 0 20px #F2A93B"></span><span class="stamp mono" style="position: absolute; left: 10%; right: 10%; top: 34%; padding: 8px 0; border: 3px solid #2B1B12; border-radius: 10px; color: #2B1B12; background: #F2A93B; font-size: 16px; font-weight: 700; letter-spacing: .1em; rotate: -12deg">EARLIEST!</span></a>
+<figcaption class="mono" style="margin-top: 16px; font-size: 13px; color: #F2A93B">Year <b>1863</b> · takes all three</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="act" style="padding: 84px 48px">
+<div style="max-width: 1224px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<div><p class="mono" style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A8331B">Your move</p><h2 class="soft rv" style="margin: 0; font-size: clamp(44px, 5vw, 74px); line-height: .98; font-weight: 900; letter-spacing: -.02em">What can I do?</h2></div>
+<p style="flex: 0 1 420px; margin: 0; font-size: 19px; line-height: 1.55; color: #3D2A1E">For the cousin who suddenly has questions. Or for you.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 44px">
+<a href="https://bluedot.org" target="_blank" rel="noopener" class="tile" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 18px; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; color: #2B1B12; box-sizing: border-box"><span class="mono" style="width: 34px; height: 34px; border-radius: 50%; background: #FF6F5E; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">1</span><span class="soft" style="font-size: 24px; line-height: 1.1; font-weight: 800">Take a free course</span><span style="font-size: 16px; line-height: 1.5; color: #3D2A1E">BlueDot Impact runs free online courses on AI safety, starting with a short one for beginners.</span><span class="mono" style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #A8331B">bluedot.org ↗</span></a>
+<a href="https://ai-2027.com" target="_blank" rel="noopener" class="tile" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 18px; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; color: #2B1B12; box-sizing: border-box"><span class="mono" style="width: 34px; height: 34px; border-radius: 50%; background: #FFB648; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">2</span><span class="soft" style="font-size: 24px; line-height: 1.1; font-weight: 800">See what short timelines look like</span><span style="font-size: 16px; line-height: 1.5; color: #3D2A1E">AI 2027 tells the next few years as a month-by-month story.</span><span class="mono" style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #A8331B">ai-2027.com ↗</span></a>
+<a href="https://ifanyonebuildsit.com" target="_blank" rel="noopener" class="tile" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 18px; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; color: #2B1B12; box-sizing: border-box"><span class="mono" style="width: 34px; height: 34px; border-radius: 50%; background: #59C6F5; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">3</span><span class="soft" style="font-size: 24px; line-height: 1.1; font-weight: 800">Read the bestseller</span><span style="font-size: 16px; line-height: 1.5; color: #3D2A1E">If Anyone Builds It, Everyone Dies by Eliezer Yudkowsky (card D4) and Nate Soares.</span><span class="mono" style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #A8331B">ifanyonebuildsit.com ↗</span></a>
+<a href="https://80000hours.org" target="_blank" rel="noopener" class="tile" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 18px; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; color: #2B1B12; box-sizing: border-box"><span class="mono" style="width: 34px; height: 34px; border-radius: 50%; background: #C99BEF; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">4</span><span class="soft" style="font-size: 24px; line-height: 1.1; font-weight: 800">Work on it</span><span style="font-size: 16px; line-height: 1.5; color: #3D2A1E">80,000 Hours has free career advice and a job board for reducing risks from AI.</span><span class="mono" style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #A8331B">80000hours.org ↗</span></a>
+<a href="https://www.aisafety.com" target="_blank" rel="noopener" class="tile" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 18px; box-shadow: 4px 4px 0 #2B1B12; text-decoration: none; color: #2B1B12; box-sizing: border-box"><span class="mono" style="width: 34px; height: 34px; border-radius: 50%; background: #9BE36A; border: 2px solid #2B1B12; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">5</span><span class="soft" style="font-size: 24px; line-height: 1.1; font-weight: 800">Find people near you</span><span style="font-size: 16px; line-height: 1.5; color: #3D2A1E">AISafety.com lists local groups, events, courses and other ways to help.</span><span class="mono" style="margin-top: auto; font-size: 12.5px; font-weight: 700; color: #A8331B">aisafety.com ↗</span></a>
+</div>
+</div>
+</section>
+
+<section id="about" style="padding: 10px 48px 70px">
+<div style="max-width: 1224px; margin: 0 auto; background: #FBF5E9; border: 3px solid #2B1B12; border-radius: 28px; padding: 44px 48px 36px; box-shadow: 8px 8px 0 #2B1B12; box-sizing: border-box">
+<p class="mono" style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A8331B">About this project</p>
+<h2 class="soft" style="margin: 0; font-size: clamp(40px, 4.6vw, 66px); line-height: 1; font-weight: 900; letter-spacing: -.02em">The fine print, which is short.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 36px; margin-top: 36px">
+<div style="flex: 1 1 280px; min-width: 0"><h3 class="mono" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">Not for profit</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #3D2A1E">The PDF is free and stays free. The printed deck costs the lowest price The Game Crafter allows. Their prices must sit above cost and end in .99, so a few cents per deck are left over. Every one of those cents goes to [ORGANISATION].</p></div>
+<div style="flex: 1 1 280px; min-width: 0"><h3 class="mono" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">Same rules for everyone</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #3D2A1E">The hypocrisy factor measures the gap between warning about AI and building it. It counts for Anthropic and Claude the same as for everyone else. Dario Amodei scores 9, Claude scores 7.</p></div>
+<div style="flex: 1 1 280px; min-width: 0"><h3 class="mono" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">Wrong or unfair?</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #3D2A1E">If a card gets something wrong, or you are on one and object, write to <a href="#contact">[CONTACT EMAIL]</a>. I will fix the card or take it out, fast.</p></div>
+</div>
+<h3 class="mono" style="margin: 42px 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6B5443">The rubric behind every number</h3>
+<div style="display: flex; flex-wrap: wrap; border: 2.5px solid #2B1B12; border-radius: 16px; overflow: clip">
+<div style="flex: 1 1 260px; min-width: 0; padding: 20px 22px; border-right: 2.5px solid #2B1B12; box-sizing: border-box"><h4 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 700; display: inline-block; background: #FF6F5E; border: 2px solid #2B1B12; border-radius: 8px; padding: 3px 8px">CREDIBILITY</h4><p class="mono" style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #3D2A1E"><b>10</b> Turing Award or Nobel Prize for AI work<br><b>8–9</b> leading AI research<br><b>6–7</b> runs a frontier lab or does safety research<br><b>4–5</b> science in another field, or non-fiction<br><b>2–3</b> politics or business without AI expertise<br><b>1</b> no visible expertise</p></div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 20px 22px; border-right: 2.5px solid #2B1B12; box-sizing: border-box"><h4 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 700; display: inline-block; background: #FFB648; border: 2px solid #2B1B12; border-radius: 8px; padding: 3px 8px">DOOM FACTOR</h4><p class="mono" style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #3D2A1E"><b>9–10</b> human extinction, in so many words<br><b>7–8</b> losing control over AI<br><b>4–6</b> severe harm to society<br><b>1–3</b> problems and harms</p></div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 20px 22px; border-right: 2.5px solid #2B1B12; box-sizing: border-box"><h4 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 700; display: inline-block; background: #59C6F5; border: 2px solid #2B1B12; border-radius: 8px; padding: 3px 8px">POWER</h4><p class="mono" style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #3D2A1E"><b>9–10</b> government, world organisation or frontier lab with a billion-dollar budget<br><b>6–8</b> major influence on politics, money or research<br><b>3–5</b> reach as a public voice<br><b>1–2</b> no formal power</p></div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 20px 22px; box-sizing: border-box"><h4 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 700; display: inline-block; background: #FF85BD; border: 2px solid #2B1B12; border-radius: 8px; padding: 3px 8px">HYPOCRISY</h4><p class="mono" style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #3D2A1E"><b>9–10</b> warns in public while pushing the race hard<br><b>6–8</b> warns and builds frontier AI<br><b>3–5</b> warns and helps build capabilities indirectly<br><b>1–2</b> warns and builds nothing</p></div>
+</div>
+<p class="mono" style="margin: 16px 0 0; font-size: 12.5px; line-height: 1.7; color: #6B5443">Fame is the average monthly views of the English Wikipedia article, December 2025 to November 2026. Year is when the quote was said. P(doom) only counts a number the person gave in public, with a source, otherwise “?”. Open letters and AIs get the same scales, with a wink.</p>
+</div>
+</section>
+
+<section id="faq" style="padding: 30px 48px 64px">
+<div style="max-width: 1224px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 72px">
+<div style="flex: 1 1 320px; min-width: 0"><p class="mono" style="margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A8331B">FAQ</p><h2 class="soft rv" style="margin: 0; font-size: clamp(40px, 4.6vw, 66px); line-height: 1; font-weight: 900; letter-spacing: -.02em">Questions from the family</h2></div>
+<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<details style="background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 16px; box-shadow: 3px 3px 0 #2B1B12"><summary style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 21px; font-weight: 700">Are the quotes real?<span class="plus mono" aria-hidden="true" style="font-size: 26px; color: #A8331B">+</span></summary><p style="margin: 0; padding: 0 20px 22px; font-size: 17px; line-height: 1.6; color: #3D2A1E">Yes. Every quote is word for word from a primary source: a speech, a paper, an interview, a system card or an official text. Each card page links to it. Cuts are marked with … and never change the meaning. Pope Leo XIV’s line is the official Vatican English text.</p></details>
+<details style="background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 16px; box-shadow: 3px 3px 0 #2B1B12"><summary style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 21px; font-weight: 700">Are you making fun of these people?<span class="plus mono" aria-hidden="true" style="font-size: 26px; color: #A8331B">+</span></summary><p style="margin: 0; padding: 0 20px 22px; font-size: 17px; line-height: 1.6; color: #3D2A1E">No. Most of them said something true and important, often at a cost. The numbers are a game, the quotes are not. Every rating comes with a one-sentence reason, and the rubric is public.</p></details>
+<details style="background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 16px; box-shadow: 3px 3px 0 #2B1B12"><summary style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 21px; font-weight: 700">Why these people?<span class="plus mono" aria-hidden="true" style="font-size: 26px; color: #A8331B">+</span></summary><p style="margin: 0; padding: 0 20px 22px; font-size: 17px; line-height: 1.6; color: #3D2A1E">They warned about AI in public, on the record, in words your family can check. The deck runs from 1863 to 2026: scientists, CEOs, heads of state, early thinkers, celebrities, open letters and the AIs themselves. It is a deck of warnings, so the skeptics sit this one out.</p></details>
+<details style="background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 16px; box-shadow: 3px 3px 0 #2B1B12"><summary style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 21px; font-weight: 700">Can I use it in class?<span class="plus mono" aria-hidden="true" style="font-size: 26px; color: #A8331B">+</span></summary><p style="margin: 0; padding: 0 20px 22px; font-size: 17px; line-height: 1.6; color: #3D2A1E">Please do. Print as many copies as you need. A good exercise: each student checks one card against its source and decides whether the numbers are fair.</p></details>
+<details style="background: #FBF5E9; border: 2.5px solid #2B1B12; border-radius: 16px; box-shadow: 3px 3px 0 #2B1B12"><summary style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 21px; font-weight: 700">What license is the deck under?<span class="plus mono" aria-hidden="true" style="font-size: 26px; color: #A8331B">+</span></summary><p style="margin: 0; padding: 0 20px 22px; font-size: 17px; line-height: 1.6; color: #3D2A1E">Texts, design and icons are under [LICENSE, e.g. CC BY-SA 4.0]. The photos keep their own licenses, listed under image credits below. Some are CC BY-SA, so the edited versions of those photos stay CC BY-SA.</p></details>
+</div>
+</div>
+</section>
+
+<section id="credits" style="max-width: 1224px; margin: 0 auto; padding: 0 48px 70px">
+<details style="border-top: 2.5px solid #2B1B12; border-bottom: 2.5px solid #2B1B12">
+<summary class="mono" style="padding: 20px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; font-weight: 700; letter-spacing: .06em; min-height: 44px">Image credits · 23 photos, 9 icons<span class="plus" aria-hidden="true" style="font-size: 24px; color: #A8331B">+</span></summary>
+<div style="columns: 2 360px; column-gap: 48px; padding: 6px 4px 28px">
+<sc-for list="{{ credits }}" as="cr" hint-placeholder-count="6"><p style="break-inside: avoid; margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #3D2A1E"><b class="mono" style="font-size: 12px; color: #2B1B12">{{ cr.code }} {{ cr.name }}</b><br>{{ cr.kind }}: {{ cr.author }}, <sc-if value="{{ cr.hasLic }}" hint-placeholder-val="{{ true }}"><a href="{{ cr.licenseUrl }}" target="_blank" rel="noopener">{{ cr.license }}</a></sc-if><sc-if value="{{ cr.noLic }}" hint-placeholder-val="{{ false }}">{{ cr.license }}</sc-if>, via <a href="{{ cr.commons }}" target="_blank" rel="noopener">Wikimedia Commons</a>. {{ cr.edit }}</p></sc-for>
+<p style="break-inside: avoid; margin: 0; font-size: 15px; line-height: 1.5; color: #3D2A1E">{{ iconNote }}</p>
+</div>
+</details>
+</section>
+
+<footer style="background: #2B1B12; color: #F4EBD9">
+<div aria-hidden="true" style="display: flex; flex-direction: column; height: 28px"><span style="flex: 1; background: #F2A93B"></span><span style="flex: 1; background: #E8601C"></span><span style="flex: 1; background: #C8372D"></span><span style="flex: 1; background: #5A3420"></span></div>
+<div style="max-width: 1224px; margin: 0 auto; padding: 40px 48px 48px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center">
+<div><p class="soft" style="margin: 0; font-size: 26px; font-weight: 900">AI Doom Quartett</p><p style="margin: 6px 0 0; font-size: 16px; color: #D9C9AE">Made with gallows humour in 2026. Not affiliated with anyone on the cards.</p></div>
+<nav class="mono" aria-label="Editions and Legal" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; font-weight: 700"><a href="./index.html" style="color: #F4EBD9">Late Night Deal</a><a href="./Holiday.dc.html" style="color: #F4EBD9">Holiday Edition</a><a href="#contact" style="color: #F2A93B">Contact</a><a href="#imprint" style="color: #F2A93B">Imprint</a><a href="#privacy" style="color: #F2A93B">Privacy</a></nav>
+</div>
+</footer>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+<div class="ov" onClick="{{ closeCard }}">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="card-title-2" onClick="{{ stop }}" style="position: relative; width: min(1060px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: #FBF5E9; color: #2B1B12; border: 3px solid #2B1B12; border-radius: 24px; display: flex; flex-wrap: wrap; box-shadow: 10px 10px 0 #2B1B12">
+<div style="flex: 1 1 320px; min-width: 0; padding: 34px 30px 26px; display: flex; flex-direction: column; gap: 20px; align-items: center; background: {{ oc.color }}; border-right: 3px solid #2B1B12; box-sizing: border-box">
+<img src="{{ oc.img }}" alt="Card {{ oc.code }}: {{ oc.name }}" style="width: 100%; max-width: 320px; height: auto; display: block; border-radius: 4.4%/2.9%; box-shadow: 6px 8px 0 #2B1B12; rotate: -2deg">
+<div class="mono" style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700">
+<button type="button" onClick="{{ prevCard }}" aria-label="Previous card" class="btn" style="width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #2B1B12; background: #FBF5E9; color: #2B1B12; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 #2B1B12"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span>{{ oc.pos }} of {{ oc.total }}</span>
+<button type="button" onClick="{{ nextCard }}" aria-label="Next card" class="btn" style="width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #2B1B12; background: #FBF5E9; color: #2B1B12; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 #2B1B12"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+<div style="flex: 999 1 420px; min-width: 0; padding: 36px 40px 32px; box-sizing: border-box">
+<p class="mono" style="margin: 0; padding-right: 48px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase"><span style="background: {{ oc.color }}; border: 2px solid #2B1B12; border-radius: 6px; padding: 2px 7px">{{ oc.code }}</span> {{ oc.group }}</p>
+<h2 id="card-title-2" class="soft" style="margin: 14px 0 0; font-size: 44px; line-height: 1.02; font-weight: 900">{{ oc.name }}</h2>
+<blockquote style="margin: 16px 0 0; font-size: 24px; line-height: 1.35; font-style: italic; color: #2B1B12">“{{ oc.quote }}”</blockquote>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3D2A1E">{{ oc.ctx }}. <sc-if value="{{ oc.hasLang }}" hint-placeholder-val="{{ false }}">{{ oc.lang }}.</sc-if></p>
+<p class="mono" style="margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: #6B5443">Primary source: <a href="{{ oc.url }}" target="_blank" rel="noopener">{{ oc.src }} ↗</a> · {{ oc.date }}</p>
+<h3 class="mono" style="margin: 26px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #6B5443">WHY THESE NUMBERS</h3>
+<sc-for list="{{ oc.stats }}" as="s" hint-placeholder-count="7">
+<div style="padding: 12px 0; border-bottom: 1.5px dashed #CDB894">
+<div style="display: flex; align-items: center; gap: 14px">
+<span class="mono" style="flex: 0 0 118px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">{{ s.label }}</span>
+<sc-if value="{{ s.hasBar }}" hint-placeholder-val="{{ true }}"><span style="flex: 1 1 auto; height: 10px; border-radius: 6px; background: #EADCC0; border: 1.5px solid #2B1B12; overflow: clip; display: flex"><span class="grow" style="{{ s.bar }}; display: block; height: 100%; border-right: 1.5px solid #2B1B12; box-sizing: border-box"></span></span></sc-if>
+<sc-if value="{{ s.noBar }}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 auto"></span></sc-if>
+<span class="mono" style="flex: 0 0 auto; font-size: 17px; font-weight: 700; text-align: right">{{ s.v }}</span>
+</div>
+<p style="margin: 6px 0 0; font-size: 15.5px; line-height: 1.5; color: #3D2A1E">{{ s.why }} <sc-if value="{{ s.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ s.url }}" target="_blank" rel="noopener" class="mono" style="font-size: 12.5px">{{ s.link }} ↗</a></sc-if></p>
+</div>
+</sc-for>
+<sc-if value="{{ oc.hasMore }}" hint-placeholder-val="{{ false }}"><p class="mono" style="margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: #6B5443">More sources: <sc-for list="{{ oc.more }}" as="m" hint-placeholder-count="2"><a href="{{ m.url }}" target="_blank" rel="noopener" style="margin-right: 14px">{{ m.label }} ↗</a></sc-for></p></sc-if>
+<p class="mono" style="margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: #6B5443">Image: {{ oc.credit }}<sc-if value="{{ oc.hasCreditUrl }}" hint-placeholder-val="{{ true }}"> · <a href="{{ oc.creditUrl }}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></sc-if></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 24px">
+<button type="button" onClick="{{ shareCard }}" class="btn mono" style="background: #E8601C; color: #2B1B12; border: 2.5px solid #2B1B12; border-radius: 12px; padding: 0 18px; min-height: 48px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 4px 4px 0 #2B1B12"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path></svg>Share this card</button>
+<span class="mono" style="font-size: 13px; border: 2px dashed #6B5443; border-radius: 8px; padding: 8px 12px">{{ oc.permalink }}</span>
+<sc-if value="{{ hasShareMsg }}" hint-placeholder-val="{{ false }}"><span class="mono" role="status" style="font-size: 12.5px; color: #24665E; font-weight: 700; word-break: break-all">{{ shareMsg }}</span></sc-if>
+</div>
+</div>
+<button type="button" onClick="{{ closeCard }}" aria-label="Close" class="btn" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #2B1B12; background: #FBF5E9; color: #2B1B12; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 2px 2px 0 #2B1B12"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDrawn }}" hint-placeholder-val="{{ false }}">
+<div class="ov" onClick="{{ closeDraw }}">
+<div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Random card" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
+<p class="mono" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: #F2A93B; text-transform: uppercase">You drew</p>
+<div style="perspective: 1600px">
+<div class="flip" style="{{ flipAnim }}; position: relative; width: min(340px, 78vw, 46vh); aspect-ratio: 720 / 1120">
+<div class="face" style="transform: rotateY(180deg); background: #F4EBD9; border: 3px solid #2B1B12; box-sizing: border-box; overflow: clip; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; left: -20%; right: -20%; top: 54%; height: 22%; rotate: -14deg; display: flex; flex-direction: column"><span style="flex: 1; background: #F2A93B"></span><span style="flex: 1; background: #E8601C"></span><span style="flex: 1; background: #C8372D"></span><span style="flex: 1; background: #5A3420"></span></div>
+<div class="soft" style="position: relative; text-align: center; background: #FBF5E9; border: 3px solid #2B1B12; border-radius: 14px; padding: 18px 20px; box-shadow: 5px 5px 0 #2B1B12; rotate: -4deg"><div style="font-size: 38px; line-height: .9; font-weight: 900">AI Doom</div><div style="font-size: 34px; line-height: 1.05; font-weight: 700; font-style: italic; color: #C8372D">Quartett</div></div>
+</div>
+<img class="face" src="{{ dc.img }}" alt="Card {{ dc.code }}: {{ dc.name }}" style="width: 100%; height: 100%; display: block; box-shadow: 8px 10px 0 #2B1B12">
+</div>
+</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<button type="button" onClick="{{ draw }}" class="btn" style="background: #F2A93B; color: #2B1B12; border: 2.5px solid #2B1B12; border-radius: 12px; padding: 0 20px; min-height: 48px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0 #2B1B12">Draw again</button>
+<button type="button" onClick="{{ drawDetails }}" class="btn" style="background: #FBF5E9; color: #2B1B12; border: 2.5px solid #2B1B12; border-radius: 12px; padding: 0 20px; min-height: 48px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0 #2B1B12">Source &amp; numbers</button>
+<button type="button" onClick="{{ closeDraw }}" style="background: none; color: #F4EBD9; border: 0; padding: 0 14px; min-height: 48px; font-family: 'Space Mono', monospace; font-size: 14px; cursor: pointer; text-decoration: underline">Close</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  state = { data: null, open: null, drawn: null, drawN: 0, share: '' }
+
+  componentDidMount() {
+    fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json').then((r) => r.json()).then((d) => {
+      this.setState({ data: d })
+      this.fromHash()
+    }).catch(() => {})
+    const doc = document.documentElement
+    let raf = 0, sy = 0, mx = 0, my = 0
+    const paint = () => {
+      raf = 0
+      doc.style.setProperty('--sy', sy.toFixed(1))
+      doc.style.setProperty('--mx', mx.toFixed(3))
+      doc.style.setProperty('--my', my.toFixed(3))
+    }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(paint) }
+    this.onScroll = () => {
+      const el = document.querySelector('[data-page-root]')
+      if (el) sy = Math.max(0, -el.getBoundingClientRect().top)
+      ask()
+    }
+    this.onMove = (e) => {
+      mx = Math.max(-1, Math.min(1, (e.clientX / (window.innerWidth || 1)) * 2 - 1))
+      my = Math.max(-1, Math.min(1, (e.clientY / (window.innerHeight || 1)) * 2 - 1))
+      ask()
+    }
+    this.onHash = () => this.fromHash()
+    document.addEventListener('scroll', this.onScroll, { passive: true, capture: true })
+    window.addEventListener('pointermove', this.onMove, { passive: true })
+    window.addEventListener('hashchange', this.onHash)
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('scroll', this.onScroll, { capture: true })
+    window.removeEventListener('pointermove', this.onMove)
+    window.removeEventListener('hashchange', this.onHash)
+  }
+
+  fromHash() {
+    let h = ''
+    try { h = decodeURIComponent(window.location.hash.slice(1)).toUpperCase() } catch (e) {}
+    if (/^[A-H][1-4]$/.test(h)) this.setState({ open: h, drawn: null, share: '' })
+  }
+
+  setHash(code) {
+    try { history.replaceState(null, '', code ? '#' + code : window.location.pathname + window.location.search) } catch (e) {}
+  }
+
+  openCard(code, e) {
+    if (e && e.preventDefault) e.preventDefault()
+    this.setState({ open: code, drawn: null, share: '' })
+    this.setHash(code)
+  }
+
+  closeCard() {
+    this.setState({ open: null, share: '' })
+    this.setHash(null)
+  }
+
+  draw() {
+    const d = this.state.data
+    if (!d) return
+    const cs = d.cards
+    let k = Math.floor(Math.random() * cs.length)
+    if (cs[k].code === this.state.drawn) k = (k + 1 + Math.floor(Math.random() * (cs.length - 1))) % cs.length
+    this.setState({ drawn: cs[k].code, drawN: this.state.drawN + 1, open: null })
+  }
+
+  async share(c) {
+    const url = window.location.href.split('#')[0] + '#' + c.code
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: c.name + ' · AI Doom Quartett', text: '“' + c.quote + '” ' + c.name, url })
+        return
+      }
+      await navigator.clipboard.writeText(url)
+      this.setState({ share: 'Link copied' })
+    } catch (err) {
+      if (err && err.name === 'AbortError') return
+      this.setState({ share: url })
+    }
+  }
+
+  detail(c, i, n) {
+    const s = (label, v, why, hasBar, url, link) => ({
+      label, v, why, hasBar, noBar: !hasBar,
+      bar: hasBar ? 'width: ' + v * 10 + '%; background: ' + c.color : '',
+      hasUrl: !!url, url: url || '', link: link || '',
+    })
+    const date = String(c.date), year = String(c.year)
+    const said = date === year ? 'Said in ' + year + '.' : date.endsWith(year) ? 'Said on ' + date + '.' : 'Source dated ' + date + ', the card counts ' + year + '.'
+    const known = c.pdoom !== '?'
+    const pd = known ? 'Their own public estimate. ' + c.pdoomNote + '.' : c.pdoomNote + ' In the game, “?” loses against any number.'
+    return {
+      ...c,
+      pos: i + 1, total: n,
+      permalink: '#' + c.code,
+      hasLang: !!c.lang,
+      hasMore: !!(c.more && c.more.length),
+      hasCreditUrl: !!c.creditUrl,
+      stats: [
+        s('Fame', c.wiki ? c.fame : 'none', c.wiki ? 'Average monthly views of the English Wikipedia article, December 2025 to November 2026.' : 'No English Wikipedia article yet, so it loses on Fame against any number.', false, c.wiki, 'Wikipedia'),
+        s('Credibility', c.cred, c.whyCred, true),
+        s('Doom factor', c.doom, c.whyDoom, true),
+        s('Power', c.power, c.whyPower, true),
+        s('Hypocrisy', c.hypo, c.whyHypo, true),
+        s('Year', c.year, said + ' In the game, the earliest year wins.', false),
+        s('P(doom)', c.pdoom, pd, false, c.pdoomUrl, 'Source'),
+      ],
+    }
+  }
+
+  renderVals() {
+    const d = this.state.data
+    const cards = d ? d.cards : []
+    const on = this.props.motion ?? true
+    const op = {}
+    'ABCDEFGH'.split('').forEach((g) => [1, 2, 3, 4].forEach((n) => {
+      const k = g + n
+      op[k] = (e) => this.openCard(k, e)
+    }))
+    const tilts = ['-2.4deg', '1.8deg', '-1.2deg', '2.6deg']
+    const groups = d ? d.groups.map((g) => ({
+      ...g, anchor: '#group-' + g.id, gid: 'group-' + g.id,
+      cards: cards.filter((c) => c.g === g.id).map((c, k) => ({ ...c, href: '#' + c.code, open: op[c.code], tilt: 'rotate: ' + tilts[k % 4] })),
+    })) : []
+    const i = cards.findIndex((c) => c.code === this.state.open)
+    const oc = i >= 0 ? cards[i] : null
+    const dc = cards.find((c) => c.code === this.state.drawn) || null
+    return {
+      rootClass: on ? 'page' : 'page still',
+      op,
+      groups,
+      notLoaded: !d,
+      credits: d ? d.credits.map((c) => ({
+        ...c, hasLic: !!c.licenseUrl, noLic: !c.licenseUrl,
+        edit: 'Cropped, black and white, tinted.' + (c.sa ? ' The edited image is under the same licence.' : ''),
+      })) : [],
+      iconNote: d ? d.icons : '',
+      isOpen: !!oc,
+      oc: oc ? this.detail(oc, i, cards.length) : {},
+      closeCard: () => this.closeCard(),
+      prevCard: () => { if (i >= 0) this.openCard(cards[(i + cards.length - 1) % cards.length].code) },
+      nextCard: () => { if (i >= 0) this.openCard(cards[(i + 1) % cards.length].code) },
+      shareCard: () => { if (oc) this.share(oc) },
+      hasShareMsg: !!this.state.share,
+      shareMsg: this.state.share,
+      stop: (e) => e.stopPropagation(),
+      draw: () => this.draw(),
+      isDrawn: !!dc,
+      dc: dc || {},
+      flipAnim: 'animation-name: ' + (this.state.drawN % 2 ? 'flipA' : 'flipB'),
+      closeDraw: () => this.setState({ drawn: null }),
+      drawDetails: () => { if (dc) this.openCard(dc.code) },
+    }
+  }
+}
+</script>
+</body>
+</html>
