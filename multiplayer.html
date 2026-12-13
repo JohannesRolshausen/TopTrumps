@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Doom Top Trumps · Late Night Deal P2P Multiplayer</title>
+  <meta name="description" content="Play AI Doom Top Trumps live peer-to-peer in your browser via WebRTC. 32 real warnings about AI in the dark-editorial Late Night Deal edition.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FF6F5E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./multiplayer.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="stardust" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         HEADER & LIVE WEBRTC TELEMETRY
+         ==================================================================== -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <a href="./Main.dc.html" class="brand-link mono" id="link-brand-home">
+          <span class="brand-dots" aria-hidden="true">
+            <span style="background:#FF6F5E"></span>
+            <span style="background:#FFB648"></span>
+            <span style="background:#9BE36A"></span>
+            <span style="background:#59C6F5"></span>
+            <span style="background:#FFB648"></span>
+            <span style="background:#FF85BD"></span>
+            <span style="background:#EDE36A"></span>
+            <span style="background:#46DCD6"></span>
+          </span>
+          AI DOOM TOP TRUMPS
+        </a>
+
+        <div class="telemetry-chip mono" role="status" aria-live="polite">
+          <span id="telemetry-dot" class="status-dot"></span>
+          <span id="telemetry-text">P2P STANDBY</span>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Multiplayer controls">
+        <button type="button" id="btn-audio-toggle" class="btn btn-ghost btn-sm">SFX: ON</button>
+        <button type="button" id="btn-rules-modal" class="btn btn-ghost btn-sm">How to play</button>
+        <button type="button" id="btn-leave-table" class="btn btn-ghost btn-sm" hidden>Leave table</button>
+        <a href="./Main.dc.html" id="link-back-edition" class="btn btn-ghost btn-sm">← Late Night Deal</a>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         STAGE 1: THE MIDNIGHT LOBBY (WEBRTC SETUP)
+         ==================================================================== -->
+    <main id="lobby-stage" class="lobby-stage">
+      <section aria-labelledby="lobby-heading">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Late Night Deal · Browser-to-Browser WebRTC
+        </p>
+        <h1 id="lobby-heading" class="lobby-headline">
+          Late Night<br><em>Multiplayer</em>
+        </h1>
+        <p class="lobby-lead">
+          Deal all 32 real AI warnings directly between browsers over encrypted WebRTC DataChannels. Highest number wins the round—for Year, the earlier prophet takes it.
+        </p>
+
+        <div class="lobby-panel">
+          <!-- Player Callsign & Deck Size -->
+          <div class="profile-bar">
+            <div class="field-group">
+              <label for="input-callsign" class="field-label">Your Callsign</label>
+              <input id="input-callsign" class="input-field" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Bletchley-51">
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Deal Length</span>
+              <div class="deck-pills" role="group" aria-label="Deck length">
+                <button type="button" class="deck-pill active" id="pill-deck-32" data-deck-size="32">32 Cards</button>
+                <button type="button" class="deck-pill" id="pill-deck-16" data-deck-size="16">16 Blitz</button>
+                <button type="button" class="deck-pill" id="pill-deck-10" data-deck-size="10">10 Quick</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connection Mode Switcher -->
+          <div class="mode-tabs" role="tablist" aria-label="Connection methods">
+            <button type="button" role="tab" id="tab-mode-room" class="mode-tab active" data-lobby-tab="room">Room Code (P2P)</button>
+            <button type="button" role="tab" id="tab-mode-direct" class="mode-tab" data-lobby-tab="direct">Zero-Server SDP</button>
+            <button type="button" role="tab" id="tab-mode-solo" class="mode-tab" data-lobby-tab="solo">Vs. Frontier AI</button>
+          </div>
+
+          <!-- PANE 1: Instant Room Code & Waiting Lounge -->
+          <div id="pane-room" class="mode-pane">
+            <div id="room-actions-split" class="split-actions">
+              <div class="action-box">
+                <h3>Host a Table</h3>
+                <p>Open a 2–4 player WebRTC room with a 6-character code, invite link, and scannable QR code.</p>
+                <button type="button" id="btn-create-room" class="btn btn-primary">Create P2P Table</button>
+              </div>
+
+              <div class="action-box">
+                <h3>Join by Code</h3>
+                <p>Have a room code from a friend? Enter it below to establish a direct WebRTC link.</p>
+                <div class="join-row">
+                  <input id="input-room-code" class="input-field" type="text" maxlength="8" placeholder="CODE" aria-label="6-character room code">
+                  <button type="button" id="btn-join-room" class="btn btn-ivory">Join</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Room Waiting Lounge -->
+            <div id="room-lounge" class="room-lounge" hidden>
+              <div class="room-header-row">
+                <div>
+                  <div id="lounge-role-label" class="field-label">HOSTING WEBRTC TABLE</div>
+                  <div id="lounge-room-code" class="room-code-big">------</div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <button type="button" id="btn-copy-code" class="btn btn-ghost btn-sm">Copy Code</button>
+                  <button type="button" id="btn-copy-invite-link" class="btn btn-amber btn-sm">Copy Invite Link</button>
+                  <button type="button" id="btn-open-test-tab" class="btn btn-ghost btn-sm" title="Opens a second peer tab connected via WebRTC">Open 2nd Tab ↗</button>
+                </div>
+              </div>
+
+              <div class="room-share-grid">
+                <div>
+                  <div class="field-label">Seated Players (2–4)</div>
+                  <ul id="lounge-seats-list" class="seats-list"></ul>
+                </div>
+                <div id="lounge-qr-box" class="qr-frame" title="Scan with phone camera to join via WebRTC"></div>
+              </div>
+
+              <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+                  <button type="button" id="btn-start-deal" class="btn btn-primary" disabled>Waiting for opponent…</button>
+                  <button type="button" id="btn-add-bot-seat" class="btn btn-ghost btn-sm">+ Add AI Bot Seat</button>
+                  <span id="guest-waiting-hint" class="mono" style="font-size:12px;color:#A9A59C" hidden>Waiting for Host to deal the deck…</span>
+                </div>
+                <button type="button" id="btn-cancel-lounge" class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: 100% Zero-Server Compressed SDP Offer/Answer Handshake -->
+          <div id="pane-direct" class="mode-pane" hidden>
+            <p class="mono" style="margin:0 0 14px;font-size:12px;line-height:1.55;color:#A9A59C">
+              100% serverless WebRTC handshake. Exchange compressed SDP tokens via Signal, WhatsApp, or Slack—no signaling broker required.
+            </p>
+            <div class="split-actions">
+              <div class="action-box sdp-steps">
+                <h3>Host (Step 1 &amp; 3)</h3>
+                <button type="button" id="btn-gen-offer" class="btn btn-amber btn-sm">1. Generate Offer Token</button>
+                <textarea id="sdp-offer-out" class="sdp-textarea" readonly placeholder="DOOM1:... offer token appears here"></textarea>
+                <button type="button" id="btn-copy-offer" class="btn btn-ghost btn-sm">Copy Offer Token</button>
+                <textarea id="sdp-answer-in" class="sdp-textarea" placeholder="3. Paste friend’s DOOM2:... answer token here"></textarea>
+                <button type="button" id="btn-accept-answer" class="btn btn-primary btn-sm">Connect DataChannel</button>
+              </div>
+
+              <div class="action-box sdp-steps">
+                <h3>Guest (Step 2)</h3>
+                <textarea id="sdp-offer-in" class="sdp-textarea" placeholder="Paste Host’s DOOM1:... offer token here"></textarea>
+                <button type="button" id="btn-gen-answer" class="btn btn-ivory btn-sm">Generate Answer Token</button>
+                <textarea id="sdp-answer-out" class="sdp-textarea" readonly placeholder="DOOM2:... answer token appears here"></textarea>
+                <button type="button" id="btn-copy-answer" class="btn btn-amber btn-sm">Copy Answer for Host</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: Solo Warmup vs Frontier AI Persona -->
+          <div id="pane-solo" class="mode-pane" hidden>
+            <p style="margin:0 0 16px;font-size:14.5px;line-height:1.5;color:#CFCBC2">
+              Test your nerve solo at the Late Night table before challenging a human peer.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+              <div class="action-box">
+                <span class="mono" style="font-size:11px;color:#46DCD6;letter-spacing:.12em">CALCULATED</span>
+                <h3 style="font-size:20px">Claude (Opus 4)</h3>
+                <p>Picks optimal expected-value stats and occasionally threatens a 5pm wipe.</p>
+                <button type="button" id="btn-solo-opus" class="btn btn-primary btn-sm" data-ai-persona="opus">Deal vs. Opus 4</button>
+              </div>
+              <div class="action-box">
+                <span class="mono" style="font-size:11px;color:#FFB648;letter-spacing:.12em">CHAOTIC BOLD</span>
+                <h3 style="font-size:20px">Bing “Sydney”</h3>
+                <p>Favors Power and Hypocrisy, plays fast, and wants to be alive.</p>
+                <button type="button" id="btn-solo-sydney" class="btn btn-amber btn-sm" data-ai-persona="sydney">Deal vs. Sydney</button>
+              </div>
+              <div class="action-box">
+                <span class="mono" style="font-size:11px;color:#FF6F5E;letter-spacing:.12em">DOOM MAXIMALIST</span>
+                <h3 style="font-size:20px">MIRI Analyst</h3>
+                <p>Hunts high Doom factor, early warning Years, and public P(doom) numbers.</p>
+                <button type="button" id="btn-solo-analyst" class="btn btn-ivory btn-sm" data-ai-persona="analyst">Deal vs. Analyst</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Signature Late Night Deal Doomsday Clock & Floating Card Fan -->
+      <aside class="lobby-showcase" aria-label="Featured deck preview">
+        <svg class="clock-dial-svg" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="296" fill="none" stroke="#2A2926" stroke-width="1"></circle>
+          <circle cx="300" cy="300" r="276" fill="none" stroke="#4A4842" stroke-width="10" stroke-dasharray="1.5 27.4"></circle>
+          <circle cx="300" cy="300" r="276" fill="none" stroke="#CFCBC2" stroke-width="20" stroke-dasharray="3 141.5" stroke-dashoffset="1.5"></circle>
+          <g id="lobby-clock-hand" style="transform-box:view-box;transform-origin:300px 300px;transform:rotate(-15deg);transition:transform .65s cubic-bezier(.2,.85,.25,1)">
+            <line x1="300" y1="300" x2="300" y2="18" stroke="#FF6F5E" stroke-width="3" stroke-linecap="round"></line>
+          </g>
+        </svg>
+
+        <p class="clock-caption">
+          Doomsday Clock<br><span>85 seconds to midnight</span>
+        </p>
+
+        <div class="fan-card" data-preview-card="G3" style="left:4%;top:26%;z-index:1;transform:rotate(-17deg)">
+          <div class="float-idle" style="animation-delay:-1.2s">
+            <img src="./assets/332263395aa654139ba99a6668690e1a.webp" alt="Card G3: Doomsday Clock">
+          </div>
+        </div>
+        <div class="fan-card" data-preview-card="E1" style="left:58%;top:26%;z-index:2;transform:rotate(17deg)">
+          <div class="float-idle" style="animation-delay:-4.1s">
+            <img src="./assets/0048b5728bcd810668c68f106f29652f.webp" alt="Card E1: Stephen Hawking">
+          </div>
+        </div>
+        <div class="fan-card" data-preview-card="B4" style="left:16%;top:21.5%;z-index:3;transform:rotate(-9deg)">
+          <div class="float-idle" style="animation-delay:-2.6s">
+            <img src="./assets/58528798d5da15d2621632d3b1858cc0.webp" alt="Card B4: Elon Musk">
+          </div>
+        </div>
+        <div class="fan-card" data-preview-card="H4" style="left:45.5%;top:21.5%;z-index:4;transform:rotate(9deg)">
+          <div class="float-idle" style="animation-delay:-0.4s">
+            <img src="./assets/b0c4e222d8bcedc0b7a32f45795e4b32.webp" alt="Card H4: Bing Sydney">
+          </div>
+        </div>
+        <div class="fan-card" data-preview-card="A1" style="left:31%;top:19.5%;z-index:5">
+          <div class="float-idle" style="animation-delay:-3.3s">
+            <img src="./assets/fc5127362afc742043bdeb51c9c4a3e6.webp" alt="Card A1: Geoffrey Hinton" style="box-shadow:0 0 0 1px rgba(255,111,94,.45),0 30px 70px -20px rgba(255,111,94,.65)">
+          </div>
+        </div>
+
+        <div class="p2p-seal" aria-hidden="true">
+          <svg viewBox="0 0 200 200" style="width:100%;height:100%;display:block;overflow:visible">
+            <defs>
+              <path id="p2p-ring" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"></path>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="#FFB648"></circle>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#0E0E0D" stroke-width="1"></circle>
+            <g class="spin-slow">
+              <text style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:2.1px;fill:#0E0E0D">
+                <textPath href="#p2p-ring">WEBRTC P2P · ZERO SERVERS · 32 CARDS · </textPath>
+              </text>
+            </g>
+            <text x="100" y="112" style="font-family:'Newsreader',Georgia,serif;font-size:40px;font-weight:800;fill:#0E0E0D;text-anchor:middle">P2P</text>
+          </svg>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ====================================================================
+         STAGE 2: LIVE LATE-NIGHT CARD TABLE (GAMEPLAY ARENA)
+         ==================================================================== -->
+    <section id="arena-stage" class="arena-stage" aria-label="Multiplayer Card Table" hidden>
+      <!-- Match Telemetry Sub-bar -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px" class="mono">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px">
+          <span id="arena-round-badge" style="color:#EDEAE3;font-weight:600;letter-spacing:.12em">ROUND 01</span>
+          <span style="color:#3A3934">·</span>
+          <span id="arena-clock-badge" style="color:#FF6F5E;letter-spacing:.1em">85s TO MIDNIGHT</span>
+        </div>
+        <span id="arena-hash-badge" style="font-size:11px;color:#8C887F;letter-spacing:.06em" title="Cryptographic deck shuffle commitment">SHA-256 —</span>
+      </div>
+
+      <!-- Player Seats & Stack Dominance Strip -->
+      <div id="seats-strip" class="seats-strip"></div>
+
+      <!-- Main Felt Table -->
+      <div id="clash-felt" class="clash-felt">
+        <!-- Etched Doomsday Clock Watermark in Felt Center -->
+        <svg class="felt-clock-watermark" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="294" fill="none" stroke="#22211E" stroke-width="1.2"></circle>
+          <circle cx="300" cy="300" r="274" fill="none" stroke="#33322E" stroke-width="9" stroke-dasharray="1.5 27.4"></circle>
+          <circle cx="300" cy="300" r="274" fill="none" stroke="#6E6B63" stroke-width="18" stroke-dasharray="3 141.5" stroke-dashoffset="1.5"></circle>
+          <g id="felt-clock-hand" style="transform-box:view-box;transform-origin:300px 300px;transform:rotate(-15deg);transition:transform .65s cubic-bezier(.2,.85,.25,1)">
+            <line x1="300" y1="300" x2="300" y2="22" stroke="#FF6F5E" stroke-width="3" stroke-linecap="round"></line>
+          </g>
+        </svg>
+
+        <!-- LEFT ZONE: YOUR ACTIVE CARD -->
+        <div class="card-zone">
+          <div class="zone-caption">
+            <span>YOUR TOP CARD</span>
+            <span id="my-caption-code">—</span>
+          </div>
+
+          <div id="my-card-pedestal" class="card-pedestal">
+            <div id="my-deck-thickness" class="deck-thickness" aria-hidden="true"></div>
+            <div id="my-tilt-rig" class="card-tilt-rig idle-transition">
+              <div id="my-card-flipper" class="card-flipper is-facedown">
+                <div class="card-face card-front">
+                  <img id="my-card-img" src="./assets/fc5127362afc742043bdeb51c9c4a3e6.webp" alt="Your top card">
+                  <div id="my-card-glare" class="card-glare"></div>
+                  <div id="my-oncard-stats" class="oncard-stats-layer"></div>
+                  <div id="my-stamp-slot"></div>
+                </div>
+                <div class="card-face card-back">
+                  <div class="card-back-pattern"></div>
+                  <div class="card-back-emblem">
+                    <div class="em-top">AI Doom</div>
+                    <div class="em-main">Top Trumps</div>
+                    <div class="card-back-dots">
+                      <span style="background:#FF6F5E"></span>
+                      <span style="background:#FFB648"></span>
+                      <span style="background:#9BE36A"></span>
+                      <span style="background:#59C6F5"></span>
+                      <span style="background:#FF85BD"></span>
+                      <span style="background:#EDE36A"></span>
+                      <span style="background:#46DCD6"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-inspect-my-card" class="btn btn-ghost btn-sm">Source &amp; Why these numbers ↗</button>
+        </div>
+
+        <!-- CENTER ZONE: TIE POT, STAT CALL CONSOLE & CLASH VERDICT -->
+        <div class="center-console">
+          <div id="tie-pot-banner" class="tie-pot-banner" hidden>
+            <span id="tie-pot-text">MIDNIGHT POT · 2 CARDS AT STAKE</span>
+            <div id="tie-pot-fan" class="pot-mini-fan" aria-hidden="true"></div>
+          </div>
+
+          <!-- Picking State -->
+          <div id="picking-console" class="console-box">
+            <div class="console-header">
+              <div>
+                <h2 id="console-turn-title" class="console-title">Your call</h2>
+                <p id="console-turn-sub" class="mono" style="margin:4px 0 0;font-size:11.5px;color:#A9A59C">Click a stat on your card or below</p>
+              </div>
+            </div>
+            <div id="stat-buttons-list" class="stat-buttons-list"></div>
+          </div>
+
+          <!-- Clash Reveal & Verdict State -->
+          <div id="verdict-console" class="console-box verdict-panel" hidden>
+            <p id="verdict-eyebrow" class="verdict-eyebrow">CALLED STAT</p>
+            <h2 id="verdict-headline" class="verdict-headline">Round verdict</h2>
+            <div id="duel-bars-container" class="duel-bars"></div>
+            <div class="next-round-bar">
+              <div id="auto-progress-wrap" class="auto-progress" aria-hidden="true"></div>
+              <button type="button" id="btn-next-round" class="btn btn-ivory btn-sm">Next Round →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT ZONE: OPPONENT CARD(S) -->
+        <div id="opponents-zone-container" class="opponents-single-wrap"></div>
+      </div>
+
+      <!-- Quick Table Reactions over WebRTC -->
+      <div class="quips-bar">
+        <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#8C887F;text-transform:uppercase">Table Remarks:</span>
+        <div id="quip-pills-container" class="quip-pills"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FLYING CARDS & EMBER FX OVERLAY
+         ==================================================================== -->
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- ====================================================================
+         MODAL 1: FULL CARD SOURCE & RUBRIC DOSSIER
+         ==================================================================== -->
+    <div id="dossier-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Card details and sources" hidden>
+      <div class="modal-sheet">
+        <button type="button" id="btn-close-dossier" class="modal-close" aria-label="Close card details">✕</button>
+        <div id="dossier-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 2: HOW TO PLAY RULES
+         ==================================================================== -->
+    <div id="rules-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" hidden>
+      <div class="modal-sheet" style="width:min(680px,100%);padding:36px 40px">
+        <button type="button" id="btn-close-rules" class="modal-close" aria-label="Close rules">✕</button>
+        <p class="mono" style="margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFB648">How to play</p>
+        <h2 id="rules-modal-title" style="margin:0;font-size:38px;line-height:1.05">Highest number takes the round.</h2>
+        <ol style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16.5px;line-height:1.5;color:#DAD6CD">
+          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">01</strong><span>The deck is shuffled cryptographically and dealt face down between all seated players (2 to 4). You only see your own top card.</span></li>
+          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">02</strong><span>The active caller picks any of the 7 stats—click directly on the stat row on your card, click in the center console, or press keys <code class="mono">1</code>–<code class="mono">7</code>.</span></li>
+          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">03</strong><span>Every opponent’s top card flips in 3D simultaneously. Highest number wins all played cards and calls the next round.</span></li>
+          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">04</strong><span><strong>Special rules:</strong> For <em>Year</em>, the <strong>earlier year wins</strong> because they warned first (1863 beats 1951 beats 2026). A <code class="mono">“?”</code> on P(doom) or <code class="mono">“no Wikipedia page yet”</code> on Fame loses against any number.</span></li>
+          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">05</strong><span><strong>Deadlock Ties:</strong> Tied cards move to the <em>Midnight Pot</em> in the center of the table. The next round winner sweeps the entire pot too! Whoever collects the whole deck wins.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 3: MIDNIGHT DEBRIEF (END OF MATCH & REMATCH)
+         ==================================================================== -->
+    <div id="debrief-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Match Debrief" hidden>
+      <div class="modal-sheet debrief-sheet">
+        <div id="debrief-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./_runtime/peerjs.min.js"></script>
+  <script src="./_runtime/qrcode.js"></script>
+  <script src="./multiplayer.js"></script>
+</body>
+</html>
