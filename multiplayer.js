@@ -527,7 +527,8 @@
     }
 
     bindPeerJsConn(conn) {
-      let remoteId = (conn.metadata && conn.metadata.clientId) || null;
+      const metaId = conn.metadata && conn.metadata.clientId;
+      let remoteId = (metaId && metaId !== this.clientId) ? metaId : null;
       const adapter = {
         transportKind: 'WebRTC DataChannel',
         rttMs: null,
@@ -539,9 +540,14 @@
         }
       };
 
-      conn.on('open', () => {
-        conn.send({ _helloId: this.clientId });
-      });
+      const sendHello = () => {
+        try { conn.send({ _helloId: this.clientId }); } catch (_) {}
+      };
+      if (conn.open) {
+        sendHello();
+      } else {
+        conn.on('open', sendHello);
+      }
 
       conn.on('data', (data) => {
         if (data && data._helloId) {
@@ -550,18 +556,22 @@
           return;
         }
         if (!remoteId) {
-          remoteId = conn.peer || ('peer-' + Math.random().toString(36).slice(2, 7));
+          remoteId = (conn.peer && conn.peer !== this.clientId)
+            ? conn.peer
+            : ('peer-' + Math.random().toString(36).slice(2, 7));
           this.registerChannel(remoteId, adapter);
         }
         this.handleIncomingPacket(remoteId, data, adapter);
       });
 
-      conn.on('close', () => {
+      const handleDisconnect = () => {
         if (remoteId && this.channels.get(remoteId) === adapter) {
           this.channels.delete(remoteId);
           this.handlers.onPeerDisconnected(remoteId);
         }
-      });
+      };
+      conn.on('close', handleDisconnect);
+      conn.on('error', handleDisconnect);
     }
 
     // Native RTCPeerConnection + RTCDataChannel signaled over BroadcastChannel for instant local multi-tab testing

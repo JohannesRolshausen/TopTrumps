@@ -1,0 +1,141 @@
+name: Verify & Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  verify:
+    name: Verify static site & assets
+    runs-on: ubuntu-latest
+    outputs:
+      build_type: ${{ steps.pages_mode.outputs.build_type }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML, JS, JSON, and image assets
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const { execFileSync } = require('child_process');
+
+          const requiredPages = [
+            'index.html',
+            'Main.dc.html',
+            'Retro.dc.html',
+            'Holiday.dc.html',
+            'multiplayer.html',
+            'multiplayer.css',
+            'multiplayer.js',
+            'assets/967882dc38cac91b71d33c0e1ce6eac5.json',
+            'runtime/react.js',
+            'runtime/react-dom.js',
+            'runtime/support.js',
+            'runtime/peerjs.min.js',
+            'runtime/qrcode.js'
+          ];
+
+          for (const rel of requiredPages) {
+            if (!fs.existsSync(rel)) {
+              throw new Error(`Missing required file: ${rel}`);
+            }
+            const stat = fs.statSync(rel);
+            if (stat.size === 0) {
+              throw new Error(`File is empty (0 bytes): ${rel}`);
+            }
+          }
+
+          // Syntax-check JS files
+          for (const jsFile of ['multiplayer.js', 'runtime/support.js', 'runtime/peerjs.min.js', 'runtime/qrcode.js']) {
+            execFileSync(process.execPath, ['--check', jsFile], { stdio: 'inherit' });
+          }
+
+          // Verify all 32 card images referenced in deck JSON exist and are non-empty
+          const deck = JSON.parse(fs.readFileSync('assets/967882dc38cac91b71d33c0e1ce6eac5.json', 'utf8'));
+          if (!Array.isArray(deck.cards) || deck.cards.length !== 32) {
+            throw new Error(`Expected 32 cards in deck JSON, found ${deck.cards && deck.cards.length}`);
+          }
+          for (const card of deck.cards) {
+            const imgPath = card.img.replace(/^\.\//, '');
+            if (!fs.existsSync(imgPath) || fs.statSync(imgPath).size === 0) {
+              throw new Error(`Missing or empty card image for ${card.code}: ${imgPath}`);
+            }
+          }
+
+          // Verify all local relative ./ references in HTML files resolve to non-empty files
+          const htmlFiles = ['index.html', 'Main.dc.html', 'Retro.dc.html', 'Holiday.dc.html', 'multiplayer.html'];
+          const attrRe = /(?:src|href)=["'](\.\/[^"'?#]+)["']/g;
+          for (const htmlFile of htmlFiles) {
+            const html = fs.readFileSync(htmlFile, 'utf8');
+            if (html.includes('./_runtime/')) {
+              throw new Error(`${htmlFile} still references underscore path ./_runtime/`);
+            }
+            let m;
+            while ((m = attrRe.exec(html)) !== null) {
+              const target = m[1].replace(/^\.\//, '');
+              if (target.includes('{{')) continue;
+              if (!fs.existsSync(target) || fs.statSync(target).size === 0) {
+                throw new Error(`Broken or empty asset reference in ${htmlFile}: ${m[1]}`);
+              }
+            }
+          }
+
+          console.log('All pages, scripts, JSON data, and 32 card WebP assets verified!');
+          EOF
+
+      - name: Check Pages publishing mode
+        id: pages_mode
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MODE=$(gh api "repos/${{ github.repository }}/pages" --jq '.build_type' 2>/dev/null || echo "legacy")
+          echo "Detected Pages build_type: $MODE"
+          echo "build_type=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Stage clean Pages artifact
+        if: github.event_name != 'pull_request' && steps.pages_mode.outputs.build_type == 'workflow'
+        run: |
+          mkdir -p _site
+          cp -r index.html Main.dc.html Retro.dc.html Holiday.dc.html multiplayer.html multiplayer.css multiplayer.js canvas.json assets runtime _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request' && steps.pages_mode.outputs.build_type == 'workflow'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && steps.pages_mode.outputs.build_type == 'workflow'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && needs.verify.outputs.build_type == 'workflow'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
