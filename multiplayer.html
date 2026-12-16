@@ -259,16 +259,8 @@
          ==================================================================== -->
     <section id="arena-stage" class="arena-stage" aria-label="Multiplayer Card Table" hidden>
       <!-- Match Telemetry Sub-bar -->
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px" class="mono">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px">
-          <span id="arena-round-badge" style="color:#EDEAE3;font-weight:600;letter-spacing:.12em">ROUND 01</span>
-          <span style="color:#3A3934">·</span>
-          <span id="arena-clock-badge" style="color:#FF6F5E;letter-spacing:.1em">85s TO MIDNIGHT</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-          <button type="button" id="btn-round-log" class="btn btn-ghost btn-sm" style="min-height:30px;padding:0 12px;font-size:11.5px">Round Log (0)</button>
-          <span id="arena-hash-badge" style="font-size:11px;color:#8C887F;letter-spacing:.06em" title="Cryptographic deck shuffle commitment">SHA-256 —</span>
-        </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px" class="mono">
+        <button type="button" id="btn-round-log" class="btn btn-ghost btn-sm" style="min-height:30px;padding:0 12px;font-size:11.5px">Round Log (0)</button>
       </div>
 
       <!-- Player Seats & Stack Dominance Strip -->
@@ -288,11 +280,6 @@
 
         <!-- LEFT ZONE: YOUR ACTIVE CARD -->
         <div class="card-zone">
-          <div class="zone-caption">
-            <span>YOUR TOP CARD</span>
-            <span id="my-caption-code">—</span>
-          </div>
-
           <div id="my-card-pedestal" class="card-pedestal">
             <div id="my-deck-thickness" class="deck-thickness" aria-hidden="true"></div>
             <div id="my-tilt-rig" class="card-tilt-rig idle-transition">
@@ -343,9 +330,8 @@
             </div>
             <div id="bot-choice-banner" class="called-stat-banner bot-pending-banner" hidden></div>
             <div id="stat-buttons-list" class="stat-buttons-list"></div>
-            <div id="bot-reveal-bar" class="next-round-bar" hidden>
-              <span class="manual-step-hint mono">Inspect your card first · Space / Enter</span>
-              <button type="button" id="btn-reveal-bot-call" class="btn btn-primary btn-sm">Reveal Cards →</button>
+            <div id="bot-reveal-bar" class="next-round-bar bot-reveal-bar" hidden>
+              <button type="button" id="btn-reveal-bot-call" class="btn btn-primary btn-reveal-lg">Reveal Cards →</button>
             </div>
           </div>
 
@@ -370,8 +356,14 @@
 
       <!-- Quick Table Reactions over WebRTC -->
       <div class="quips-bar">
-        <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#8C887F;text-transform:uppercase">Table Remarks:</span>
-        <div id="quip-pills-container" class="quip-pills"></div>
+        <button type="button" id="btn-toggle-quips" class="quip-trigger-btn" aria-expanded="false" aria-controls="quip-pills-container" title="Quick table remarks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <span class="quip-trigger-dot" aria-hidden="true"></span>
+        </button>
+        <div id="quip-pills-container" class="quip-pills" hidden></div>
       </div>
     </section>
 

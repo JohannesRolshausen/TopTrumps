@@ -1578,6 +1578,17 @@ h1, h2, h3, blockquote, .disp {
   gap: 12px;
 }
 
+.bot-reveal-bar {
+  justify-content: center;
+}
+
+.btn-reveal-lg {
+  min-height: 46px;
+  padding: 0 28px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
 .manual-step-hint {
   font-size: 11px;
   color: var(--text-dim);
@@ -1646,15 +1657,59 @@ h1, h2, h3, blockquote, .disp {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 12px;
   padding: 6px 4px 0;
+}
+
+.quip-trigger-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.75);
+  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.quip-trigger-btn:hover {
+  background: var(--bg-elev-2);
+  border-color: var(--accent-coral);
+  transform: translateY(-2px);
+}
+.quip-trigger-btn.is-open {
+  background: var(--bg-elev-2);
+  border-color: var(--accent-coral);
+  color: var(--accent-coral);
+}
+
+.quip-trigger-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #FF4D4D;
+  border: 2px solid var(--bg-main);
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.7);
+  pointer-events: none;
 }
 
 .quip-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  animation: fadeSlideUp 0.2s var(--ease-spring) both;
+}
+.quip-pills[hidden] {
+  display: none;
 }
 
 .quip-btn {
