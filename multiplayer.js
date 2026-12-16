@@ -815,10 +815,12 @@
         potCount: 0,
         activeCallerId: null,
         myTopCardCode: null,
+        botPendingStatKey: null,
         hoveredStatKey: null,
         peerHoveredStatKey: null,
         players: [], // [{ id, name, kind, count, isTurn }]
         reveal: null, // { statKey, callerId, outcome, winnerId, cardsWonCount, entries: [...] }
+        history: [],
         summary: null,
         rematchVotes: []
       };
@@ -923,6 +925,7 @@
         lobbyClockHand: $('lobby-clock-hand'),
         roundBadge: $('arena-round-badge'),
         clockBadge: $('arena-clock-badge'),
+        btnRoundLog: $('btn-round-log'),
         hashBadge: $('arena-hash-badge'),
 
         myPedestal: $('my-card-pedestal'),
@@ -943,13 +946,17 @@
         pickingConsole: $('picking-console'),
         consoleTurnTitle: $('console-turn-title'),
         consoleTurnSub: $('console-turn-sub'),
+        botChoiceBanner: $('bot-choice-banner'),
         statButtonsList: $('stat-buttons-list'),
+        botRevealBar: $('bot-reveal-bar'),
+        btnRevealBotCall: $('btn-reveal-bot-call'),
 
         verdictConsole: $('verdict-console'),
         verdictEyebrow: $('verdict-eyebrow'),
+        verdictStatBadge: $('verdict-stat-badge'),
         verdictHeadline: $('verdict-headline'),
         duelBarsContainer: $('duel-bars-container'),
-        autoProgressWrap: $('auto-progress-wrap'),
+        manualNextHint: $('manual-next-hint'),
         btnNextRound: $('btn-next-round'),
 
         opponentsContainer: $('opponents-zone-container'),
@@ -967,7 +974,11 @@
         btnCloseRules: $('btn-close-rules'),
 
         debriefModal: $('debrief-modal'),
-        debriefBody: $('debrief-modal-body')
+        debriefBody: $('debrief-modal-body'),
+
+        historyModal: $('history-modal'),
+        historyBody: $('history-modal-body'),
+        btnCloseHistory: $('btn-close-history')
       };
     }
 
@@ -1158,7 +1169,21 @@
         if (e.target === this.dom.dossierModal) this.dom.dossierModal.hidden = true;
       });
 
-      // Next Round Button
+      // Round Log Modal
+      this.dom.btnRoundLog.addEventListener('click', () => {
+        this.openRoundLogModal();
+      });
+      this.dom.btnCloseHistory.addEventListener('click', () => {
+        this.dom.historyModal.hidden = true;
+      });
+      this.dom.historyModal.addEventListener('click', (e) => {
+        if (e.target === this.dom.historyModal) this.dom.historyModal.hidden = true;
+      });
+
+      // Manual Reveal of Bot's Chosen Stat & Manual Next Round Button
+      this.dom.btnRevealBotCall.addEventListener('click', () => {
+        this.requestBotReveal();
+      });
       this.dom.btnNextRound.addEventListener('click', () => {
         this.requestAdvanceRound();
       });
@@ -1169,21 +1194,38 @@
       // 3D Tilt & Specular Glare on My Active Card
       this.bindCardTiltInteraction();
 
-      // Keyboard Shortcuts: 1-7 to call stats when it's your turn, Space/Enter for Next Round, Esc for modals
+      // Keyboard Shortcuts: 1-7 to call stats when it's your turn, Space/Enter to reveal bot call or advance round, Esc for modals
       window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
         if (e.key === 'Escape') {
-          this.dom.dossierModal.hidden = true;
-          this.dom.rulesModal.hidden = true;
+          if (!this.dom.dossierModal.hidden) {
+            this.dom.dossierModal.hidden = true;
+            return;
+          }
+          if (!this.dom.historyModal.hidden) {
+            this.dom.historyModal.hidden = true;
+            return;
+          }
+          if (!this.dom.rulesModal.hidden) {
+            this.dom.rulesModal.hidden = true;
+            return;
+          }
           return;
         }
         if (!this.inMatch) return;
+        const anyModalOpen = !this.dom.dossierModal.hidden || !this.dom.rulesModal.hidden || !this.dom.historyModal.hidden || !this.dom.debriefModal.hidden;
+        if (anyModalOpen) return;
+
         if (this.view.phase === 'PICKING' && this.isMyTurn()) {
           const idx = parseInt(e.key, 10) - 1;
           if (idx >= 0 && idx < STATS.length) {
             e.preventDefault();
             this.callStat(STATS[idx].key);
           }
+        } else if (this.view.phase === 'PICKING' && this.isBotTurnPendingReveal() && (e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          this.requestBotReveal();
         } else if (this.view.phase === 'REVEAL' && (e.key === ' ' || e.key === 'Enter')) {
           e.preventDefault();
           this.requestAdvanceRound();
@@ -1428,8 +1470,8 @@
             p.personaKey = 'analyst';
             p.name = p.name + ' (Auto)';
             this.toast(`${p.name} took over disconnected seat.`);
+            this.prepareBotTurnIfNeeded();
             this.hostBroadcastMatchState();
-            this.maybeScheduleBotTurn();
           }
         }
       } else if (this.net.role === 'guest') {
@@ -1465,6 +1507,7 @@
       this.seats = [];
 
       this.dom.debriefModal.hidden = true;
+      this.dom.historyModal.hidden = true;
       this.dom.arenaStage.hidden = true;
       this.dom.lobbyStage.hidden = false;
       this.dom.btnLeaveTable.hidden = true;
@@ -1566,6 +1609,13 @@
           break;
         }
 
+        case 'REQ_BOT_REVEAL': {
+          if (this.net.role === 'host') {
+            this.hostConfirmBotCall(msg.round);
+          }
+          break;
+        }
+
         case 'REQ_NEXT_ROUND': {
           if (this.net.role === 'host') {
             this.hostAdvanceToNextRound();
@@ -1644,6 +1694,7 @@
         decks,
         pot: initialPot,
         activeCallerId: this.seats[startIdx].id,
+        botPendingStatKey: null,
         tiesCount: 0,
         cardWinsByCode: {},
         history: []
@@ -1669,8 +1720,8 @@
       // After choreographed deal animation finishes, broadcast personalized Round 1 state!
       setTimeout(() => {
         if (!this.hostState) return;
+        this.prepareBotTurnIfNeeded();
         this.hostBroadcastMatchState();
-        this.maybeScheduleBotTurn();
       }, 1150);
     }
 
@@ -1696,8 +1747,10 @@
           clockSeconds: hs.clockSeconds,
           potCount: hs.pot.length,
           activeCallerId: hs.activeCallerId,
+          botPendingStatKey: hs.botPendingStatKey || null,
           myTopCardCode: hs.decks[p.id][0] || null,
-          players: publicPlayers
+          players: publicPlayers,
+          history: hs.history
         };
         if (p.id === this.net.clientId) {
           this.applyRoundState(payload);
@@ -1715,6 +1768,7 @@
       if (!STATS.some((s) => s.key === statKey)) return;
 
       hs.phase = 'REVEAL';
+      hs.botPendingStatKey = null;
 
       // Active players who currently hold at least 1 card participate in the clash
       const contenders = hs.players.filter((p) => hs.decks[p.id].length > 0);
@@ -1791,15 +1845,34 @@
       }
 
       const statMeta = STATS.find((s) => s.key === statKey);
-      hs.history.push({
+      const callerPlayer = hs.players.find((p) => p.id === callerId);
+      const historyEntry = {
         round: hs.round,
+        callerId,
+        callerName: callerPlayer ? callerPlayer.name : 'Player',
+        statKey,
         statLabel: statMeta ? statMeta.label : statKey,
+        statHint: statMeta ? statMeta.hint : '',
         outcome,
+        winnerId,
         winnerName: winnerName || 'Midnight Pot (Tie)',
         winningCardCode: !isTie ? winners[0].cardCode : entries[0].cardCode,
-        cardsWonCount
-      });
+        cardsWonCount,
+        entries: entries.map((e) => {
+          const cObj = this.cardsByCode.get(e.cardCode);
+          return {
+            playerId: e.playerId,
+            playerName: e.playerName,
+            cardCode: e.cardCode,
+            cardName: cObj ? cObj.name : e.cardCode,
+            rawDisplay: e.rawDisplay,
+            isWinner: e.isWinner
+          };
+        })
+      };
+      hs.history.push(historyEntry);
 
+      const aliveRemaining = hs.players.filter((p) => hs.decks[p.id].length > 0).length;
       const revealMsg = {
         type: 'ROUND_REVEAL',
         round: hs.round,
@@ -1812,6 +1885,8 @@
         potCount: hs.pot.length,
         clockSeconds: hs.clockSeconds,
         entries,
+        isFinalRound: aliveRemaining <= 1,
+        historyEntry,
         updatedCounts: hs.players.map((p) => ({ id: p.id, count: hs.decks[p.id].length }))
       };
 
@@ -1820,12 +1895,7 @@
 
       // Maybe trigger a witty AI Bot reaction quip!
       this.maybeTriggerBotQuip(outcome, winnerId);
-
-      // Auto-advance timer (5.2s)
-      if (this.autoNextTimer) clearTimeout(this.autoNextTimer);
-      this.autoNextTimer = setTimeout(() => {
-        this.hostAdvanceToNextRound();
-      }, 5200);
+      // Note: No auto-advance timer — rounds stay open until the player clicks "Next Round →".
     }
 
     hostAdvanceToNextRound() {
@@ -1865,7 +1935,8 @@
             clockSeconds: hs.clockSeconds,
             mvpCode: mvpCode || (hs.history[0] && hs.history[0].winningCardCode) || 'A1',
             mvpWins: mvpWins || 1,
-            history: hs.history.slice(-8)
+            history: hs.history.slice(-8),
+            totalHistoryCount: hs.history.length
           };
           this.net.broadcastRaw({ type: 'MATCH_OVER', summary });
           this.applyMatchOver(summary);
@@ -1877,47 +1948,51 @@
         }
         hs.round += 1;
         hs.phase = 'PICKING';
+        this.prepareBotTurnIfNeeded();
         this.hostBroadcastMatchState();
-        this.maybeScheduleBotTurn();
       }, 520);
     }
 
-    maybeScheduleBotTurn() {
+    prepareBotTurnIfNeeded() {
       const hs = this.hostState;
       if (!hs || hs.phase !== 'PICKING') return;
+      if (this.botTurnTimer) {
+        clearTimeout(this.botTurnTimer);
+        this.botTurnTimer = null;
+      }
       const caller = hs.players.find((p) => p.id === hs.activeCallerId);
-      if (!caller || caller.kind !== 'bot') return;
+      if (!caller || caller.kind !== 'bot') {
+        hs.botPendingStatKey = null;
+        return;
+      }
 
       const topCode = hs.decks[caller.id][0];
       const card = this.cardsByCode.get(topCode);
-      if (!card) return;
+      const candidateStats = card
+        ? this.pickBotStatCandidates(card, caller.personaKey)
+        : [STATS[0].key];
+      hs.botPendingStatKey = candidateStats[0];
+    }
 
-      if (this.botTurnTimer) clearTimeout(this.botTurnTimer);
-
-      // Simulate bot inspecting 2 stats before calling
-      const candidateStats = this.pickBotStatCandidates(card, caller.personaKey);
-      setTimeout(() => {
-        if (!this.hostState || this.hostState.phase !== 'PICKING') return;
-        const peekMsg = { type: 'STAT_HOVER', statKey: candidateStats[1] || candidateStats[0] };
-        this.net.broadcastRaw(peekMsg);
-        this.view.peerHoveredStatKey = peekMsg.statKey;
-        this.renderPeerHoverCue();
-      }, 550);
-
-      this.botTurnTimer = setTimeout(() => {
-        if (!this.hostState || this.hostState.phase !== 'PICKING') return;
-        this.hostHandleStatCall(caller.id, candidateStats[0], hs.round);
-      }, 1350);
+    hostConfirmBotCall(roundNum) {
+      const hs = this.hostState;
+      if (!hs || hs.phase !== 'PICKING' || !hs.botPendingStatKey) return;
+      if (roundNum && roundNum !== hs.round) return;
+      const chosenStatKey = hs.botPendingStatKey;
+      hs.botPendingStatKey = null;
+      this.hostHandleStatCall(hs.activeCallerId, chosenStatKey, hs.round);
     }
 
     pickBotStatCandidates(card, personaKey) {
+      const persona = AI_PERSONAS[personaKey];
+      const style = (persona && persona.style) || personaKey;
       // Score each of the 7 stats on 0..100 normalized strength
       const scored = STATS.map((s) => {
         const ev = evaluateStat(card, s.key);
         let strength = ev.score < 0 ? 5 : ev.barPct;
-        if (personaKey === 'doomer' && (s.key === 'doom' || s.key === 'pdoom' && ev.score > 0)) {
+        if (style === 'doomer' && (s.key === 'doom' || (s.key === 'pdoom' && ev.score > 0) || s.key === 'year')) {
           strength += 14;
-        } else if (personaKey === 'bold' && (s.key === 'hypo' || s.key === 'power')) {
+        } else if (style === 'bold' && (s.key === 'hypo' || s.key === 'power')) {
           strength += 10;
         }
         // Slight human-like variance
@@ -1953,6 +2028,7 @@
     enterMatchArena(dealMsg) {
       this.inMatch = true;
       this.dom.debriefModal.hidden = true;
+      this.dom.historyModal.hidden = true;
       this.dom.lobbyStage.hidden = true;
       this.dom.arenaStage.hidden = false;
       this.dom.btnLeaveTable.hidden = false;
@@ -1964,7 +2040,10 @@
       this.view.potCount = dealMsg.potCount || 0;
       this.view.players = dealMsg.players || [];
       this.view.myTopCardCode = null;
+      this.view.botPendingStatKey = null;
       this.view.reveal = null;
+      this.view.history = [];
+      this.updateRoundLogButton();
 
       this.dom.roundBadge.textContent = 'SHUFFLING & DEALING…';
       this.dom.hashBadge.textContent = `SHA-256 ${dealMsg.deckHash}`;
@@ -1976,6 +2055,8 @@
       this.dom.myStampSlot.innerHTML = '';
       this.dom.pickingConsole.hidden = false;
       this.dom.verdictConsole.hidden = true;
+      this.dom.botChoiceBanner.hidden = true;
+      this.dom.botRevealBar.hidden = true;
       this.dom.consoleTurnTitle.textContent = 'Dealing 32 warnings…';
       this.dom.consoleTurnSub.textContent = 'Cryptographic shuffle verified over WebRTC.';
       this.dom.statButtonsList.innerHTML = '';
@@ -2030,11 +2111,16 @@
       this.view.clockSeconds = msg.clockSeconds;
       this.view.potCount = msg.potCount;
       this.view.activeCallerId = msg.activeCallerId;
+      this.view.botPendingStatKey = msg.botPendingStatKey || null;
       this.view.myTopCardCode = msg.myTopCardCode;
       this.view.players = msg.players;
       this.view.hoveredStatKey = null;
       this.view.peerHoveredStatKey = null;
       this.view.reveal = null;
+      if (Array.isArray(msg.history)) {
+        this.view.history = msg.history.slice();
+      }
+      this.updateRoundLogButton();
 
       this.dom.roundBadge.textContent = `ROUND ${String(msg.round).padStart(2, '0')}`;
       this.dom.hashBadge.textContent = `SHA-256 ${msg.deckHash}`;
@@ -2050,6 +2136,24 @@
 
     isMyTurn() {
       return this.view.phase === 'PICKING' && this.view.activeCallerId === this.net.clientId;
+    }
+
+    isBotTurnPendingReveal() {
+      return this.view.phase === 'PICKING' && Boolean(this.view.botPendingStatKey);
+    }
+
+    requestBotReveal() {
+      if (!this.isBotTurnPendingReveal()) return;
+      this.audio.clockTick(false);
+      if (this.net.role === 'host') {
+        this.hostConfirmBotCall(this.view.round);
+      } else {
+        this.view.phase = 'CALL_SENT';
+        this.net.broadcastRaw({
+          type: 'REQ_BOT_REVEAL',
+          round: this.view.round
+        });
+      }
     }
 
     renderSeatsStrip(deltas = null) {
@@ -2068,7 +2172,7 @@
         const turnLabel = p.count === 0
           ? 'OUT'
           : isTurn
-            ? (isMe ? 'YOUR CALL' : 'CALLING…')
+            ? (isMe ? 'YOUR CALL' : (this.view.botPendingStatKey ? 'CHOSE STAT' : 'CALLING…'))
             : 'READY';
 
         div.innerHTML = `
@@ -2158,6 +2262,9 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'oncard-stat-row';
+        if (this.view.botPendingStatKey === s.key) {
+          btn.classList.add('is-called');
+        }
         btn.dataset.oncardStat = s.key;
         btn.style.top = `${s.topPct}%`;
         btn.style.setProperty('--row-color', accent);
@@ -2207,6 +2314,7 @@
               ${this.getCardBackHtml()}
             </div>
           </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-opp-inspect="${opp.id}" hidden>${multi ? 'Inspect card ↗' : 'Source &amp; Why these numbers ↗'}</button>
         `;
         this.dom.opponentsContainer.appendChild(zone);
       });
@@ -2219,13 +2327,36 @@
       const myTurn = this.isMyTurn();
       const caller = this.view.players.find((p) => p.id === this.view.activeCallerId);
       const card = this.cardsByCode.get(this.view.myTopCardCode);
+      const botStatKey = this.view.botPendingStatKey;
+      const botStatMeta = botStatKey ? STATS.find((s) => s.key === botStatKey) : null;
 
       if (myTurn) {
+        this.dom.botChoiceBanner.hidden = true;
+        this.dom.botRevealBar.hidden = true;
         this.dom.consoleTurnTitle.textContent = 'Your call';
         this.dom.consoleTurnSub.textContent = 'Click a row directly on your card or below (keys 1–7)';
+      } else if (botStatMeta) {
+        const callerName = caller ? caller.name : 'AI Bot';
+        this.dom.consoleTurnTitle.textContent = `${callerName}’s call`;
+        this.dom.consoleTurnSub.textContent = 'AI chose a category — review your card, then click Reveal Cards.';
+        const myValHtml = card
+          ? `<span class="mono" style="font-size:12px;color:#CFCBC2">Your ${this.escapeHtml(botStatMeta.label)}: <strong style="color:#EDEAE3;font-size:14px">${this.escapeHtml(evaluateStat(card, botStatMeta.key).display)}</strong></span>`
+          : '';
+        this.dom.botChoiceBanner.innerHTML = `
+          <span class="verdict-eyebrow" style="color:#46DCD6">${this.escapeHtml(callerName)} chose</span>
+          <div class="called-stat-main">
+            <span class="called-stat-name">${this.escapeHtml(botStatMeta.label)}</span>
+            <span class="called-stat-rule">${this.escapeHtml(botStatMeta.hint)}</span>
+          </div>
+          ${myValHtml}
+        `;
+        this.dom.botChoiceBanner.hidden = false;
+        this.dom.botRevealBar.hidden = false;
       } else {
+        this.dom.botChoiceBanner.hidden = true;
+        this.dom.botRevealBar.hidden = true;
         this.dom.consoleTurnTitle.textContent = `${caller ? caller.name : 'Opponent'}’s call`;
-        this.dom.consoleTurnSub.textContent = 'Reading their warning…';
+        this.dom.consoleTurnSub.textContent = 'Waiting for opponent to pick a stat…';
       }
 
       this.dom.statButtonsList.innerHTML = '';
@@ -2234,16 +2365,17 @@
       const accent = uiAccent(card.color);
       STATS.forEach((s) => {
         const ev = evaluateStat(card, s.key);
+        const isBotChosen = botStatKey === s.key;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = `stat-btn-${s.key}`;
-        btn.className = 'stat-call-btn';
+        btn.className = `stat-call-btn ${isBotChosen ? 'bot-chosen' : ''}`;
         btn.dataset.consoleStat = s.key;
         btn.disabled = !myTurn;
 
         btn.innerHTML = `
           <span class="stat-key-hint">${s.keyNum}</span>
-          <span class="stat-name-col">${s.label}<small>${s.hint}</small></span>
+          <span class="stat-name-col">${s.label}${isBotChosen ? '<span class="bot-choice-pill">Chosen</span>' : ''}<small>${s.hint}</small></span>
           <span class="stat-meter-track"><span class="stat-meter-fill" style="width:${ev.barPct}%;background:${accent}"></span></span>
           <span class="stat-val-col">${this.escapeHtml(ev.display)}</span>
         `;
@@ -2307,8 +2439,14 @@
     applyRoundReveal(msg) {
       this.view.phase = 'REVEAL';
       this.view.reveal = msg;
+      this.view.botPendingStatKey = null;
       this.view.potCount = msg.potCount;
       this.view.clockSeconds = msg.clockSeconds;
+
+      if (msg.historyEntry && !this.view.history.some((h) => h.round === msg.historyEntry.round)) {
+        this.view.history.push(msg.historyEntry);
+      }
+      this.updateRoundLogButton();
 
       // Compute card deltas for floating +2 / -1 badges
       const deltas = {};
@@ -2363,6 +2501,7 @@
           const oncard = this.dom.opponentsContainer.querySelector(`[data-opp-oncard="${entry.playerId}"]`);
           const stampBox = this.dom.opponentsContainer.querySelector(`[data-opp-stamp="${entry.playerId}"]`);
           const ped = this.dom.opponentsContainer.querySelector(`[data-opp-pedestal="${entry.playerId}"]`);
+          const inspectBtn = this.dom.opponentsContainer.querySelector(`[data-opp-inspect="${entry.playerId}"]`);
 
           if (card && img) {
             this.setCardImage(img, card);
@@ -2372,6 +2511,15 @@
           }
           if (oncard && card) {
             oncard.innerHTML = `<span class="oncard-stat-row is-called" style="top:${statMeta.topPct}%;--row-color:${uiAccent(card.color)}"></span>`;
+          }
+          if (ped) {
+            ped.classList.add('is-inspectable');
+            ped.title = 'Click to view full card source & rubric';
+            ped.onclick = () => this.openCardDossier(entry.cardCode);
+          }
+          if (inspectBtn) {
+            inspectBtn.hidden = false;
+            inspectBtn.onclick = () => this.openCardDossier(entry.cardCode);
           }
           if (flipper) {
             flipper.classList.remove('opponent-thinking', 'is-facedown');
@@ -2406,7 +2554,14 @@
       this.dom.verdictConsole.hidden = false;
 
       const callerObj = this.view.players.find((p) => p.id === msg.callerId);
-      this.dom.verdictEyebrow.textContent = `${callerObj ? callerObj.name : 'Player'} called ${statMeta.label}${msg.statKey === 'year' ? ' (earlier wins)' : ''}`;
+      const isMyCall = msg.callerId === this.net.clientId;
+      this.dom.verdictEyebrow.textContent = isMyCall
+        ? 'YOU CHOSE CATEGORY'
+        : `${callerObj ? callerObj.name : 'OPPONENT'} CHOSE CATEGORY`;
+      this.dom.verdictStatBadge.innerHTML = `
+        <span class="called-stat-name">${this.escapeHtml(statMeta.label)}</span>
+        <span class="called-stat-rule">${this.escapeHtml(statMeta.hint)}</span>
+      `;
 
       if (msg.outcome === 'TIE') {
         this.dom.verdictHeadline.textContent = `Deadlock! Cards move to the Midnight Pot.`;
@@ -2439,8 +2594,7 @@
         this.dom.duelBarsContainer.appendChild(row);
       });
 
-      // Restart countdown progress bar cleanly
-      this.dom.autoProgressWrap.innerHTML = '<div class="auto-progress-fill" style="--round-delay:5200ms"></div>';
+      this.dom.btnNextRound.textContent = msg.isFinalRound ? 'Final Debrief →' : 'Next Round →';
     }
 
     requestAdvanceRound() {
@@ -2623,6 +2777,71 @@
       this.dom.dossierModal.hidden = false;
     }
 
+    updateRoundLogButton() {
+      if (!this.dom.btnRoundLog) return;
+      const count = (this.view.history || []).length;
+      this.dom.btnRoundLog.textContent = `Round Log (${count})`;
+    }
+
+    openRoundLogModal() {
+      const list = (this.view.history || []).slice().reverse();
+      if (!list.length) {
+        this.dom.historyBody.innerHTML = `
+          <p class="mono" style="margin:8px 0;font-size:13px;color:#A9A59C">
+            No completed rounds yet. Once a category is chosen and cards are revealed, every round will be logged here so you can inspect all played cards and values at any time.
+          </p>
+        `;
+        this.dom.historyModal.hidden = false;
+        return;
+      }
+
+      this.dom.historyBody.innerHTML = list.map((h) => {
+        const callerText = h.callerId === this.net.clientId
+          ? 'You'
+          : this.escapeHtml(h.callerName || 'Player');
+        const verdictText = h.outcome === 'TIE'
+          ? '<span style="color:#FFB648">Deadlock → Midnight Pot</span>'
+          : `<span style="color:#9BE36A">${this.escapeHtml(h.winnerId === this.net.clientId ? 'You' : h.winnerName)} won (+${h.cardsWonCount})</span>`;
+
+        const entriesHtml = (h.entries || []).map((e) => {
+          const card = this.cardsByCode.get(e.cardCode);
+          const acc = uiAccent(card && card.color);
+          const who = e.playerId === this.net.clientId ? 'You' : this.escapeHtml(e.playerName);
+          return `
+            <div class="round-log-entry ${e.isWinner ? 'is-winner' : ''}" data-log-card="${this.escapeHtml(e.cardCode)}" title="Click to inspect card details &amp; source">
+              <span>
+                <strong style="color:${acc}">${this.escapeHtml(e.cardCode)}</strong>
+                ${this.escapeHtml(e.cardName || (card && card.name) || '')}
+                <span style="color:#8C887F">(${who})</span>
+              </span>
+              <span style="color:#EDEAE3;font-weight:600">${this.escapeHtml(e.rawDisplay)}${e.isWinner ? ' · WIN' : ''} ↗</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="round-log-card">
+            <div class="round-log-header mono" style="font-size:12px">
+              <span>
+                <strong style="color:#FF6F5E">R${String(h.round).padStart(2, '0')}</strong>
+                · ${callerText} chose <strong style="color:#EDEAE3">${this.escapeHtml(h.statLabel)}</strong>
+              </span>
+              ${verdictText}
+            </div>
+            ${entriesHtml ? `<div class="round-log-entries">${entriesHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      this.dom.historyBody.querySelectorAll('[data-log-card]').forEach((el) => {
+        el.addEventListener('click', () => {
+          this.openCardDossier(el.dataset.logCard);
+        });
+      });
+
+      this.dom.historyModal.hidden = false;
+    }
+
     applyMatchOver(summary) {
       this.view.phase = 'GAMEOVER';
       this.view.summary = summary;
@@ -2631,12 +2850,17 @@
 
       this.audio.stampVerdict(didIWin, !summary.winnerId);
 
-      const historyHtml = (summary.history || []).map((h) => `
-        <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #22211E;font-size:12px" class="mono">
-          <span style="color:#8C887F">R${String(h.round).padStart(2, '0')} · ${this.escapeHtml(h.statLabel)}</span>
-          <span style="color:#EDEAE3">${this.escapeHtml(h.winnerName)} ${h.cardsWonCount ? `(+${h.cardsWonCount})` : ''}</span>
-        </div>
-      `).join('');
+      const historyHtml = (summary.history || []).map((h) => {
+        const callerLabel = h.callerName
+          ? `${h.callerId === this.net.clientId ? 'You' : this.escapeHtml(h.callerName)} → `
+          : '';
+        return `
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #22211E;font-size:12px" class="mono">
+            <span style="color:#8C887F">R${String(h.round).padStart(2, '0')} · ${callerLabel}<strong style="color:#CFCBC2">${this.escapeHtml(h.statLabel)}</strong></span>
+            <span style="color:#EDEAE3">${this.escapeHtml(h.winnerId === this.net.clientId ? 'You' : h.winnerName)} ${h.cardsWonCount ? `(+${h.cardsWonCount})` : ''}</span>
+          </div>
+        `;
+      }).join('');
 
       this.dom.debriefBody.innerHTML = `
         <p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:${didIWin ? '#9BE36A' : '#FF6F5E'}">
@@ -2677,6 +2901,7 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <button type="button" id="btn-rematch-now" class="btn btn-primary">Deal Rematch</button>
+          <button type="button" id="btn-debrief-log" class="btn btn-ghost">Inspect All Rounds</button>
           <button type="button" id="btn-debrief-lobby" class="btn btn-ghost">Return to Lobby</button>
         </div>
       `;
@@ -2690,6 +2915,10 @@
           this.net.broadcastRaw({ type: 'REMATCH_REQ' });
           this.toast('Rematch request sent to Host!');
         }
+      });
+
+      document.getElementById('btn-debrief-log').addEventListener('click', () => {
+        this.openRoundLogModal();
       });
 
       document.getElementById('btn-debrief-lobby').addEventListener('click', () => {
