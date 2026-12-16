@@ -923,10 +923,7 @@
         clashFelt: $('clash-felt'),
         feltClockHand: $('felt-clock-hand'),
         lobbyClockHand: $('lobby-clock-hand'),
-        roundBadge: $('arena-round-badge'),
-        clockBadge: $('arena-clock-badge'),
         btnRoundLog: $('btn-round-log'),
-        hashBadge: $('arena-hash-badge'),
 
         myPedestal: $('my-card-pedestal'),
         myTiltRig: $('my-tilt-rig'),
@@ -935,7 +932,6 @@
         myCardGlare: $('my-card-glare'),
         myOncardStats: $('my-oncard-stats'),
         myStampSlot: $('my-stamp-slot'),
-        myCardCaptionCode: $('my-caption-code'),
         myDeckThickness: $('my-deck-thickness'),
         btnInspectMyCard: $('btn-inspect-my-card'),
 
@@ -960,6 +956,7 @@
         btnNextRound: $('btn-next-round'),
 
         opponentsContainer: $('opponents-zone-container'),
+        btnToggleQuips: $('btn-toggle-quips'),
         quipsContainer: $('quip-pills-container'),
 
         fxLayer: $('fx-layer'),
@@ -1190,6 +1187,17 @@
 
       // Quick Table Quips
       this.renderQuipButtons();
+      if (this.dom.btnToggleQuips) {
+        this.dom.btnToggleQuips.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.setQuipsOpen(this.dom.quipsContainer.hidden);
+        });
+        document.addEventListener('click', (e) => {
+          if (!this.dom.quipsContainer.hidden && !e.target.closest('.quips-bar')) {
+            this.setQuipsOpen(false);
+          }
+        });
+      }
 
       // 3D Tilt & Specular Glare on My Active Card
       this.bindCardTiltInteraction();
@@ -1261,6 +1269,13 @@
       });
     }
 
+    setQuipsOpen(open) {
+      if (!this.dom.quipsContainer || !this.dom.btnToggleQuips) return;
+      this.dom.quipsContainer.hidden = !open;
+      this.dom.btnToggleQuips.classList.toggle('is-open', open);
+      this.dom.btnToggleQuips.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
     renderQuipButtons() {
       this.dom.quipsContainer.innerHTML = '';
       TABLE_QUIPS.forEach((q) => {
@@ -1268,7 +1283,10 @@
         b.type = 'button';
         b.className = 'quip-btn';
         b.textContent = q;
-        b.addEventListener('click', () => this.sendQuip(q));
+        b.addEventListener('click', () => {
+          this.sendQuip(q);
+          this.setQuipsOpen(false);
+        });
         this.dom.quipsContainer.appendChild(b);
       });
     }
@@ -2045,8 +2063,6 @@
       this.view.history = [];
       this.updateRoundLogButton();
 
-      this.dom.roundBadge.textContent = 'SHUFFLING & DEALING…';
-      this.dom.hashBadge.textContent = `SHA-256 ${dealMsg.deckHash}`;
       this.updateClockHands(85);
       this.renderSeatsStrip();
       this.renderOpponentPedestals();
@@ -2058,6 +2074,7 @@
       this.dom.botChoiceBanner.hidden = true;
       this.dom.botRevealBar.hidden = true;
       this.dom.consoleTurnTitle.textContent = 'Dealing 32 warnings…';
+      this.dom.consoleTurnSub.hidden = false;
       this.dom.consoleTurnSub.textContent = 'Cryptographic shuffle verified over WebRTC.';
       this.dom.statButtonsList.innerHTML = '';
 
@@ -2122,8 +2139,6 @@
       }
       this.updateRoundLogButton();
 
-      this.dom.roundBadge.textContent = `ROUND ${String(msg.round).padStart(2, '0')}`;
-      this.dom.hashBadge.textContent = `SHA-256 ${msg.deckHash}`;
       this.updateClockHands(msg.clockSeconds);
       this.dom.clashFelt.classList.remove('high-doom');
 
@@ -2237,7 +2252,6 @@
 
       if (!code || !this.cardsByCode.has(code)) {
         this.dom.myFlipper.className = 'card-flipper is-facedown';
-        this.dom.myCardCaptionCode.textContent = 'NO CARDS REMAINING';
         this.dom.myOncardStats.innerHTML = '';
         this.dom.btnInspectMyCard.disabled = true;
         return;
@@ -2246,7 +2260,6 @@
       const card = this.cardsByCode.get(code);
       this.dom.btnInspectMyCard.disabled = false;
       this.setCardImage(this.dom.myCardImg, card);
-      this.dom.myCardCaptionCode.innerHTML = `<b style="color:${uiAccent(card.color)}">${card.code}</b> · ${this.escapeHtml(card.name)}`;
 
       // Flip face-up smoothly
       this.dom.myFlipper.className = 'card-flipper deal-enter';
@@ -2334,21 +2347,15 @@
         this.dom.botChoiceBanner.hidden = true;
         this.dom.botRevealBar.hidden = true;
         this.dom.consoleTurnTitle.textContent = 'Your call';
+        this.dom.consoleTurnSub.hidden = false;
         this.dom.consoleTurnSub.textContent = 'Click a row directly on your card or below (keys 1–7)';
       } else if (botStatMeta) {
         const callerName = caller ? caller.name : 'AI Bot';
         this.dom.consoleTurnTitle.textContent = `${callerName}’s call`;
-        this.dom.consoleTurnSub.textContent = 'AI chose a category — review your card, then click Reveal Cards.';
-        const myValHtml = card
-          ? `<span class="mono" style="font-size:12px;color:#CFCBC2">Your ${this.escapeHtml(botStatMeta.label)}: <strong style="color:#EDEAE3;font-size:14px">${this.escapeHtml(evaluateStat(card, botStatMeta.key).display)}</strong></span>`
-          : '';
+        this.dom.consoleTurnSub.textContent = '';
+        this.dom.consoleTurnSub.hidden = true;
         this.dom.botChoiceBanner.innerHTML = `
           <span class="verdict-eyebrow" style="color:#46DCD6">${this.escapeHtml(callerName)} chose</span>
-          <div class="called-stat-main">
-            <span class="called-stat-name">${this.escapeHtml(botStatMeta.label)}</span>
-            <span class="called-stat-rule">${this.escapeHtml(botStatMeta.hint)}</span>
-          </div>
-          ${myValHtml}
         `;
         this.dom.botChoiceBanner.hidden = false;
         this.dom.botRevealBar.hidden = false;
@@ -2356,6 +2363,7 @@
         this.dom.botChoiceBanner.hidden = true;
         this.dom.botRevealBar.hidden = true;
         this.dom.consoleTurnTitle.textContent = `${caller ? caller.name : 'Opponent'}’s call`;
+        this.dom.consoleTurnSub.hidden = false;
         this.dom.consoleTurnSub.textContent = 'Waiting for opponent to pick a stat…';
       }
 
@@ -2704,9 +2712,6 @@
       }
       if (this.dom.lobbyClockHand) {
         this.dom.lobbyClockHand.style.transform = `rotate(${deg.toFixed(2)}deg)`;
-      }
-      if (this.dom.clockBadge) {
-        this.dom.clockBadge.textContent = `${clamped}s TO MIDNIGHT`;
       }
       if (tickSound) {
         this.audio.clockTick(clamped <= 45);
