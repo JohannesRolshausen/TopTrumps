@@ -118,7 +118,7 @@ h1, h2, h3, blockquote, .disp {
   position: relative;
   z-index: 20;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1580px;
   margin: 0 auto;
   padding: 16px 32px;
   display: flex;
@@ -142,7 +142,7 @@ h1, h2, h3, blockquote, .disp {
   gap: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.2em;
 }
@@ -169,7 +169,7 @@ h1, h2, h3, blockquote, .disp {
   border-radius: 999px;
   background: var(--bg-elev);
   border: 1px solid var(--line-card);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -215,17 +215,18 @@ h1, h2, h3, blockquote, .disp {
   justify-content: center;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   border-radius: 12px;
-  padding: 0 18px;
+  padding: 0 20px;
   min-height: 44px;
   cursor: pointer;
   text-decoration: none;
   border: 1px solid transparent;
   transition: transform 0.2s var(--ease-spring), filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   user-select: none;
+  touch-action: manipulation;
 }
 .btn:hover:not(:disabled) {
   transform: translateY(-2px);
@@ -273,9 +274,9 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .btn-sm {
-  min-height: 36px;
-  padding: 0 13px;
-  font-size: 12px;
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 12.5px;
   border-radius: 9px;
 }
 
@@ -728,12 +729,26 @@ h1, h2, h3, blockquote, .disp {
   z-index: 5;
   flex: 1 1 auto;
   width: 100%;
-  max-width: 1420px;
+  max-width: 1580px;
   margin: 0 auto;
-  padding: 14px 28px 26px;
+  padding: 16px 30px 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+.arena-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.round-log-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
 }
 
 /* Seats & Stack Dominance Strip */
@@ -741,16 +756,17 @@ h1, h2, h3, blockquote, .disp {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 12px;
+  gap: 14px;
 }
 
 .player-hud {
-  flex: 1 1 220px;
+  flex: 1 1 240px;
+  min-width: 0;
   position: relative;
   background: var(--bg-elev);
   border: 1px solid var(--line-card);
   border-radius: 16px;
-  padding: 12px 16px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -768,19 +784,20 @@ h1, h2, h3, blockquote, .disp {
 .player-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
 
 .player-name-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-width: 0;
 }
 
 .player-name {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 17px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -788,14 +805,15 @@ h1, h2, h3, blockquote, .disp {
 
 .turn-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 111, 94, 0.15);
   color: var(--accent-coral);
+  flex-shrink: 0;
 }
 .turn-tag.waiting {
   background: var(--bg-main);
@@ -804,8 +822,8 @@ h1, h2, h3, blockquote, .disp {
 
 .dominance-track {
   width: 100%;
-  max-width: 150px;
-  height: 4px;
+  max-width: 180px;
+  height: 5px;
   border-radius: 999px;
   background: var(--line-subtle);
   overflow: hidden;
@@ -824,15 +842,16 @@ h1, h2, h3, blockquote, .disp {
 .stack-counter-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   position: relative;
+  flex-shrink: 0;
 }
 
 /* Visual miniature stacked deck icon */
 .mini-deck-visual {
   position: relative;
-  width: 22px;
-  height: 32px;
+  width: 24px;
+  height: 34px;
   border-radius: 3px;
   background: var(--bg-main);
   border: 1.5px solid var(--text-secondary);
@@ -854,11 +873,11 @@ h1, h2, h3, blockquote, .disp {
 
 .stack-count-num {
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 800;
   line-height: 1;
   color: var(--text-primary);
-  min-width: 34px;
+  min-width: 38px;
   text-align: right;
 }
 
@@ -867,9 +886,9 @@ h1, h2, h3, blockquote, .disp {
   right: -4px;
   top: -18px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   pointer-events: none;
   animation: deltaRise 1.35s var(--ease-out-expo) forwards;
@@ -900,7 +919,7 @@ h1, h2, h3, blockquote, .disp {
   color: var(--bg-main);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
   padding: 7px 14px;
   border-radius: 12px;
@@ -935,17 +954,17 @@ h1, h2, h3, blockquote, .disp {
     #111110;
   border: 1px solid var(--line-card);
   border-radius: 26px;
-  padding: 24px 28px;
+  padding: 28px 32px;
   display: grid;
-  grid-template-columns: minmax(250px, 330px) minmax(290px, 1fr) minmax(250px, 330px);
-  gap: 26px;
+  grid-template-columns: minmax(290px, 385px) minmax(350px, 1fr) minmax(290px, 385px);
+  gap: 30px;
   align-items: center;
   overflow: hidden;
-  min-height: 560px;
+  min-height: 640px;
 }
 
 .clash-felt.multi-opponents {
-  grid-template-columns: minmax(240px, 300px) minmax(270px, 1fr) minmax(300px, 430px);
+  grid-template-columns: minmax(275px, 345px) minmax(320px, 1fr) minmax(340px, 490px);
 }
 
 /* Etched Doomsday Clock Watermark in Center of Felt */
@@ -953,8 +972,8 @@ h1, h2, h3, blockquote, .disp {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(540px, 68vw);
-  height: min(540px, 68vw);
+  width: min(600px, 68vw);
+  height: min(600px, 68vw);
   transform: translate(-50%, -50%);
   pointer-events: none;
   opacity: 0.42;
@@ -968,6 +987,7 @@ h1, h2, h3, blockquote, .disp {
 /* Card Slot Pedestal */
 .opponents-single-wrap {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -977,6 +997,7 @@ h1, h2, h3, blockquote, .disp {
   position: relative;
   z-index: 4;
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -985,14 +1006,14 @@ h1, h2, h3, blockquote, .disp {
 
 .zone-caption {
   width: 100%;
-  max-width: 312px;
+  max-width: 375px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -1010,7 +1031,7 @@ h1, h2, h3, blockquote, .disp {
 /* Physical Card Stack & 3D Card Stage */
 .card-pedestal {
   position: relative;
-  width: min(312px, 100%);
+  width: min(375px, 100%);
   aspect-ratio: 720 / 1120;
   perspective: 1600px;
 }
@@ -1161,33 +1182,33 @@ h1, h2, h3, blockquote, .disp {
   position: relative;
   text-align: center;
   background: var(--bg-main);
-  padding: 20px 16px;
-  border-radius: 8px;
+  padding: 24px 20px;
+  border-radius: 10px;
   border: 1px solid var(--line-subtle);
 }
 .card-back-emblem .em-top {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 28px;
   line-height: 1;
   font-style: italic;
   color: var(--text-primary);
 }
 .card-back-emblem .em-main {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 35px;
   line-height: 1.06;
   font-weight: 800;
   color: var(--accent-coral);
 }
 .card-back-dots {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .card-back-dots span {
-  width: 6.5px;
-  height: 6.5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
@@ -1215,6 +1236,7 @@ h1, h2, h3, blockquote, .disp {
   padding: 0;
   margin: 0;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.15s ease, box-shadow 0.18s ease, transform 0.15s ease;
 }
 .oncard-stats-layer:not(.interactive) .oncard-stat-row {
@@ -1244,14 +1266,14 @@ h1, h2, h3, blockquote, .disp {
   right: 11%;
   top: 34%;
   z-index: 12;
-  padding: 10px 0;
+  padding: 12px 0;
   text-align: center;
   border: 3px solid var(--accent-coral);
   border-radius: 9px;
   color: var(--accent-coral);
   background: rgba(14, 14, 13, 0.88);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1283,9 +1305,10 @@ h1, h2, h3, blockquote, .disp {
 /* Multi-opponent 2x2 / 1x2 compact card layout (for 3-4 players) */
 .opponents-multi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 16px;
   width: 100%;
+  min-width: 0;
 }
 
 /* ==========================================================================
@@ -1294,9 +1317,10 @@ h1, h2, h3, blockquote, .disp {
 .center-console {
   position: relative;
   z-index: 5;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   align-items: stretch;
   justify-content: center;
 }
@@ -1307,12 +1331,12 @@ h1, h2, h3, blockquote, .disp {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 12px 18px;
   border-radius: 14px;
   background: rgba(255, 182, 72, 0.1);
   border: 1px solid rgba(255, 182, 72, 0.42);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--accent-amber);
   animation: fadeSlideUp 0.3s var(--ease-spring) both;
 }
@@ -1335,12 +1359,13 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .console-box {
+  min-width: 0;
   background: rgba(21, 21, 19, 0.92);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line-card);
-  border-radius: 20px;
-  padding: 20px 22px;
+  border-radius: 22px;
+  padding: 24px 26px;
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
 }
 
@@ -1349,37 +1374,46 @@ h1, h2, h3, blockquote, .disp {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .console-title {
   margin: 0;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
+}
+
+.console-sub {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 .stat-buttons-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .stat-call-btn {
   display: grid;
-  grid-template-columns: 22px minmax(105px, 1.1fr) minmax(60px, 1fr) auto;
+  grid-template-columns: 26px minmax(125px, 1.15fr) minmax(64px, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 9px 13px;
-  border-radius: 11px;
+  min-height: 54px;
+  padding: 11px 15px;
+  border-radius: 12px;
   background: var(--bg-main);
   border: 1px solid var(--line-subtle);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14.5px;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 0.16s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease;
 }
 .stat-call-btn:hover:not(:disabled),
@@ -1407,8 +1441,8 @@ h1, h2, h3, blockquote, .disp {
   background: var(--bg-main);
   border: 1px solid rgba(255, 111, 94, 0.48);
   border-radius: 14px;
-  padding: 12px 15px;
-  margin-bottom: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1426,39 +1460,39 @@ h1, h2, h3, blockquote, .disp {
 }
 .called-stat-name {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.1;
   color: var(--text-primary);
 }
 .called-stat-rule {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--accent-amber);
   letter-spacing: 0.06em;
 }
 .bot-choice-pill {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: var(--accent-coral);
   color: var(--bg-main);
-  margin-left: 6px;
+  margin-left: 7px;
   vertical-align: middle;
 }
 
 .stat-key-hint {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text-dim);
   border: 1px solid var(--line-card);
-  border-radius: 5px;
-  width: 20px;
-  height: 20px;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1466,20 +1500,22 @@ h1, h2, h3, blockquote, .disp {
 
 .stat-name-col {
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  min-width: 0;
 }
 .stat-name-col small {
   display: block;
-  font-size: 9.5px;
+  margin-top: 2px;
+  font-size: 11.5px;
   color: var(--text-dim);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: none;
 }
 
 .stat-meter-track {
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
   background: #2A2924;
   overflow: hidden;
@@ -1492,10 +1528,11 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .stat-val-col {
-  font-size: 14.5px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-primary);
   text-align: right;
+  white-space: nowrap;
 }
 
 /* Clash Verdict Comparison View */
@@ -1505,7 +1542,7 @@ h1, h2, h3, blockquote, .disp {
 
 .verdict-eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-coral);
@@ -1514,23 +1551,23 @@ h1, h2, h3, blockquote, .disp {
 
 .verdict-headline {
   margin: 0;
-  font-size: 25px;
+  font-size: 30px;
   line-height: 1.15;
   font-weight: 700;
 }
 
 .duel-bars {
-  margin-top: 16px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .duel-row {
   background: var(--bg-main);
   border: 1px solid var(--line-card);
-  border-radius: 13px;
-  padding: 11px 14px;
+  border-radius: 14px;
+  padding: 14px 16px;
   transition: border-color 0.3s ease;
 }
 .duel-row.is-winner {
@@ -1542,14 +1579,20 @@ h1, h2, h3, blockquote, .disp {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14.5px;
+}
+
+.duel-row-val {
+  font-size: 18px;
+  color: var(--text-primary);
+  flex-shrink: 0;
 }
 
 .duel-bar-track {
-  margin-top: 8px;
-  height: 6px;
+  margin-top: 9px;
+  height: 7px;
   border-radius: 999px;
   background: var(--line-subtle);
   overflow: hidden;
@@ -1568,15 +1611,15 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .duel-why {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
+  margin: 9px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
 .next-round-bar {
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--line-subtle);
   display: flex;
   flex-wrap: wrap;
@@ -1585,22 +1628,28 @@ h1, h2, h3, blockquote, .disp {
   gap: 12px;
 }
 
+.btn-next-round {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
 .bot-reveal-bar {
   justify-content: center;
 }
 
 .btn-reveal-lg {
-  min-height: 46px;
-  padding: 0 28px;
-  font-size: 15px;
+  min-height: 50px;
+  padding: 0 32px;
+  font-size: 16px;
   border-radius: 12px;
 }
 
 .manual-step-hint {
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--text-dim);
   letter-spacing: 0.04em;
-  flex: 1 1 160px;
+  flex: 1 1 180px;
 }
 
 .round-log-list {
@@ -1671,8 +1720,8 @@ h1, h2, h3, blockquote, .disp {
 
 .quip-trigger-btn {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: var(--bg-elev);
   border: 1px solid var(--line-strong);
@@ -1682,6 +1731,7 @@ h1, h2, h3, blockquote, .disp {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
   box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.75);
   transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -1712,7 +1762,7 @@ h1, h2, h3, blockquote, .disp {
 .quip-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
   animation: fadeSlideUp 0.2s var(--ease-spring) both;
 }
 .quip-pills[hidden] {
@@ -1724,10 +1774,11 @@ h1, h2, h3, blockquote, .disp {
   border: 1px solid var(--line-card);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 6px 11px;
+  font-size: 12.5px;
+  padding: 7px 13px;
   border-radius: 999px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.18s ease;
 }
 .quip-btn:hover {
@@ -1822,6 +1873,7 @@ h1, h2, h3, blockquote, .disp {
   background: var(--bg-elev);
   color: var(--text-primary);
   cursor: pointer;
+  touch-action: manipulation;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1831,6 +1883,50 @@ h1, h2, h3, blockquote, .disp {
 .modal-close:hover {
   background: var(--bg-elev-2);
   transform: scale(1.06);
+}
+
+.rules-sheet {
+  width: min(680px, 100%);
+  padding: 36px 40px;
+}
+
+.history-sheet {
+  width: min(760px, 100%);
+  padding: 34px 38px;
+}
+
+.modal-title-lg {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.05;
+  padding-right: 40px;
+}
+
+.modal-title-md {
+  margin: 0 0 18px;
+  font-size: 34px;
+  line-height: 1.08;
+  padding-right: 40px;
+}
+
+.rules-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+.rules-list li {
+  display: flex;
+  gap: 14px;
+}
+.rules-list li > strong {
+  color: var(--accent-coral);
+  flex-shrink: 0;
 }
 
 .dossier-layout {
@@ -1878,6 +1974,30 @@ h1, h2, h3, blockquote, .disp {
   padding: 16px 18px;
 }
 
+.page-footer {
+  width: 100%;
+  max-width: 1580px;
+  margin: 24px auto 0;
+  padding: 14px 30px 18px;
+  border-top: 1px solid var(--line-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 5;
+}
+.page-footer span {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.page-footer a {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
 .toast-stack {
   position: fixed;
   right: 22px;
@@ -1908,7 +2028,10 @@ h1, h2, h3, blockquote, .disp {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
+  .topbar {
+    padding: 14px 20px;
+  }
   .lobby-stage {
     grid-template-columns: 1fr;
     gap: 38px;
@@ -1917,10 +2040,15 @@ h1, h2, h3, blockquote, .disp {
   .lobby-showcase {
     max-width: 440px;
   }
+  .arena-stage {
+    padding: 14px 20px 26px;
+  }
   .clash-felt,
   .clash-felt.multi-opponents {
-    grid-template-columns: 1fr 1fr;
-    padding: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 22px 20px;
+    gap: 22px;
+    min-height: 0;
   }
   .center-console {
     grid-column: 1 / -1;
@@ -1930,29 +2058,329 @@ h1, h2, h3, blockquote, .disp {
 
 @media (max-width: 680px) {
   .topbar {
-    padding: 14px 16px;
+    padding: 10px 12px;
+    gap: 8px 10px;
+  }
+  .brand-cluster {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-link {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    gap: 8px;
+  }
+  .telemetry-chip {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .telemetry-chip span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .topbar-actions .btn-sm {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+  body.in-arena #link-back-edition {
+    display: none;
+  }
+
+  /* Lobby mobile spacing */
+  .lobby-stage {
+    padding: 18px 14px 32px;
+    gap: 28px;
+  }
+  .lobby-headline {
+    font-size: clamp(38px, 10.5vw, 54px);
+  }
+  .lobby-lead {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .lobby-panel {
+    margin-top: 20px;
+    padding: 18px 16px 20px;
+    border-radius: 18px;
+  }
+  .lobby-showcase {
+    max-width: 320px;
+  }
+  .room-code-big {
+    font-size: 28px;
   }
   .split-actions {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .room-share-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Arena compact chrome & larger cards */
   .arena-stage {
-    padding: 10px 14px 24px;
+    padding: 8px 10px 20px;
+    gap: 10px;
   }
+  .arena-subbar {
+    gap: 8px;
+  }
+  .round-log-btn {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  /* 2-column compact seats HUD so game starts high above the fold */
+  .seats-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .player-hud {
+    flex: none;
+    padding: 9px 11px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+  .player-meta {
+    gap: 4px;
+  }
+  .player-name-row {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .player-name {
+    font-size: 13.5px;
+    max-width: 100%;
+  }
+  .turn-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+  }
+  .dominance-track {
+    max-width: 100%;
+    height: 4px;
+    margin-top: 1px;
+  }
+  .mini-deck-visual {
+    display: none;
+  }
+  .stack-count-num {
+    font-size: 26px;
+    min-width: 24px;
+  }
+  .quip-bubble {
+    left: 6px;
+    max-width: min(230px, 72vw);
+    white-space: normal;
+    font-size: 13.5px;
+    padding: 6px 10px;
+  }
+  .player-hud:nth-child(even) .quip-bubble {
+    left: auto;
+    right: 6px;
+  }
+  .player-hud:nth-child(even) .quip-bubble::after {
+    left: auto;
+    right: 16px;
+  }
+
+  /* Main Felt: natural ergonomic stack — Your Card -> Controls/Verdict -> Opponent Card */
   .clash-felt,
   .clash-felt.multi-opponents {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+  .center-console {
+    grid-column: auto;
+    order: 0;
+    gap: 12px;
+  }
+  .card-zone {
+    gap: 12px;
   }
   .card-pedestal {
-    width: min(268px, 76vw);
+    width: min(334px, 84vw);
   }
+  .zone-caption {
+    max-width: min(334px, 84vw);
+    font-size: 12px;
+    gap: 8px;
+  }
+  .card-back-emblem {
+    padding: 18px 16px;
+  }
+  .card-back-emblem .em-top {
+    font-size: 24px;
+  }
+  .card-back-emblem .em-main {
+    font-size: 30px;
+  }
+  .card-stamp {
+    font-size: 20px;
+    padding: 10px 0;
+  }
+
+  /* Mobile Console & Touch-Friendly Stat Buttons */
+  .console-box {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .console-header {
+    margin-bottom: 12px;
+  }
+  .console-title {
+    font-size: 25px;
+  }
+  .console-sub {
+    font-size: 12.5px;
+  }
+  .stat-buttons-list {
+    gap: 7px;
+  }
+  .stat-call-btn {
+    grid-template-columns: minmax(0, 1fr) 48px auto;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .stat-call-btn:hover:not(:disabled),
+  .stat-call-btn.is-hovered:not(:disabled) {
+    transform: none;
+  }
+  .stat-key-hint {
+    display: none;
+  }
+  .stat-name-col small {
+    font-size: 11px;
+  }
+  .stat-val-col {
+    font-size: 16px;
+  }
+
+  /* Mobile Verdict Panel */
+  .called-stat-banner {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .called-stat-name {
+    font-size: 23px;
+  }
+  .called-stat-rule {
+    font-size: 12px;
+  }
+  .verdict-eyebrow {
+    font-size: 11.5px;
+  }
+  .verdict-headline {
+    font-size: 24px;
+  }
+  .duel-bars {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .duel-row {
+    padding: 12px 13px;
+  }
+  .duel-row-top {
+    font-size: 13.5px;
+  }
+  .duel-row-val {
+    font-size: 16.5px;
+  }
+  .duel-why {
+    font-size: 13.5px;
+  }
+  .next-round-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .btn-next-round,
+  .btn-reveal-lg {
+    width: 100%;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .manual-step-hint {
+    flex: none;
+    text-align: center;
+    font-size: 11.5px;
+  }
+
+  /* Multi-opponents grid on mobile */
+  .opponents-multi-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Modals & Footer on mobile */
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-sheet {
+    max-height: calc(100dvh - 20px);
+    border-radius: 18px;
+  }
+  .rules-sheet,
+  .history-sheet,
   .debrief-sheet,
   .dossier-info-col {
-    padding: 24px 20px;
+    padding: 24px 18px;
+  }
+  .dossier-card-col {
+    padding: 22px 18px;
+  }
+  .modal-title-lg {
+    font-size: 28px;
+  }
+  .modal-title-md {
+    font-size: 26px;
+  }
+  .rules-list {
+    font-size: 15px;
+    gap: 12px;
+  }
+  .page-footer {
+    margin-top: 16px;
+    padding: 12px 14px 16px;
+  }
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stat-call-btn {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .stat-meter-track {
+    display: none;
+  }
+  .card-pedestal {
+    width: min(312px, 86vw);
+  }
+  .zone-caption {
+    max-width: min(312px, 86vw);
   }
 }
 

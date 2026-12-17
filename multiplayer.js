@@ -1248,6 +1248,7 @@
       let tiltEndTimer = null;
 
       ped.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
         const rect = ped.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         if (tiltEndTimer) {
@@ -1540,6 +1541,7 @@
       this.dom.arenaStage.hidden = true;
       this.dom.lobbyStage.hidden = false;
       this.dom.btnLeaveTable.hidden = true;
+      document.body.classList.remove('in-arena');
       this.dom.roomLounge.hidden = true;
       this.dom.roomActionsSplit.hidden = false;
       this.updateTelemetryChip('idle', 'P2P STANDBY');
@@ -2061,6 +2063,7 @@
       this.dom.lobbyStage.hidden = true;
       this.dom.arenaStage.hidden = false;
       this.dom.btnLeaveTable.hidden = false;
+      document.body.classList.add('in-arena');
 
       this.view.phase = 'DEALING';
       this.view.deckTotal = dealMsg.deckTotal;
@@ -2158,6 +2161,10 @@
       this.renderMyCard();
       this.renderOpponentPedestals();
       this.renderPickingConsole();
+
+      if (window.innerWidth <= 680 && window.scrollY > 120) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     isMyTurn() {
@@ -2364,7 +2371,7 @@
         this.dom.botRevealBar.hidden = true;
         this.dom.consoleTurnTitle.textContent = 'Your call';
         this.dom.consoleTurnSub.hidden = false;
-        this.dom.consoleTurnSub.textContent = 'Click a row directly on your card or below (keys 1–7)';
+        this.dom.consoleTurnSub.textContent = 'Click a stat on your card or below (keys 1–7)';
       } else if (botStatMeta) {
         const callerName = caller ? caller.name : 'AI Bot';
         this.dom.consoleTurnTitle.textContent = `${callerName}’s call`;
@@ -2609,7 +2616,7 @@
         row.innerHTML = `
           <div class="duel-row-top">
             <span><strong style="color:${uiAccent(card && card.color)}">${entry.cardCode}</strong> ${this.escapeHtml(card ? card.name : '')} <span style="color:#8C887F">(${isMe ? 'You' : this.escapeHtml(entry.playerName)})</span></span>
-            <strong style="font-size:15px;color:#EDEAE3">${this.escapeHtml(entry.rawDisplay)}</strong>
+            <strong class="duel-row-val">${this.escapeHtml(entry.rawDisplay)}</strong>
           </div>
           <div class="duel-bar-track">
             <div class="duel-bar-fill" style="width:${entry.barPct}%;${entry.isWinner ? `background:${uiAccent(card && card.color)}` : ''}"></div>

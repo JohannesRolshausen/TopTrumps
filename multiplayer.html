@@ -259,8 +259,8 @@
          ==================================================================== -->
     <section id="arena-stage" class="arena-stage" aria-label="Multiplayer Card Table" hidden>
       <!-- Match Telemetry Sub-bar -->
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px" class="mono">
-        <button type="button" id="btn-round-log" class="btn btn-ghost btn-sm" style="min-height:30px;padding:0 12px;font-size:11.5px">Round Log (0)</button>
+      <div class="arena-subbar mono">
+        <button type="button" id="btn-round-log" class="btn btn-ghost btn-sm round-log-btn">Round Log (0)</button>
       </div>
 
       <!-- Player Seats & Stack Dominance Strip -->
@@ -279,7 +279,7 @@
         </svg>
 
         <!-- LEFT ZONE: YOUR ACTIVE CARD -->
-        <div class="card-zone">
+        <div class="card-zone my-card-zone">
           <div id="my-card-pedestal" class="card-pedestal">
             <div id="my-deck-thickness" class="deck-thickness" aria-hidden="true"></div>
             <div id="my-tilt-rig" class="card-tilt-rig idle-transition">
@@ -325,7 +325,7 @@
             <div class="console-header">
               <div>
                 <h2 id="console-turn-title" class="console-title">Your call</h2>
-                <p id="console-turn-sub" class="mono" style="margin:4px 0 0;font-size:11.5px;color:#A9A59C">Click a stat on your card or below</p>
+                <p id="console-turn-sub" class="console-sub mono">Click a stat on your card or below</p>
               </div>
             </div>
             <div id="bot-choice-banner" class="called-stat-banner bot-pending-banner" hidden></div>
@@ -345,7 +345,7 @@
             <div id="duel-bars-container" class="duel-bars"></div>
             <div class="next-round-bar">
               <span id="manual-next-hint" class="manual-step-hint mono">Click any card or row for full details · Space / Enter</span>
-              <button type="button" id="btn-next-round" class="btn btn-ivory btn-sm">Next Round →</button>
+              <button type="button" id="btn-next-round" class="btn btn-ivory btn-next-round">Next Round →</button>
             </div>
           </div>
         </div>
@@ -387,16 +387,16 @@
          MODAL 2: HOW TO PLAY RULES
          ==================================================================== -->
     <div id="rules-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" hidden>
-      <div class="modal-sheet" style="width:min(680px,100%);padding:36px 40px">
+      <div class="modal-sheet rules-sheet">
         <button type="button" id="btn-close-rules" class="modal-close" aria-label="Close rules">✕</button>
         <p class="mono" style="margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFB648">How to play</p>
-        <h2 id="rules-modal-title" style="margin:0;font-size:38px;line-height:1.05">Highest number takes the round.</h2>
-        <ol style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16.5px;line-height:1.5;color:#DAD6CD">
-          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">01</strong><span>The deck is shuffled cryptographically and dealt face down between all seated players (2 to 4). You only see your own top card.</span></li>
-          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">02</strong><span>The active caller picks any of the 7 stats—click directly on the stat row on your card, click in the center console, or press keys <code class="mono">1</code>–<code class="mono">7</code>.</span></li>
-          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">03</strong><span>Every opponent’s top card flips in 3D simultaneously. Highest number wins all played cards and calls the next round.</span></li>
-          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">04</strong><span><strong>Special rules:</strong> For <em>Year</em>, the <strong>earlier year wins</strong> because they warned first (1863 beats 1951 beats 2026). A <code class="mono">“?”</code> on P(doom) or <code class="mono">“no Wikipedia page yet”</code> on Fame loses against any number.</span></li>
-          <li style="display:flex;gap:14px"><strong class="mono" style="color:#FF6F5E">05</strong><span><strong>Deadlock Ties:</strong> Tied cards move to the <em>Midnight Pot</em> in the center of the table. The next round winner sweeps the entire pot too! Whoever collects the whole deck wins.</span></li>
+        <h2 id="rules-modal-title" class="modal-title-lg">Highest number takes the round.</h2>
+        <ol class="rules-list">
+          <li><strong class="mono">01</strong><span>The deck is shuffled cryptographically and dealt face down between all seated players (2 to 4). You only see your own top card.</span></li>
+          <li><strong class="mono">02</strong><span>The active caller picks any of the 7 stats—click directly on the stat row on your card, click in the center console, or press keys <code class="mono">1</code>–<code class="mono">7</code>.</span></li>
+          <li><strong class="mono">03</strong><span>Every opponent’s top card flips in 3D simultaneously. Highest number wins all played cards and calls the next round.</span></li>
+          <li><strong class="mono">04</strong><span><strong>Special rules:</strong> For <em>Year</em>, the <strong>earlier year wins</strong> because they warned first (1863 beats 1951 beats 2026). A <code class="mono">“?”</code> on P(doom) or <code class="mono">“no Wikipedia page yet”</code> on Fame loses against any number.</span></li>
+          <li><strong class="mono">05</strong><span><strong>Deadlock Ties:</strong> Tied cards move to the <em>Midnight Pot</em> in the center of the table. The next round winner sweeps the entire pot too! Whoever collects the whole deck wins.</span></li>
         </ol>
       </div>
     </div>
@@ -413,17 +413,17 @@
          MODAL 4: ROUND LOG (CHOSEN STATS & PLAYED CARDS HISTORY)
          ==================================================================== -->
     <div id="history-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-modal-title" hidden>
-      <div class="modal-sheet" style="width:min(760px,100%);padding:34px 38px">
+      <div class="modal-sheet history-sheet">
         <button type="button" id="btn-close-history" class="modal-close" aria-label="Close round log">✕</button>
         <p class="mono" style="margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFB648">Match History</p>
-        <h2 id="history-modal-title" style="margin:0 0 18px;font-size:34px;line-height:1.08">Round Log</h2>
+        <h2 id="history-modal-title" class="modal-title-md">Round Log</h2>
         <div id="history-modal-body" class="round-log-list"></div>
       </div>
     </div>
 
-    <footer style="margin-top: 28px; padding: 14px 4px 0; border-top: 1px solid #22211E; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;" class="mono">
-      <span style="font-size: 11.5px; color: #8C887F;">AI DOOM TOP TRUMPS · WEBRTC P2P</span>
-      <a href="./impressum.html" style="font-size: 12px; color: #CFCBC2; text-decoration: none;">Imprint / Impressum</a>
+    <footer class="page-footer mono">
+      <span>AI DOOM TOP TRUMPS · WEBRTC P2P</span>
+      <a href="./impressum.html">Imprint / Impressum</a>
     </footer>
   </div>
 
