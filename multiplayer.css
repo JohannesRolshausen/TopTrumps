@@ -1037,9 +1037,11 @@ h1, h2, h3, blockquote, .disp {
   position: relative;
   width: 100%;
   height: 100%;
+  transition: transform 0.16s ease-out;
+}
+.card-tilt-rig.is-tilting {
   transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.16s ease-out;
 }
 .card-tilt-rig.idle-transition {
   transition: transform 0.55s var(--ease-spring);
@@ -1050,8 +1052,13 @@ h1, h2, h3, blockquote, .disp {
   position: relative;
   width: 100%;
   height: 100%;
+  transition: transform 0.82s cubic-bezier(0.22, 0.82, 0.24, 1), translate 0.35s var(--ease-spring), opacity 0.35s ease;
+}
+.card-flipper.is-facedown,
+.card-flipper.is-flipping,
+.card-flipper.opponent-thinking,
+.card-flipper.deal-enter {
   transform-style: preserve-3d;
-  transition: transform 0.82s cubic-bezier(0.22, 0.82, 0.24, 1);
 }
 .card-flipper.is-facedown {
   transform: rotateY(180deg);
@@ -1078,11 +1085,10 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .card-flipper.winner-lift {
-  transform: translateY(-6px) scale(1.022);
+  translate: 0 -6px;
 }
 .card-flipper.loser-dim {
   opacity: 0.88;
-  transform: scale(0.985);
 }
 .card-pedestal.is-inspectable {
   cursor: pointer;
@@ -1109,6 +1115,7 @@ h1, h2, h3, blockquote, .disp {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  image-rendering: high-quality;
   user-select: none;
   -webkit-user-drag: none;
 }
