@@ -1245,14 +1245,20 @@
       const ped = this.dom.myPedestal;
       const rig = this.dom.myTiltRig;
       const glare = this.dom.myCardGlare;
+      let tiltEndTimer = null;
 
       ped.addEventListener('pointermove', (e) => {
         const rect = ped.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
+        if (tiltEndTimer) {
+          clearTimeout(tiltEndTimer);
+          tiltEndTimer = null;
+        }
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
         const ry = ((px - 0.5) * 15).toFixed(2) + 'deg';
         const rx = ((0.5 - py) * 13).toFixed(2) + 'deg';
+        rig.classList.add('is-tilting');
         rig.classList.remove('idle-transition');
         rig.style.setProperty('--rx', rx);
         rig.style.setProperty('--ry', ry);
@@ -1266,6 +1272,11 @@
         rig.style.setProperty('--rx', '0deg');
         rig.style.setProperty('--ry', '0deg');
         glare.style.setProperty('--glare-op', '0');
+        if (tiltEndTimer) clearTimeout(tiltEndTimer);
+        tiltEndTimer = setTimeout(() => {
+          rig.classList.remove('is-tilting');
+          tiltEndTimer = null;
+        }, 580);
       });
     }
 
@@ -2263,6 +2274,11 @@
 
       // Flip face-up smoothly
       this.dom.myFlipper.className = 'card-flipper deal-enter';
+      if (this._myDealEnterTimer) clearTimeout(this._myDealEnterTimer);
+      this._myDealEnterTimer = setTimeout(() => {
+        this.dom.myFlipper.classList.remove('deal-enter');
+        this._myDealEnterTimer = null;
+      }, 650);
       this.audio.cardFlip();
 
       // Build the 7 sub-pixel aligned on-card stat hitboxes!
@@ -2530,7 +2546,11 @@
             inspectBtn.onclick = () => this.openCardDossier(entry.cardCode);
           }
           if (flipper) {
+            flipper.classList.add('is-flipping');
             flipper.classList.remove('opponent-thinking', 'is-facedown');
+            setTimeout(() => {
+              flipper.classList.remove('is-flipping');
+            }, 850);
             this.audio.cardFlip();
 
             setTimeout(() => {
