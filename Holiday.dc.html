@@ -17,7 +17,7 @@ body{margin:0;background:#0F2B22}a{color:#E9C46A}a:hover{color:#F6EFE2}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 .btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:translateY(1px)}.seg{transition:background .2s}.seg:hover{background:rgba(15,43,34,.14)}
 .fall{position:absolute;top:0;height:auto;animation:fall linear infinite}@keyframes fall{from{transform:translateY(-80px) rotate(0deg)}to{transform:translateY(1150px) rotate(540deg)}}
-.swing{transform-origin:50% 0;animation:swing 5s ease-in-out infinite}@keyframes swing{0%,100%{rotate:-3.5deg}50%{rotate:3.5deg}}.orn img{transition:scale .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}.orn:hover img{scale:1.08;box-shadow:0 0 0 2px #E9C46A,0 20px 50px -10px rgba(233,196,106,.55)}
+.swing{transform-origin:50% 0;animation:swing 5s ease-in-out infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}@keyframes swing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}.orn img{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;outline:1px solid transparent;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0);will-change:transform}.orn:hover img{transform:scale(1.08) translateZ(0);box-shadow:0 0 0 2px #E9C46A,0 20px 50px -10px rgba(233,196,106,.55)}.orn-tag a{outline:1px solid transparent;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .tick{animation:tick 90s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}.twinkle{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}
 .bulb{animation:bulb 2.6s ease-in-out infinite}@keyframes bulb{0%,100%{opacity:1}50%{opacity:.3}}.star{position:absolute;height:auto;animation:tw 3.4s ease-in-out infinite}
 .photo{rotate:-1.6deg;transition:rotate .5s cubic-bezier(.3,1.5,.5,1),scale .5s cubic-bezier(.3,1.5,.5,1)}.photo:hover{rotate:0deg;scale:1.015}
@@ -88,12 +88,6 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   .orn-e1 .orn-string{padding-top:22%!important}
   .orn-d4{left:27.5%!important;top:68.75%!important;width:45%!important;z-index:5!important}
   .orn-d4 .orn-string{padding-top:10%!important}
-  /* Countdown: side-by-side compact pair on mobile */
-  .h-countdown{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
-  .h-count-card{padding:14px!important;border-radius:14px!important}
-  .h-count-num{font-size:32px!important}
-  .h-count-unit{font-size:17px!important}
-  .h-count-sub{font-size:10.5px!important;line-height:1.35}
   /* Ticker */
   .h-ticker-bar{padding:11px 0!important}
   .h-ticker-track{font-size:18px!important}
@@ -278,10 +272,6 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="swing orn orn-c2" style="position: absolute; left: 37.25%; top: 7.3%; width: 24%; animation-duration: 6.1s; animation-delay: -.6s; z-index: 4"><div style="transform-origin: 50% 0; transform: rotate(calc(var(--mx, 0) * -5deg)); transition: transform 1s ease-out"><span class="orn-string" style="display: block; margin: 0 auto; width: 1.5px; height: 0; padding-top: 188%; background: #E9C46A"></span><a href="#C2" onClick="{{ op.C2 }}" aria-label="Open card C2, Barack Obama" style="display: block"><img src="./assets/61df15b206eefc2ab2bb76538d420bcb.webp" alt="Card C2: Barack Obama" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 0 20px 40px -14px #000"></a></div></div>
 <div class="swing orn orn-e1" style="position: absolute; left: 56.75%; top: 6.6%; width: 24%; animation-duration: 4.9s; animation-delay: -3.1s; z-index: 2"><div style="transform-origin: 50% 0; transform: rotate(calc(var(--mx, 0) * -5deg)); transition: transform .85s ease-out"><span class="orn-string" style="display: block; margin: 0 auto; width: 1.5px; height: 0; padding-top: 126%; background: #E9C46A"></span><a href="#E1" onClick="{{ op.E1 }}" aria-label="Open card E1, Stephen Hawking" style="display: block"><img src="./assets/0048b5728bcd810668c68f106f29652f.webp" alt="Card E1: Stephen Hawking" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 0 20px 40px -14px #000"></a></div></div>
 <div class="swing orn orn-d4" style="position: absolute; left: 76.25%; top: 4.3%; width: 24%; animation-duration: 5.8s; animation-delay: -4.4s; z-index: 1"><div style="transform-origin: 50% 0; transform: rotate(calc(var(--mx, 0) * -5deg)); transition: transform .95s ease-out"><span class="orn-string" style="display: block; margin: 0 auto; width: 1.5px; height: 0; padding-top: 218%; background: #E9C46A"></span><a href="#D4" onClick="{{ op.D4 }}" aria-label="Open card D4, Eliezer Yudkowsky" style="display: block"><img src="./assets/308bcb5a1c680c75c03c7c857449940c.webp" alt="Card D4: Eliezer Yudkowsky" style="display: block; width: 100%; height: auto; border-radius: 4.4%/2.9%; box-shadow: 0 20px 40px -14px #000"></a></div></div>
-</div>
-<div class="h-countdown" style="display: flex; flex-wrap: wrap; gap: 12px; width: min(540px, 100%)">
-<div class="h-count-card" style="flex: 1 1 200px; border: 1px solid #2C5446; border-radius: 16px; padding: 16px 18px; background: rgba(10,31,24,.6)"><p class="mono" style="margin: 0; font-size: 11.5px; letter-spacing: .14em; color: #A9B8B1">CHRISTMAS IN</p><p class="serif h-count-num" style="margin: 4px 0 0; font-size: 44px; line-height: 1; color: #F6EFE2">{{ xmasNum }} <span class="h-count-unit" style="font-size: 22px; font-style: italic; color: #E9C46A">{{ xmasUnit }}</span></p><p class="mono h-count-sub" style="margin: 6px 0 0; font-size: 11px; color: #A9B8B1">Print &amp; play still makes it</p></div>
-<div class="h-count-card" style="flex: 1 1 200px; border: 1px solid #2C5446; border-radius: 16px; padding: 16px 18px; background: rgba(10,31,24,.6)"><p class="mono" style="margin: 0; font-size: 11.5px; letter-spacing: .14em; color: #A9B8B1">MIDNIGHT IN</p><p class="serif h-count-num" style="margin: 4px 0 0; font-size: 44px; line-height: 1; color: #F6EFE2">85 <span class="h-count-unit" style="font-size: 22px; font-style: italic; color: #F06A5E">seconds</span></p><p class="mono h-count-sub" style="margin: 6px 0 0; font-size: 11px; color: #A9B8B1">Doomsday Clock, card G3</p></div>
 </div>
 </div>
 </div>
