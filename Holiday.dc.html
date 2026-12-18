@@ -213,10 +213,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 
 <div class="h-hero-grid" style="position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; padding: 0 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <div class="h-hero-copy" style="flex: 1 1 520px; min-width: 0; padding-top: 56px; transform: translateY(calc(var(--sy, 0) * -.06px))">
-<p class="mono h-eyebrow" style="margin: 0 0 24px; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: #E9C46A; display: flex; align-items: center; gap: 10px"><span class="twinkle" aria-hidden="true" style="width: 7px; height: 7px; rotate: 45deg; background: #E9C46A; flex: 0 0 auto"></span>The gift that explains your job</p>
-<h1 class="serif h-h1" style="margin: 0; font-size: clamp(58px, 8vw, 122px); line-height: .88; letter-spacing: -.01em">AI Doom<br><em style="color: #E9C46A; white-space: nowrap">Top Trumps</em></h1>
-<p class="h-lead" style="margin: 28px 0 0; max-width: 560px; font-size: 22px; line-height: 1.5; color: #E4EAE6">A card game with 32 real warnings about AI, from Alan Turing to the AIs themselves. Compare the numbers, highest wins the round.</p>
-<p class="mono h-subnote" style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #A9B8B1; max-width: 520px">Top Trumps: the classic card game where you compare stats and the highest one wins.</p>
+<p class="mono h-eyebrow" style="margin: 0 0 24px; font-size: 15.5px; letter-spacing: .16em; text-transform: uppercase; color: #E9C46A; display: flex; align-items: center; gap: 10px"><span class="twinkle" aria-hidden="true" style="width: 8px; height: 8px; rotate: 45deg; background: #E9C46A; flex: 0 0 auto"></span>The gift that explains your job</p>
+<h1 class="serif h-h1" style="margin: 0; font-size: clamp(46px, 6.2vw, 90px); line-height: .94; letter-spacing: -.01em"><span style="color: #E9C46A; white-space: nowrap">TOP DOOM</span><br><span style="display: block; margin-top: 12px; font-size: clamp(34px, 4vw, 58px); line-height: 1.04; color: #F6EFE2">Fun for the whole family.<br><em>Make memories.</em></span></h1>
+<p class="h-lead" style="margin: 28px 0 0; max-width: 560px; font-size: 22px; line-height: 1.5; color: #E4EAE6">A card game with 32 real warnings about AI</p>
+<p class="mono h-subnote" style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #A9B8B1; max-width: 520px">Compare the numbers, highest wins the round.</p>
 <div class="h-cta-wrap" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; align-items: stretch">
 <div role="group" aria-label="Download free PDF" class="h-pdf-group" style="display: flex; align-items: stretch; background: #E9C46A; color: #0F2B22; border-radius: 999px; overflow: clip; min-height: 56px">
 <span class="h-pdf-label" style="display: flex; align-items: center; gap: 10px; padding: 0 14px 0 22px; font-weight: 700; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download free PDF</span>
@@ -310,11 +310,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div style="max-width: 1224px; margin: 0 auto">
 <div class="h-cards-head" style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
 <div><p class="mono" style="margin: 0 0 16px; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: #E9C46A">The deck</p><h2 class="serif rv" style="margin: 0; font-size: clamp(52px, 6.4vw, 96px); line-height: .95">All 32 cards</h2></div>
-<p style="flex: 0 1 520px; margin: 0; font-size: 18px; line-height: 1.6; color: #C9D3CF">Eight groups of four. Click a card for its source, the reasoning behind every number and the photo credit. Every card has its own link to share.</p>
 </div>
-<nav class="group-nav" aria-label="Card groups" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8"><a href="{{ g.anchor }}" onClick="{{ g.jump }}" class="btn" style="color: #F6EFE2; border: 1px solid #2C5446; background: #0F2B22; border-radius: 999px; padding: 0 16px 0 12px; min-height: 44px; box-sizing: border-box; text-decoration: none; font-size: 14px; display: inline-flex; gap: 9px; align-items: center"><span style="width: 9px; height: 9px; rotate: 45deg; background: {{ g.color }}"></span><b class="mono" style="font-weight: 600; color: {{ g.color }}">{{ g.id }}</b>{{ g.name }}</a></sc-for>
-</nav>
 <sc-if value="{{ notLoaded }}" hint-placeholder-val="{{ false }}"><p class="mono" style="margin: 40px 0 0; color: #A9B8B1">Shuffling the deck…</p></sc-if>
 <div id="all-cards-grid" class="{{ cardsCollapseClass }}">
 <div class="h-groups-wrap" style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 0">
@@ -502,7 +498,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </div>
 <div class="h-sheet-body" style="flex: 999 1 420px; min-width: 0; padding: 40px 44px 36px; box-sizing: border-box">
 <p class="mono h-sheet-code" style="margin: 0; padding-right: 48px; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: {{ oc.color }}">{{ oc.code }} · {{ oc.group }}</p>
-<h2 id="card-title-3" class="serif h-sheet-title" style="margin: 10px 0 0; font-size: 52px; line-height: 1">{{ oc.name }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-start; justify-content: space-between; margin-top: 10px">
+<h2 id="card-title-3" class="serif h-sheet-title" style="margin: 0; font-size: 52px; line-height: 1; flex: 1 1 200px; min-width: 0">{{ oc.name }}</h2>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto">
+<button type="button" onClick="{{ shareCard }}" class="btn" style="background: #E9C46A; color: #0F2B22; border: 0; border-radius: 999px; padding: 0 18px; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path></svg>Share this card</button>
+<sc-if value="{{ hasShareMsg }}" hint-placeholder-val="{{ false }}"><span class="mono" role="status" style="font-size: 12px; color: #9BE36A; word-break: break-all">{{ shareMsg }}</span></sc-if>
+</div>
+</div>
 <blockquote class="serif h-sheet-quote" style="margin: 16px 0 0; font-size: 52px; line-height: 1.08; font-style: italic; color: {{ oc.color }}">“{{ oc.quote }}”</blockquote>
 <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #C9D3CF">{{ oc.ctx }}. <sc-if value="{{ oc.hasLang }}" hint-placeholder-val="{{ false }}">{{ oc.lang }}.</sc-if></p>
 <p class="mono" style="margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: #A9B8B1">Primary source: <a href="{{ oc.url }}" target="_blank" rel="noopener">{{ oc.src }} ↗</a> · {{ oc.date }}</p>
@@ -521,9 +523,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <sc-if value="{{ oc.hasMore }}" hint-placeholder-val="{{ false }}"><p class="mono" style="margin: 16px 0 0; font-size: 12px; line-height: 1.7; color: #A9B8B1">More sources: <sc-for list="{{ oc.more }}" as="m" hint-placeholder-count="2"><a href="{{ m.url }}" target="_blank" rel="noopener" style="margin-right: 14px">{{ m.label }} ↗</a></sc-for></p></sc-if>
 <p class="mono" style="margin: 16px 0 0; font-size: 12px; line-height: 1.7; color: #A9B8B1">Image: {{ oc.credit }}<sc-if value="{{ oc.hasCreditUrl }}" hint-placeholder-val="{{ true }}"> · <a href="{{ oc.creditUrl }}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></sc-if></p>
 <div class="h-sheet-share" style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px">
-<button type="button" onClick="{{ shareCard }}" class="btn" style="background: #E9C46A; color: #0F2B22; border: 0; border-radius: 999px; padding: 0 22px; min-height: 48px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path></svg>Share this card</button>
 <span class="mono" style="font-size: 12.5px; color: #DCE3DF; border: 1px dashed #3E6A5A; border-radius: 8px; padding: 8px 12px">{{ oc.permalink }}</span>
-<sc-if value="{{ hasShareMsg }}" hint-placeholder-val="{{ false }}"><span class="mono" role="status" style="font-size: 12px; color: #9BE36A; word-break: break-all">{{ shareMsg }}</span></sc-if>
 </div>
 </div>
 <button type="button" onClick="{{ closeCard }}" aria-label="Close" class="btn h-sheet-close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C5446; background: #0F2B22; color: #F6EFE2; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
