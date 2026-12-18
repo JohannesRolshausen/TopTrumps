@@ -35,6 +35,17 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}.still .ribbon{display:none}
 .garland-mob-wire{display:none}
 .group-nav::-webkit-scrollbar{display:none}
+.h-cards-collapse{position:relative;overflow:hidden;margin-top:46px;max-height:545px;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+.h-cards-collapse.is-expanded{max-height:none;overflow:visible}
+.h-cards-fade{position:absolute;left:0;right:0;bottom:0;height:155px;pointer-events:none;background:linear-gradient(to bottom,rgba(10,31,24,0) 0%,rgba(10,31,24,.76) 56%,#0A1F18 100%);transition:opacity .3s ease}
+.h-group-block{scroll-margin-top:24px}
+.h-cards-collapse.is-expanded .h-cards-fade{opacity:0;visibility:hidden}
+.h-cards-toggle-wrap{position:relative;z-index:2;display:flex;justify-content:center;margin-top:-26px}
+.h-cards-toggle-wrap.is-expanded{margin-top:34px}
+.h-cards-toggle{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #E9C46A;background:#0F2B22;color:#F6EFE2;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 32px -12px rgba(0,0,0,.75)}
+.h-cards-toggle:hover{background:#163B2F}
+.h-cards-toggle-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#E9C46A;color:#0F2B22;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.h-cards-toggle.is-expanded .h-cards-toggle-arrow{transform:rotate(180deg)}
 @media (max-width:768px){
   /* Soften falling paperclips on small screens so text stays crisp */
   .snow-layer{opacity:.42}
@@ -95,7 +106,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   .h-cards-head p{font-size:16px!important}
   .group-nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:24px -20px 0!important;padding:0 20px 6px!important;gap:8px!important}
   .group-nav a{flex:0 0 auto;min-height:40px!important;font-size:13.5px!important;padding:0 14px 0 11px!important;white-space:nowrap}
-  .h-groups-wrap{gap:34px!important;margin-top:28px!important}
+  .h-groups-wrap{gap:34px!important;margin-top:0!important}
+  .h-cards-collapse{margin-top:28px;max-height:calc(212px + 1.944 * (100vw - 52px))}
+  .h-cards-collapse.is-expanded{max-height:none}
+  .h-cards-fade{height:calc(130px + 22vw)}
   .h-group-block{flex-basis:100%!important}
   .h-group-head{margin-bottom:14px!important}
   .h-group-letter{font-size:40px!important}
@@ -299,10 +313,11 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <p style="flex: 0 1 520px; margin: 0; font-size: 18px; line-height: 1.6; color: #C9D3CF">Eight groups of four. Click a card for its source, the reasoning behind every number and the photo credit. Every card has its own link to share.</p>
 </div>
 <nav class="group-nav" aria-label="Card groups" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8"><a href="{{ g.anchor }}" class="btn" style="color: #F6EFE2; border: 1px solid #2C5446; background: #0F2B22; border-radius: 999px; padding: 0 16px 0 12px; min-height: 44px; box-sizing: border-box; text-decoration: none; font-size: 14px; display: inline-flex; gap: 9px; align-items: center"><span style="width: 9px; height: 9px; rotate: 45deg; background: {{ g.color }}"></span><b class="mono" style="font-weight: 600; color: {{ g.color }}">{{ g.id }}</b>{{ g.name }}</a></sc-for>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8"><a href="{{ g.anchor }}" onClick="{{ g.jump }}" class="btn" style="color: #F6EFE2; border: 1px solid #2C5446; background: #0F2B22; border-radius: 999px; padding: 0 16px 0 12px; min-height: 44px; box-sizing: border-box; text-decoration: none; font-size: 14px; display: inline-flex; gap: 9px; align-items: center"><span style="width: 9px; height: 9px; rotate: 45deg; background: {{ g.color }}"></span><b class="mono" style="font-weight: 600; color: {{ g.color }}">{{ g.id }}</b>{{ g.name }}</a></sc-for>
 </nav>
 <sc-if value="{{ notLoaded }}" hint-placeholder-val="{{ false }}"><p class="mono" style="margin: 40px 0 0; color: #A9B8B1">Shuffling the deck…</p></sc-if>
-<div class="h-groups-wrap" style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 46px">
+<div id="all-cards-grid" class="{{ cardsCollapseClass }}">
+<div class="h-groups-wrap" style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 0">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
 <div id="{{ g.gid }}" class="rv h-group-block" style="flex: 1 1 520px; min-width: 0">
 <div class="h-group-head" style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px">
@@ -315,6 +330,14 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </div>
 </div>
 </sc-for>
+</div>
+<div class="h-cards-fade" aria-hidden="true"></div>
+</div>
+<div class="{{ cardsToggleWrapClass }}">
+<button type="button" class="{{ cardsToggleClass }}" onClick="{{ toggleCards }}" aria-expanded="{{ cardsExpanded }}" aria-controls="all-cards-grid">
+<span>{{ cardsToggleLabel }}</span>
+<span class="h-cards-toggle-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"><path d="m6 9 6 6 6-6"></path></svg></span>
+</button>
 </div>
 </div>
 </section>
@@ -536,7 +559,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
-  state = { data: null, open: null, drawn: null, drawN: 0, share: '' }
+  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false }
 
   componentDidMount() {
     fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json').then((r) => r.json()).then((d) => {
@@ -578,6 +601,30 @@ class Component extends DCLogic {
     let h = ''
     try { h = decodeURIComponent(window.location.hash.slice(1)).toUpperCase() } catch (e) {}
     if (/^[A-H][1-4]$/.test(h)) this.setState({ open: h, drawn: null, share: '' })
+    else if (/^GROUP-[A-H]$/.test(h)) this.setState({ cardsExpanded: true })
+  }
+
+  toggleCards() {
+    const next = !this.state.cardsExpanded
+    this.setState({ cardsExpanded: next })
+    if (!next) {
+      const sec = document.getElementById('cards')
+      if (sec && sec.getBoundingClientRect().top < -40) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+  }
+
+  jumpGroup(gid, e) {
+    if (!this.state.cardsExpanded) {
+      if (e && e.preventDefault) e.preventDefault()
+      this.setState({ cardsExpanded: true })
+      setTimeout(() => {
+        const el = document.getElementById(gid)
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        try { history.replaceState(null, '', '#' + gid) } catch (err) {}
+      }, 60)
+    }
   }
 
   setHash(code) {
@@ -678,6 +725,7 @@ class Component extends DCLogic {
     }))
     const groups = d ? d.groups.map((g) => ({
       ...g, anchor: '#group-' + g.id, gid: 'group-' + g.id,
+      jump: (e) => this.jumpGroup('group-' + g.id, e),
       cards: cards.filter((c) => c.g === g.id).map((c) => ({ ...c, href: '#' + c.code, open: op[c.code] })),
     })) : []
     const tick = ['E1', 'D3', 'F2', 'H4', 'A1', 'G2', 'E3', 'D2', 'B3', 'F4', 'H1', 'A4']
@@ -687,10 +735,17 @@ class Component extends DCLogic {
     const dc = cards.find((c) => c.code === this.state.drawn) || null
     const snow = this.snow()
     const days = this.xmas()
+    const exp = !!this.state.cardsExpanded
     return {
       rootClass: on ? 'page' : 'page still',
       op,
       groups,
+      cardsExpanded: exp,
+      cardsCollapseClass: exp ? 'h-cards-collapse is-expanded' : 'h-cards-collapse',
+      cardsToggleWrapClass: exp ? 'h-cards-toggle-wrap is-expanded' : 'h-cards-toggle-wrap',
+      cardsToggleClass: exp ? 'btn h-cards-toggle is-expanded' : 'btn h-cards-toggle',
+      cardsToggleLabel: exp ? 'Show fewer cards' : 'Show all 32 cards',
+      toggleCards: () => this.toggleCards(),
       notLoaded: !d,
       snowFar: snow.far, snowMid: snow.mid, snowNear: snow.near,
       xmasNum: days === 0 ? 'Today' : String(days),
