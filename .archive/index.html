@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Doom Top Trumps · 3 Design Options</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FF6F5E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0E0E0D; color: #EDEAE3; font-family: 'Inter', system-ui, -apple-system, sans-serif; min-height: 100%; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .disp { font-family: 'Newsreader', Georgia, serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 36px 36px; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #22211E; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: #EDEAE3; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .2em; }
+  .dots { display: grid; grid-template-columns: repeat(4, 6px); gap: 3px; }
+  .dots span { height: 6px; border-radius: 50%; }
+  .intro { padding: 28px 0 24px; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: flex-end; justify-content: space-between; }
+  .intro h1 { margin: 8px 0 0; font-size: clamp(38px, 4.4vw, 60px); line-height: .96; font-weight: 700; letter-spacing: -.02em; }
+  .intro h1 em { font-style: italic; font-weight: 500; color: #FF6F5E; }
+  .intro p.lead { margin: 0; max-width: 440px; font-size: 16px; line-height: 1.5; color: #CFCBC2; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .wrap { padding: 24px 20px 44px; }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #151513;
+    border: 1px solid #2C2B28;
+    border-radius: 22px;
+    overflow: hidden;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent, #EDEAE3);
+    box-shadow: 0 24px 60px -24px var(--accent, rgba(0,0,0,.8));
+  }
+  .preview {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #2C2B28;
+  }
+  .preview-title { position: relative; z-index: 2; }
+  .preview-cards { position: relative; z-index: 2; display: flex; align-items: center; flex: 0 0 auto; }
+  .preview-cards img {
+    width: 84px;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,.75);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .preview-cards img + img { margin-left: -30px; }
+  .card:hover .preview-cards img:first-child { transform: translate(-4px, -4px) rotate(-6deg); }
+  .card:hover .preview-cards img:last-child { transform: translate(4px, -6px) rotate(6deg); }
+  .body {
+    flex: 1 1 auto;
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+  .title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; }
+  .desc { margin: 0; font-size: 15.5px; line-height: 1.55; color: #CFCBC2; flex: 1 1 auto; }
+  .cta {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: filter .2s;
+  }
+  .card:hover .cta { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="./index.html" class="brand mono">
+        <span class="dots" aria-hidden="true">
+          <span style="background:#FF6F5E"></span><span style="background:#FFB648"></span><span style="background:#9BE36A"></span><span style="background:#59C6F5"></span>
+          <span style="background:#C99BEF"></span><span style="background:#FF85BD"></span><span style="background:#EDE36A"></span><span style="background:#46DCD6"></span>
+        </span>
+        AI DOOM TOP TRUMPS
+      </a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+        <span class="mono" style="font-size: 12.5px; color: #8C887F; letter-spacing: .08em;">32 REAL WARNINGS · 3 LANDING PAGE OPTIONS</span>
+        <a href="./multiplayer.html" class="mono" style="background: #FF6F5E; color: #0E0E0D; text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 9px 15px; border-radius: 999px; letter-spacing: .04em;">Play P2P Multiplayer ↗</a>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="mono" style="margin: 0; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: #FF6F5E;">Choose an edition</p>
+        <h1 class="disp">AI Doom <em>Top Trumps</em></h1>
+      </div>
+      <p class="lead">Three visual directions for the same 32-card AI safety deck. Pick any option below to open the full interactive page.</p>
+    </section>
+
+    <main class="grid" aria-label="Landing page options">
+      <!-- Option 1: Late Night Deal -->
+      <a href="./Main.dc.html" class="card" style="--accent: #FF6F5E;">
+        <div class="preview" style="background: radial-gradient(circle at 80% 20%, rgba(255,111,94,.18), transparent 60%), #0E0E0D;">
+          <div class="preview-title">
+            <div class="mono" style="font-size: 10.5px; letter-spacing: .16em; color: #FF6F5E; text-transform: uppercase;">Option 01</div>
+            <div class="disp" style="margin-top: 6px; font-size: 32px; line-height: .95; font-weight: 700; color: #EDEAE3;">Late Night<br><em style="color: #FF6F5E; font-weight: 500;">Deal</em></div>
+          </div>
+          <div class="preview-cards">
+            <img src="./assets/58528798d5da15d2621632d3b1858cc0.webp" alt="Card B4: Elon Musk" style="transform: rotate(-7deg);">
+            <img src="./assets/fc5127362afc742043bdeb51c9c4a3e6.webp" alt="Card A1: Geoffrey Hinton" style="transform: rotate(5deg);">
+          </div>
+        </div>
+        <div class="body">
+          <span class="mono tag" style="color: #FF6F5E;">Dark Editorial · Main</span>
+          <h2 class="disp title">Late Night Deal</h2>
+          <p class="desc">Dark charcoal background, Doomsday Clock dial, and crisp editorial typography pairing Inter with Newsreader and IBM Plex Mono.</p>
+          <span class="mono cta" style="background: #FF6F5E; color: #0E0E0D;">
+            <span>Open Late Night Deal</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Option 2: Family Game Night, 1979 -->
+      <a href="./Retro.dc.html" class="card" style="--accent: #F2A93B;">
+        <div class="preview" style="background: #F4EBD9; color: #2B1B12; border-bottom-color: #2C2B28;">
+          <div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; bottom: 18px; height: 22px; rotate: -4deg; display: flex; flex-direction: column;">
+            <span style="flex:1; background:#F2A93B"></span><span style="flex:1; background:#E8601C"></span><span style="flex:1; background:#C8372D"></span><span style="flex:1; background:#5A3420"></span>
+          </div>
+          <div class="preview-title">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .14em; color: #A8331B; font-weight: 700; text-transform: uppercase;">Option 02</div>
+            <div style="margin-top: 6px; font-family: 'Fraunces', Georgia, serif; font-size: 31px; line-height: .95; font-weight: 900; color: #2B1B12;">Game Night,<br><em style="color: #C8372D; font-weight: 700;">1979</em></div>
+          </div>
+          <div class="preview-cards">
+            <img src="./assets/9f3839758d922b224c6fe2a44925316e.webp" alt="Card H1: Claude (Opus 4)" style="transform: rotate(-7deg); border: 2px solid #2B1B12;">
+            <img src="./assets/7a655f27721a1a4a2390de89d285188d.webp" alt="Card F4: Pope Leo XIV" style="transform: rotate(5deg); border: 2px solid #2B1B12;">
+          </div>
+        </div>
+        <div class="body">
+          <span class="mono tag" style="color: #F2A93B;">70s Board Game · Retro</span>
+          <h2 class="disp title">Family Game Night, 1979</h2>
+          <p class="desc">Warm cream paper, sunburst rays, chunky ink borders, and vintage Fraunces + Space Mono styling inspired by classic seventies box games.</p>
+          <span class="mono cta" style="background: #F2A93B; color: #2B1B12;">
+            <span>Open Retro 1979</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Option 3: Paperclip Christmas -->
+      <a href="./Holiday.dc.html" class="card" style="--accent: #E9C46A;">
+        <div class="preview" style="background: radial-gradient(circle at 75% 25%, rgba(233,196,106,.18), transparent 60%), #0F2B22;">
+          <div class="preview-title">
+            <div class="mono" style="font-size: 10.5px; letter-spacing: .16em; color: #E9C46A; text-transform: uppercase;">Option 03</div>
+            <div style="margin-top: 6px; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: .95; color: #F6EFE2;">Paperclip<br><em style="color: #E9C46A;">Christmas</em></div>
+          </div>
+          <div class="preview-cards">
+            <img src="./assets/7c222dd63f10c9c66593b80a638234b6.webp" alt="Card F2: King Charles III" style="transform: rotate(-7deg);">
+            <img src="./assets/ef4bd168430fc84bf62a0f0ed281047e.webp" alt="Card D3: Nick Bostrom" style="transform: rotate(5deg);">
+          </div>
+        </div>
+        <div class="body">
+          <span class="mono tag" style="color: #9BE36A;">Festive Edition · Holiday</span>
+          <h2 class="disp title">Paperclip Christmas</h2>
+          <p class="desc">Deep evergreen forest palette, falling paperclips, hanging card ornaments, and gift-wrapped card reveal in Instrument Serif.</p>
+          <span class="mono cta" style="background: #E9C46A; color: #0F2B22;">
+            <span>Open Holiday Edition</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </a>
+    </main>
+
+    <footer style="margin-top: 44px; padding-top: 20px; border-top: 1px solid #22211E; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;">
+      <span class="mono" style="font-size: 12px; color: #8C887F;">AI DOOM TOP TRUMPS · 2026</span>
+      <nav class="mono" aria-label="Legal" style="display: flex; gap: 20px; font-size: 12.5px;">
+        <a href="./impressum.html" style="color: #CFCBC2; text-decoration: none;">Imprint / Impressum</a>
+        <a href="./datenschutz.html" style="color: #CFCBC2; text-decoration: none;">Privacy / Datenschutz</a>
+      </nav>
+    </footer>
+  </div>
+  <script data-goatcounter="https://gesichtsfelsen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
