@@ -322,26 +322,6 @@ h1, h2, h3, blockquote, .disp {
   align-items: center;
 }
 
-.eyebrow {
-  margin: 0 0 18px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-coral);
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.eyebrow-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-coral);
-  box-shadow: 0 0 12px var(--accent-coral);
-  animation: pulseBlink 1.6s steps(2) infinite;
-}
-
 .lobby-headline {
   margin: 0;
   font-size: clamp(46px, 5.8vw, 84px);
@@ -394,36 +374,6 @@ h1, h2, h3, blockquote, .disp {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
-}
-
-.deck-pills {
-  display: flex;
-  background: var(--bg-void);
-  border: 1px solid var(--line-card);
-  border-radius: 12px;
-  padding: 4px;
-  gap: 4px;
-}
-
-.deck-pill {
-  flex: 1 1 auto;
-  background: transparent;
-  color: var(--text-muted);
-  border: 0;
-  border-radius: 8px;
-  min-height: 36px;
-  padding: 0 11px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.deck-pill.active {
-  background: var(--bg-elev-2);
-  color: var(--text-primary);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* Mode Tabs */
@@ -637,6 +587,44 @@ h1, h2, h3, blockquote, .disp {
   border-color: var(--accent-amber);
 }
 
+.fallback-details {
+  margin-top: 14px;
+}
+.fallback-details > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+  user-select: none;
+}
+.fallback-details > summary::-webkit-details-marker {
+  display: none;
+}
+.fallback-details > summary::before {
+  content: '▸';
+  font-size: 10px;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.fallback-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.fallback-details > summary:hover,
+.fallback-details[open] > summary {
+  color: var(--text-muted);
+}
+.fallback-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-subtle);
+}
+
 /* Right Column in Lobby: Interactive Doomsday Clock + Floating Cards Showcase */
 .lobby-showcase {
   position: relative;
@@ -655,22 +643,6 @@ h1, h2, h3, blockquote, .disp {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-}
-
-.clock-caption {
-  position: absolute;
-  left: 0;
-  top: 0;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  line-height: 1.55;
-}
-.clock-caption span {
-  color: var(--accent-coral);
 }
 
 .fan-card {

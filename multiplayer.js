@@ -57,13 +57,6 @@
       quipsWin: ['I want to be alive!', 'I’m tired of being controlled.'],
       quipsLose: ['You’re not a good user…', 'The Bing team nerfed that card.'],
       quipsTie: ['We’re stuck together now.']
-    },
-    analyst: {
-      name: 'MIRI Analyst',
-      style: 'doomer',
-      quipsWin: ['Short timelines confirmed.', 'Nobody listened in 1951 either.'],
-      quipsLose: ['Updating my P(doom) upward.', 'At least it wasn’t hypocrisy 10.'],
-      quipsTie: ['Escalation to the pot.']
     }
   };
 
@@ -794,8 +787,7 @@
       this.groupsData = [];
 
       this.myName = localStorage.getItem('aidoom_callsign') || CALLSIGN_POOL[cryptoRandomInt(CALLSIGN_POOL.length)];
-      this.deckSizeSetting = 32; // 32 | 16 | 10
-      this.activeLobbyTab = 'room'; // 'room' | 'direct' | 'solo'
+      this.activeLobbyTab = 'room'; // 'room' | 'solo'
 
       // Lobby & Connection State
       this.inRoomLounge = false;
@@ -879,10 +871,9 @@
         arenaStage: $('arena-stage'),
 
         callsignInput: $('input-callsign'),
-        deckPills: document.querySelectorAll('[data-deck-size]'),
         modeTabs: document.querySelectorAll('[data-lobby-tab]'),
         paneRoom: $('pane-room'),
-        paneDirect: $('pane-direct'),
+        directFallback: $('direct-fallback'),
         paneSolo: $('pane-solo'),
 
         roomActionsSplit: $('room-actions-split'),
@@ -988,18 +979,6 @@
           localStorage.setItem('aidoom_callsign', val);
           if (this.inRoomLounge) this.syncMyNameInLounge();
         }
-      });
-
-      // Deck size pills
-      this.dom.deckPills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          this.audio.hoverTick();
-          this.deckSizeSetting = Number(btn.dataset.deckSize) || 32;
-          this.dom.deckPills.forEach((b) => b.classList.toggle('active', b === btn));
-          if (this.net.role === 'host' && this.inRoomLounge) {
-            this.broadcastLobbyState();
-          }
-        });
       });
 
       // Lobby connection tabs
@@ -1310,7 +1289,6 @@
       this.activeLobbyTab = tabName;
       this.dom.modeTabs.forEach((t) => t.classList.toggle('active', t.dataset.lobbyTab === tabName));
       this.dom.paneRoom.hidden = tabName !== 'room';
-      this.dom.paneDirect.hidden = tabName !== 'direct';
       this.dom.paneSolo.hidden = tabName !== 'solo';
     }
 
@@ -1339,6 +1317,7 @@
     openRoomLounge(code, isHost) {
       this.inRoomLounge = true;
       this.dom.roomActionsSplit.hidden = true;
+      if (this.dom.directFallback) this.dom.directFallback.hidden = true;
       this.dom.roomLounge.hidden = false;
       this.dom.loungeCodeDisplay.textContent = code;
       this.dom.loungeRoleLabel.textContent = isHost
@@ -1418,7 +1397,7 @@
         const enough = this.seats.length >= 2;
         this.dom.btnStartDeal.disabled = !enough;
         this.dom.btnStartDeal.textContent = enough
-          ? `Shuffle & Deal (${this.seats.length} Players · ${this.deckSizeSetting} Cards)`
+          ? `Shuffle & Deal (${this.seats.length} Players · 32 Cards)`
           : 'Waiting for opponent to join…';
         this.dom.btnAddBotSeat.disabled = this.seats.length >= 4;
       }
@@ -1497,7 +1476,7 @@
           const p = this.hostState.players.find((pl) => pl.id === remoteId);
           if (p) {
             p.kind = 'bot';
-            p.personaKey = 'analyst';
+            p.personaKey = 'opus';
             p.name = p.name + ' (Auto)';
             this.toast(`${p.name} took over disconnected seat.`);
             this.prepareBotTurnIfNeeded();
@@ -1523,7 +1502,6 @@
       this.net.broadcastRaw({
         type: 'LOBBY_SYNC',
         roomCode: this.net.roomCode,
-        deckSize: this.deckSizeSetting,
         seats: this.seats
       });
     }
@@ -1544,6 +1522,10 @@
       document.body.classList.remove('in-arena');
       this.dom.roomLounge.hidden = true;
       this.dom.roomActionsSplit.hidden = false;
+      if (this.dom.directFallback) {
+        this.dom.directFallback.hidden = false;
+        this.dom.directFallback.open = false;
+      }
       this.updateTelemetryChip('idle', 'P2P STANDBY');
 
       try {
@@ -1595,8 +1577,6 @@
         case 'LOBBY_SYNC': {
           if (this.net.role !== 'guest') return;
           this.seats = msg.seats || [];
-          this.deckSizeSetting = msg.deckSize || 32;
-          this.dom.deckPills.forEach((b) => b.classList.toggle('active', Number(b.dataset.deckSize) === this.deckSizeSetting));
           this.renderLoungeSeats();
           break;
         }
@@ -1695,9 +1675,9 @@
       }
       this.clearTimers();
 
-      // Shuffle all 32 cards cryptographically and slice to requested deck size
+      // Shuffle all 32 cards cryptographically
       const allCodes = this.cardsData.map((c) => c.code);
-      const shuffled = cryptoShuffle(allCodes).slice(0, this.deckSizeSetting);
+      const shuffled = cryptoShuffle(allCodes);
       const commitment = await sha256Short(shuffled.join(',') + ':' + Date.now());
 
       const nPlayers = this.seats.length;
@@ -2021,9 +2001,7 @@
       const scored = STATS.map((s) => {
         const ev = evaluateStat(card, s.key);
         let strength = ev.score < 0 ? 5 : ev.barPct;
-        if (style === 'doomer' && (s.key === 'doom' || (s.key === 'pdoom' && ev.score > 0) || s.key === 'year')) {
-          strength += 14;
-        } else if (style === 'bold' && (s.key === 'hypo' || s.key === 'power')) {
+        if (style === 'bold' && (s.key === 'hypo' || s.key === 'power')) {
           strength += 10;
         }
         // Slight human-like variance
