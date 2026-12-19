@@ -200,6 +200,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 }
 .h-dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
 .h-dl-check{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid #2C5446;background:#0A1F18;cursor:pointer;transition:border-color .2s,background .2s}
+.h-dl-check+.h-dl-check{margin-top:12px}
 .h-dl-check:hover{border-color:#E9C46A;background:#0D271E}
 .h-dl-check input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:#E9C46A;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ribbon{display:none}}
@@ -641,6 +642,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <span style="font-size: 13.5px; line-height: 1.45; color: #A9B8B1">Download a single PDF with card backs interleaved after each sheet. Print pages 1–8 double-sided, flip on the long edge (or odd pages first, then even).</span>
 </span>
 </label>
+<label class="h-dl-check">
+<input type="checkbox" checked="{{ whiteMode }}" onChange="{{ toggleWhiteMode }}">
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; font-weight: 600; color: #F6EFE2">Whitemode</span>
+<span style="font-size: 13.5px; line-height: 1.45; color: #A9B8B1">Uses about 75% less ink — prints on white backgrounds instead of full color.</span>
+</span>
+</label>
 <sc-if value="{{ hasDlLast }}" hint-placeholder-val="{{ false }}">
 <div role="status" style="margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(155,227,106,.1); border: 1px solid rgba(155,227,106,.35); font-size: 13.5px; line-height: 1.55; color: #DCE3DF">
 <span style="color: #9BE36A; font-weight: 600">{{ dlLast.msg }}</span>
@@ -655,7 +663,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
-  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, dlLast: null, scrolled: false, menuOpen: false, nEmail: '', nConsent: false, nHp: '', nState: 'idle', nMsg: '', notice: null }
+  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, whiteMode: false, dlLast: null, scrolled: false, menuOpen: false, nEmail: '', nConsent: false, nHp: '', nState: 'idle', nMsg: '', notice: null }
 
   componentDidMount() {
     fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json').then((r) => r.json()).then((d) => {
@@ -728,6 +736,11 @@ class Component extends DCLogic {
     this.setState({ includeBacks: checked })
   }
 
+  toggleWhiteMode(e) {
+    const checked = e && e.target ? !!e.target.checked : !this.state.whiteMode
+    this.setState({ whiteMode: checked })
+  }
+
   triggerFileDownload(url, filename) {
     const a = document.createElement('a')
     a.href = url
@@ -741,14 +754,14 @@ class Component extends DCLogic {
   startDownload(fmt) {
     const isLetter = fmt === 'letter'
     const withBacks = !!this.state.includeBacks
-    const name = isLetter
-      ? (withBacks ? 'TopDoom_Letter_Duplex.pdf' : 'TopDoom_Letter.pdf')
-      : (withBacks ? 'TopDoom_A4_Duplex.pdf' : 'TopDoom_A4.pdf')
+    const whiteMode = !!this.state.whiteMode
+    const base = isLetter ? 'TopDoom_Letter' : 'TopDoom_A4'
+    const name = base + (whiteMode ? '_InkSaver' : '') + (withBacks ? '_Duplex' : '') + '.pdf'
     const url = './assets/pdf/' + name
     this.triggerFileDownload(url, name)
     this.track(isLetter ? 'dl_letter' : 'dl_a4')
     if (withBacks) this.track(isLetter ? 'dl_letter_backs' : 'dl_a4_backs')
-    const label = isLetter ? 'US Letter' : 'A4'
+    const label = (isLetter ? 'US Letter' : 'A4') + (whiteMode ? ' (whitemode)' : '')
     this.setState({
       dlLast: {
         msg: withBacks ? 'Downloading ' + label + ' + card backs…' : 'Downloading ' + label + '…',
@@ -1013,6 +1026,8 @@ class Component extends DCLogic {
       closeDownload: () => this.closeDownload(),
       includeBacks: !!this.state.includeBacks,
       toggleBacks: (e) => this.toggleBacks(e),
+      whiteMode: !!this.state.whiteMode,
+      toggleWhiteMode: (e) => this.toggleWhiteMode(e),
       downloadLetter: () => this.startDownload('letter'),
       downloadA4: () => this.startDownload('a4'),
       hasDlLast: !!this.state.dlLast,
