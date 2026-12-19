@@ -943,7 +943,6 @@
         verdictStatBadge: $('verdict-stat-badge'),
         verdictHeadline: $('verdict-headline'),
         duelBarsContainer: $('duel-bars-container'),
-        manualNextHint: $('manual-next-hint'),
         btnNextRound: $('btn-next-round'),
 
         opponentsContainer: $('opponents-zone-container'),
@@ -2578,11 +2577,10 @@
 
       if (msg.outcome === 'TIE') {
         this.dom.verdictHeadline.textContent = `Deadlock! Cards move to the Midnight Pot.`;
+        this.dom.verdictHeadline.hidden = false;
       } else {
-        const winEntry = msg.entries.find((e) => e.isWinner);
-        const winCard = winEntry ? this.cardsByCode.get(winEntry.cardCode) : null;
-        const who = msg.winnerId === this.net.clientId ? 'You take' : `${msg.winnerName} takes`;
-        this.dom.verdictHeadline.textContent = `${who} the round with ${winCard ? winCard.name : 'highest stat'}.`;
+        this.dom.verdictHeadline.textContent = '';
+        this.dom.verdictHeadline.hidden = true;
       }
 
       this.dom.duelBarsContainer.innerHTML = '';
