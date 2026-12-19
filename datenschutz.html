@@ -102,7 +102,7 @@
             This website is a non-commercial educational and game project. We do <strong>not use advertising, analytics, or tracking cookies</strong> and do not embed third-party web analytics services (such as Google Analytics).
           </p>
           <p>
-            Personal data is only processed insofar as it is technically necessary to deliver the website, to provide the peer-to-peer multiplayer feature when actively used, or to respond to your inquiry.
+            Personal data is only processed insofar as it is technically necessary to deliver the website, to provide the peer-to-peer multiplayer feature when actively used, to send the email notification you requested, to count downloads anonymously, or to respond to your inquiry.
           </p>
         </section>
 
@@ -122,8 +122,43 @@
           </p>
         </section>
 
+        <section class="card" aria-labelledby="en-notify">
+          <h2 id="en-notify" class="mono">4. Email Notification for the Printed Deck (Double Opt-in)</h2>
+          <p>
+            You can ask to be notified by email once the printed TopDoom deck can be ordered. To do this, we process your <strong>email address</strong>, the wording of your consent, and the times of sign-up and confirmation. We do not store your IP address or other device data with the sign-up.
+          </p>
+          <p>
+            <strong>Double opt-in:</strong> After signing up you receive an email with a confirmation link. Only after you click it is your address added to the list. Unconfirmed addresses are deleted automatically after 7 days. After confirmation you receive exactly one more email: when the printed deck is available.
+          </p>
+          <p>
+            <strong>Legal basis:</strong> Your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time with the unsubscribe link in every email or by writing to us; your address is then deleted immediately. The lawfulness of processing before withdrawal remains unaffected.
+          </p>
+          <p>
+            <strong>Storage period:</strong> Until the notification has been sent or until you withdraw consent, whichever comes first.
+          </p>
+          <p>
+            <strong>Processors:</strong> Addresses are stored in Google Cloud Firestore and processed by Google Cloud Functions (provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland), with data stored in Frankfurt am Main, Germany (region europe-west3). The emails are sent via Google Workspace (Gmail) from the address info@evendsa.de. Google processes the data on our behalf under the Google Cloud Data Processing Addendum.
+          </p>
+          <p>
+            <strong>Third-country transfer:</strong> Access by Google LLC (USA) cannot be ruled out. Google LLC is certified under the EU–US Data Privacy Framework; in addition, standard contractual clauses apply.
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="en-counter">
+          <h2 id="en-counter" class="mono">5. Anonymous Download Counter</h2>
+          <p>
+            To know how often the PDF is downloaded, how often the order link is clicked, and how many people sign up for the notification, the website increases a simple counter (total and per month) in Google Cloud Firestore when you do so. <strong>No cookies are set, nothing is stored on your device, and no identifiers or personal data are saved</strong>; the counter contains only a number.
+          </p>
+          <p>
+            For technical reasons your browser sends the request to Google's servers, which receive your IP address in the process. Google does not store it together with the counter.
+          </p>
+          <p>
+            <strong>Legal basis:</strong> Legitimate interest in understanding, in aggregate, how the free material is used (Art. 6(1)(f) GDPR). Provider, location and third-country transfer: as in section 4.
+          </p>
+        </section>
+
         <section class="card" aria-labelledby="en-multiplayer">
-          <h2 id="en-multiplayer" class="mono">4. P2P Multiplayer (WebRTC, PeerJS &amp; STUN Servers)</h2>
+          <h2 id="en-multiplayer" class="mono">6. P2P Multiplayer (WebRTC, PeerJS &amp; STUN Servers)</h2>
           <p>
             If you actively create or join a game room on the <a href="./multiplayer.html">Multiplayer</a> page, a direct browser-to-browser connection is established via <strong>WebRTC</strong>. Only when you actively use this feature are the following connections made:
           </p>
@@ -147,7 +182,7 @@
         </section>
 
         <section class="card" aria-labelledby="en-localstorage">
-          <h2 id="en-localstorage" class="mono">5. Local Browser Storage (localStorage)</h2>
+          <h2 id="en-localstorage" class="mono">7. Local Browser Storage (localStorage)</h2>
           <p>
             On the multiplayer page, your chosen player callsign is stored locally in your browser’s <code>localStorage</code> under the key <code>aidoom_callsign</code> so it is remembered on your next visit.
           </p>
@@ -160,14 +195,14 @@
         </section>
 
         <section class="card" aria-labelledby="en-fonts">
-          <h2 id="en-fonts" class="mono">6. Web Fonts (Self-Hosted)</h2>
+          <h2 id="en-fonts" class="mono">8. Web Fonts (Self-Hosted)</h2>
           <p>
             All fonts used on this website are self-hosted and served directly from our own web space. There is <strong>no connection to external font providers</strong> (such as Google Fonts).
           </p>
         </section>
 
         <section class="card" aria-labelledby="en-contact">
-          <h2 id="en-contact" class="mono">7. Contact via Email or Phone</h2>
+          <h2 id="en-contact" class="mono">9. Contact via Email or Phone</h2>
           <p>
             If you contact us by email or phone, the details you provide (such as your name, email address, phone number, and message) are stored and processed solely to handle your inquiry.
           </p>
@@ -177,14 +212,14 @@
         </section>
 
         <section class="card" aria-labelledby="en-links">
-          <h2 id="en-links" class="mono">8. External Links</h2>
+          <h2 id="en-links" class="mono">10. External Links</h2>
           <p>
             This website contains links to external third-party websites (e.g. primary sources, Wikimedia Commons, The Game Crafter, and AI safety organizations). Data (such as your IP address) is only transmitted to those third parties if you click a link. We have no control over data processing on external websites.
           </p>
         </section>
 
         <section class="card" aria-labelledby="en-rights">
-          <h2 id="en-rights" class="mono">9. Your Rights as a Data Subject</h2>
+          <h2 id="en-rights" class="mono">11. Your Rights as a Data Subject</h2>
           <p>Under the GDPR, you have the following rights regarding your personal data:</p>
           <ul>
             <li><strong>Right of access</strong> (Art. 15 GDPR)</li>
@@ -245,7 +280,7 @@
             Diese Website ist ein nicht-kommerzielles Informations- und Spieleprojekt. Wir verwenden <strong>keine Werbe-, Analyse- oder Tracking-Cookies</strong> und binden keine Webanalyse-Dienste (wie Google Analytics) ein.
           </p>
           <p>
-            Personenbezogene Daten werden nur verarbeitet, soweit dies technisch für die Auslieferung der Website, die aktiv genutzte Peer-to-Peer-Multiplayer-Funktion oder die Bearbeitung Ihrer Kontaktanfrage erforderlich ist.
+            Personenbezogene Daten werden nur verarbeitet, soweit dies technisch für die Auslieferung der Website, die aktiv genutzte Peer-to-Peer-Multiplayer-Funktion, die von Ihnen angeforderte E-Mail-Benachrichtigung, die anonyme Zählung von Downloads oder die Bearbeitung Ihrer Kontaktanfrage erforderlich ist.
           </p>
         </section>
 
@@ -265,8 +300,43 @@
           </p>
         </section>
 
+        <section class="card" aria-labelledby="h-benachrichtigung">
+          <h2 id="h-benachrichtigung" class="mono">4. E-Mail-Benachrichtigung zum gedruckten Deck (Double-Opt-in)</h2>
+          <p>
+            Sie können sich per E-Mail benachrichtigen lassen, sobald das gedruckte TopDoom-Deck bestellbar ist. Dafür verarbeiten wir Ihre <strong>E-Mail-Adresse</strong>, den Wortlaut Ihrer Einwilligung sowie die Zeitpunkte von Anmeldung und Bestätigung. Ihre IP-Adresse oder andere Gerätedaten speichern wir dabei nicht.
+          </p>
+          <p>
+            <strong>Double-Opt-in:</strong> Nach der Anmeldung erhalten Sie eine E-Mail mit einem Bestätigungslink. Erst wenn Sie ihn anklicken, wird Ihre Adresse in die Liste aufgenommen. Nicht bestätigte Adressen werden nach 7 Tagen automatisch gelöscht. Nach der Bestätigung erhalten Sie genau eine weitere E-Mail: wenn das gedruckte Deck verfügbar ist.
+          </p>
+          <p>
+            <strong>Rechtsgrundlage:</strong> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit über den Abmeldelink in jeder E-Mail oder per Nachricht an uns widerrufen; Ihre Adresse wird dann sofort gelöscht. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.
+          </p>
+          <p>
+            <strong>Speicherdauer:</strong> Bis die Benachrichtigung verschickt wurde oder Sie Ihre Einwilligung widerrufen, je nachdem, was zuerst eintritt.
+          </p>
+          <p>
+            <strong>Auftragsverarbeiter:</strong> Die Adressen werden in Google Cloud Firestore gespeichert und über Google Cloud Functions verarbeitet (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), Speicherort Frankfurt am Main (Region europe-west3). Der Versand der E-Mails erfolgt über Google Workspace (Gmail) von der Adresse info@evendsa.de. Google verarbeitet die Daten in unserem Auftrag auf Grundlage des Google Cloud Data Processing Addendum.
+          </p>
+          <p>
+            <strong>Drittlandtransfer:</strong> Ein Zugriff durch die Google LLC (USA) ist nicht auszuschließen. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten Standardvertragsklauseln.
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="h-zaehler">
+          <h2 id="h-zaehler" class="mono">5. Anonymer Download-Zähler</h2>
+          <p>
+            Damit wir wissen, wie oft das PDF heruntergeladen, der Bestelllink angeklickt und die Benachrichtigung angefordert wird, erhöht die Website in diesen Fällen einen einfachen Zähler (gesamt und pro Monat) in Google Cloud Firestore. <strong>Es werden keine Cookies gesetzt, nichts auf Ihrem Gerät gespeichert und keine Kennungen oder personenbezogenen Daten abgelegt</strong>; der Zähler enthält nur eine Zahl.
+          </p>
+          <p>
+            Technisch bedingt sendet Ihr Browser die Anfrage an Server von Google, die dabei Ihre IP-Adresse erhalten. Google speichert sie nicht zusammen mit dem Zähler.
+          </p>
+          <p>
+            <strong>Rechtsgrundlage:</strong> Berechtigtes Interesse daran, in zusammengefasster Form zu verstehen, wie das kostenlose Material genutzt wird (Art. 6 Abs. 1 lit. f DSGVO). Anbieter, Speicherort und Drittlandtransfer: wie in Abschnitt 4.
+          </p>
+        </section>
+
         <section class="card" aria-labelledby="h-multiplayer">
-          <h2 id="h-multiplayer" class="mono">4. P2P-Multiplayer (WebRTC, PeerJS &amp; STUN-Server)</h2>
+          <h2 id="h-multiplayer" class="mono">6. P2P-Multiplayer (WebRTC, PeerJS &amp; STUN-Server)</h2>
           <p>
             Wenn Sie auf der Seite <a href="./multiplayer.html">Multiplayer</a> aktiv einen Spielraum erstellen oder einem Raum beitreten, wird eine direkte Browser-zu-Browser-Verbindung über <strong>WebRTC</strong> hergestellt. Erst durch diese aktive Nutzung werden folgende Datenverbindungen aufgebaut:
           </p>
@@ -290,7 +360,7 @@
         </section>
 
         <section class="card" aria-labelledby="h-localstorage">
-          <h2 id="h-localstorage" class="mono">5. Lokale Speicherung im Browser (localStorage)</h2>
+          <h2 id="h-localstorage" class="mono">7. Lokale Speicherung im Browser (localStorage)</h2>
           <p>
             Auf der Multiplayer-Seite wird der von Ihnen eingegebene Spielername (Callsign) unter dem Schlüssel <code>aidoom_callsign</code> im <code>localStorage</code> Ihres Browsers gespeichert, damit er beim nächsten Besuch erhalten bleibt.
           </p>
@@ -303,14 +373,14 @@
         </section>
 
         <section class="card" aria-labelledby="h-fonts">
-          <h2 id="h-fonts" class="mono">6. Webschriftarten (lokale Einbindung)</h2>
+          <h2 id="h-fonts" class="mono">8. Webschriftarten (lokale Einbindung)</h2>
           <p>
             Alle auf dieser Website verwendeten Schriftarten sind lokal eingebunden und werden direkt über unseren eigenen Webspace ausgeliefert. Es findet <strong>keine Verbindung zu Servern externer Schriftarten-Anbieter</strong> (wie Google Fonts) statt.
           </p>
         </section>
 
         <section class="card" aria-labelledby="h-kontakt">
-          <h2 id="h-kontakt" class="mono">7. Kontaktaufnahme per E-Mail oder Telefon</h2>
+          <h2 id="h-kontakt" class="mono">9. Kontaktaufnahme per E-Mail oder Telefon</h2>
           <p>
             Wenn Sie uns per E-Mail oder Telefon kontaktieren, werden Ihre Angaben (z. B. Name, E-Mail-Adresse, Telefonnummer und Inhalt Ihrer Nachricht) ausschließlich zur Bearbeitung Ihres Anliegens gespeichert und verarbeitet.
           </p>
@@ -320,14 +390,14 @@
         </section>
 
         <section class="card" aria-labelledby="h-links">
-          <h2 id="h-links" class="mono">8. Externe Links</h2>
+          <h2 id="h-links" class="mono">10. Externe Links</h2>
           <p>
             Diese Website enthält Links zu externen Websites Dritter (z. B. Primärquellen, Wikimedia Commons, The Game Crafter sowie Organisationen im Bereich KI-Sicherheit). Erst wenn Sie einen solchen Link anklicken, werden Daten (wie Ihre IP-Adresse) an den jeweiligen Drittanbieter übertragen. Auf die Datenverarbeitung durch diese Drittanbieter haben wir keinen Einfluss.
           </p>
         </section>
 
         <section class="card" aria-labelledby="h-rechte">
-          <h2 id="h-rechte" class="mono">9. Ihre Rechte als betroffene Person</h2>
+          <h2 id="h-rechte" class="mono">11. Ihre Rechte als betroffene Person</h2>
           <p>Sie haben gegenüber dem Verantwortlichen folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
           <ul>
             <li><strong>Recht auf Auskunft</strong> (Art. 15 DSGVO)</li>

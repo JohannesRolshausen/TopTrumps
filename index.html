@@ -205,6 +205,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </style>
 </helmet>
 <div data-page-root="" class="{{ rootClass }}" style="background: #0F2B22; color: #F6EFE2; font-family: 'Bricolage Grotesque', system-ui, sans-serif; min-height: 100vh; position: relative; overflow-x: clip">
+<sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1000; width: min(560px, calc(100% - 32px)); box-sizing: border-box; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; border: 1px solid; color: #F6EFE2; font-size: 15.5px; line-height: 1.5; box-shadow: 0 20px 60px -20px #000; {{ noticeStyle }}">
+<span style="flex: 1 1 auto">{{ notice.msg }}</span>
+<button type="button" onClick="{{ closeNotice }}" aria-label="Close" style="flex: 0 0 auto; background: none; border: 0; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 2px">×</button>
+</div>
+</sc-if>
+
 
 <div class="{{ headerBarClass }}">
 <header class="h-header">
@@ -263,7 +270,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <p class="mono h-subnote" style="margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #A9B8B1; max-width: 520px">Compare the numbers, highest wins the round.</p>
 <div class="h-cta-wrap" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; align-items: stretch">
 <button type="button" onClick="{{ openDownload }}" class="btn h-pdf-btn" style="display: inline-flex; align-items: center; gap: 10px; padding: 0 26px; background: #E9C46A; color: #0F2B22; border: 0; border-radius: 999px; min-height: 56px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download free PDF</button>
-<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" class="btn h-order-btn" style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 24px; border: 1.5px solid #E9C46A; border-radius: 999px; text-decoration: none; min-height: 56px; box-sizing: border-box; color: #F6EFE2">
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" onClick="{{ trackOrder }}" class="btn h-order-btn" style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 24px; border: 1.5px solid #E9C46A; border-radius: 999px; text-decoration: none; min-height: 56px; box-sizing: border-box; color: #F6EFE2">
 <span style="font-size: 16px; font-weight: 700">Order printed deck <span style="color: #E9C46A">$3.99</span></span>
 <span style="font-size: 12px; color: #B9C6BF">via The Game Crafter · plus shipping &amp; sales tax</span>
 </a>
@@ -302,7 +309,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="swing orn-tag" style="position: absolute; left: -.8%; top: 4.1%; width: 22%; animation-duration: 4.6s; animation-delay: -1s; z-index: 3">
 <div style="transform-origin: 50% 0; transform: rotate(calc(var(--mx, 0) * -5deg)); transition: transform .8s ease-out">
 <span class="orn-string" style="display: block; margin: 0 auto; width: 1.5px; height: 0; padding-top: 44%; background: #E9C46A"></span>
-<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" aria-label="Printed deck, 3.99 dollars plus shipping and sales tax" style="position: relative; display: block; container-type: inline-size; background: #F6EFE2; color: #0F2B22; text-decoration: none; clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); padding: 22% 9% 12%; text-align: center">
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" onClick="{{ trackOrder }}" aria-label="Printed deck, 3.99 dollars plus shipping and sales tax" style="position: relative; display: block; container-type: inline-size; background: #F6EFE2; color: #0F2B22; text-decoration: none; clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); padding: 22% 9% 12%; text-align: center">
 <span aria-hidden="true" style="position: absolute; left: calc(50% - 5%); top: 6%; width: 10%; aspect-ratio: 1; border-radius: 50%; background: #0F2B22"></span>
 <span class="mono" style="display: block; font-size: 8.5cqw; letter-spacing: .12em; color: #3E5A4F">TO: THE FAMILY</span>
 <span class="serif" style="display: block; margin-top: 6cqw; font-size: 26cqw; line-height: 1; color: #B8322B">$3.99</span>
@@ -408,7 +415,30 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <p class="mono h-gift-sub" style="margin: 6px 0 0; font-size: 12.5px; color: #3E5A4F; text-align: right">plus shipping &amp; sales tax</p>
 <p style="margin: 18px 0 0; font-size: 17.5px; line-height: 1.6; color: #24433A">Printed on demand by The Game Crafter in Madison, Wisconsin, and shipped from the US. Delivery times vary, especially in December, so it may not arrive before Christmas. The PDF always does.</p>
 <div class="h-gift-ctas" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
-<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" class="btn" style="background: #B8322B; color: #F6EFE2; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 22px; min-height: 50px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Order at The Game Crafter<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+<a href="https://www.thegamecrafter.com/" target="_blank" rel="noopener" onClick="{{ trackOrder }}" class="btn" style="background: #B8322B; color: #F6EFE2; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 22px; min-height: 50px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Order at The Game Crafter<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<div class="h-notify" style="margin-top: 26px; padding-top: 22px; border-top: 1px dashed #C9BFA9">
+<sc-if value="{{ nNotSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitNotify }}" noValidate="" aria-labelledby="notify-title">
+<p id="notify-title" style="margin: 0; font-size: 17px; font-weight: 700; color: #0F2B22">Not ready yet? Get one email when it is.</p>
+<div class="h-notify-row" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px">
+<label for="notify-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
+<input id="notify-email" type="email" autocomplete="email" required="" placeholder="you@example.com" value="{{ nEmail }}" onChange="{{ setNEmail }}" style="flex: 1 1 220px; min-width: 0; min-height: 50px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #0F2B22; background: #FFFDF8; color: #0F2B22; font: inherit; font-size: 16px; box-sizing: border-box">
+<button type="submit" disabled="{{ nSending }}" class="btn" style="background: #0F2B22; color: #F6EFE2; border: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; padding: 0 22px; min-height: 50px; border-radius: 999px; cursor: pointer">{{ nBtn }}</button>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty <input type="text" tabIndex="-1" autocomplete="off" value="{{ nHp }}" onChange="{{ setNHp }}"></label></div>
+<label class="h-notify-check" style="display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: #3E5A4F; cursor: pointer">
+<input type="checkbox" checked="{{ nConsent }}" onChange="{{ setNConsent }}" style="width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #0F2B22">
+<span>Yes, email me once when the printed TopDoom deck can be ordered. I can unsubscribe at any time. See the <a href="./datenschutz.html" style="color: #1E5A47">privacy policy</a> for details.</span>
+</label>
+<sc-if value="{{ nError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #B8322B">{{ nMsg }}</p>
+</sc-if>
+</form>
+</sc-if>
+<sc-if value="{{ nSent }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 14px 16px; border-radius: 14px; background: #E3EEDD; color: #1E5A47; font-size: 15px; font-weight: 600; line-height: 1.5">{{ nMsg }}</p>
+</sc-if>
 </div>
 </article>
 </div>
@@ -628,13 +658,14 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
-  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, dlLast: null, scrolled: false, menuOpen: false }
+  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, dlLast: null, scrolled: false, menuOpen: false, nEmail: '', nConsent: false, nHp: '', nState: 'idle', nMsg: '', notice: null }
 
   componentDidMount() {
     fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json').then((r) => r.json()).then((d) => {
       this.setState({ data: d })
       this.fromHash()
     }).catch(() => {})
+    this.fromQuery()
     const doc = document.documentElement
     let raf = 0, sy = 0, mx = 0, my = 0
     const paint = () => {
@@ -718,6 +749,8 @@ class Component extends DCLogic {
     const backsUrl = './assets/pdf/' + backsName
     const withBacks = !!this.state.includeBacks
     this.triggerFileDownload(mainUrl, mainName)
+    this.track(isLetter ? 'dl_letter' : 'dl_a4')
+    if (withBacks) this.track(isLetter ? 'dl_letter_backs' : 'dl_a4_backs')
     if (withBacks) {
       setTimeout(() => this.triggerFileDownload(backsUrl, backsName), 250)
     }
@@ -729,6 +762,74 @@ class Component extends DCLogic {
         hasBacks: withBacks, backsUrl, backsName,
       },
     })
+  }
+
+  // Anonymous counter: +1 on counters/<event> and counters/<event>__YYYY-MM.
+  // No cookies, no IDs, no personal data (see firestore.rules).
+  track(event) {
+    try {
+      const fs = 'projects/topdoom-web/databases/(default)/documents/counters/'
+      const month = new Date().toISOString().slice(0, 7)
+      const w = (id) => ({ transform: { document: fs + id, fieldTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }] } })
+      fetch('https://firestore.googleapis.com/v1/projects/topdoom-web/databases/(default)/documents:commit?key=AIzaSyB_dVDrA2a8IdqkY_YzFyS3LY_uIXohVRE', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [w(event), w(event + '__' + month)] }),
+        keepalive: true,
+        credentials: 'omit',
+      }).catch(() => {})
+    } catch (e) {}
+  }
+
+  api(name, payload) {
+    return fetch('https://europe-west3-topdoom-web.cloudfunctions.net/' + name, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'omit',
+    }).then((r) => r.json().catch(() => ({})).then((j) => ({ status: r.status, ...j })))
+  }
+
+  submitNotify(e) {
+    if (e && e.preventDefault) e.preventDefault()
+    if (this.state.nState === 'sending') return
+    const email = (this.state.nEmail || '').trim()
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return this.setState({ nState: 'error', nMsg: 'Please enter a valid email address.' })
+    if (!this.state.nConsent) return this.setState({ nState: 'error', nMsg: 'Please tick the box so we may email you.' })
+    this.setState({ nState: 'sending', nMsg: '' })
+    this.api('subscribe', { email, consent: true, hp: this.state.nHp })
+      .then((r) => {
+        if (r.ok) {
+          this.track('notify_signup')
+          this.setState({ nState: 'sent', nMsg: 'Almost done: check your inbox and click the link in our email to confirm.' })
+        } else {
+          this.setState({ nState: 'error', nMsg: r.error === 'email' ? 'Please enter a valid email address.' : 'That did not work. Please try again later.' })
+        }
+      })
+      .catch(() => this.setState({ nState: 'error', nMsg: 'That did not work. Please try again later.' }))
+  }
+
+  fromQuery() {
+    let q
+    try { q = new URLSearchParams(window.location.search) } catch (e) { return }
+    const kind = q.has('confirm') ? 'confirm' : q.has('unsubscribe') ? 'unsubscribe' : null
+    if (!kind) return
+    const token = q.get(kind) || ''
+    try { history.replaceState(null, '', window.location.pathname + window.location.hash) } catch (e) {}
+    this.setState({ notice: { ok: true, msg: kind === 'confirm' ? 'Confirming your email…' : 'Unsubscribing…' } })
+    this.api(kind, { token })
+      .then((r) => {
+        if (kind === 'confirm') {
+          this.setState({ notice: r.ok
+            ? { ok: true, msg: 'Thanks, your email is confirmed. We will write once when the printed deck can be ordered.' }
+            : { ok: false, msg: 'This confirmation link is invalid or has expired. Please sign up again.' } })
+        } else {
+          this.setState({ notice: r.ok
+            ? { ok: true, msg: 'Done. Your email address has been deleted.' }
+            : { ok: false, msg: 'That did not work. Please try again later or write to us.' } })
+        }
+      })
+      .catch(() => this.setState({ notice: { ok: false, msg: 'That did not work. Please try again later.' } }))
   }
 
   fromHash() {
@@ -923,6 +1024,26 @@ class Component extends DCLogic {
       downloadA4: () => this.startDownload('a4'),
       hasDlLast: !!this.state.dlLast,
       dlLast: this.state.dlLast || {},
+      trackOrder: () => this.track('order_click'),
+      nEmail: this.state.nEmail,
+      nConsent: !!this.state.nConsent,
+      nHp: this.state.nHp,
+      setNEmail: (e) => this.setState({ nEmail: e.target.value, nState: this.state.nState === 'error' ? 'idle' : this.state.nState }),
+      setNConsent: (e) => this.setState({ nConsent: !!e.target.checked, nState: this.state.nState === 'error' ? 'idle' : this.state.nState }),
+      setNHp: (e) => this.setState({ nHp: e.target.value }),
+      submitNotify: (e) => this.submitNotify(e),
+      nSending: this.state.nState === 'sending',
+      nSent: this.state.nState === 'sent',
+      nNotSent: this.state.nState !== 'sent',
+      nError: this.state.nState === 'error',
+      nMsg: this.state.nMsg,
+      nBtn: this.state.nState === 'sending' ? 'Sending…' : 'Notify me',
+      hasNotice: !!this.state.notice,
+      notice: this.state.notice || {},
+      noticeStyle: this.state.notice && !this.state.notice.ok
+        ? 'background: #3A1512; border-color: #B8322B'
+        : 'background: #12382B; border-color: #9BE36A',
+      closeNotice: () => this.setState({ notice: null }),
     }
   }
 }
