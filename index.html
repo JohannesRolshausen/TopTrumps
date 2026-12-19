@@ -386,7 +386,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div style="max-width: 1224px; margin: 0 auto">
 <div class="h-get-head" style="text-align: center">
 <h2 class="serif rv" style="margin: 0; font-size: clamp(64px, 8.6vw, 128px); line-height: .9">Still no <em style="color: #E9C46A">present?</em></h2>
-<p style="margin: 20px auto 0; max-width: 620px; font-size: 21px; line-height: 1.5; color: #E4EAE6">{{ xmasLine }} Two ways to fix that, one of them tonight.</p>
+<p style="margin: 20px auto 0; max-width: 620px; font-size: 21px; line-height: 1.5; color: #E4EAE6">{{ xmasLine }} Print it tonight!</p>
 </div>
 <div class="h-gifts-wrap" style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 64px; align-items: stretch">
 <article class="gift" style="flex: 1 1 480px; min-width: 0; position: relative; background: #F6EFE2; color: #0F2B22; border-radius: 18px; box-sizing: border-box; padding: 64px 38px 34px">
@@ -394,12 +394,11 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <svg width="84" height="48" viewBox="0 0 84 48" aria-hidden="true" style="position: absolute; left: calc(50% - 42px); top: -18px"><path d="M42 30 C30 4 6 6 10 22 C13 34 34 32 42 30 Z" style="fill: #B8322B; stroke: #E9C46A; stroke-width: 2"></path><path d="M42 30 C54 4 78 6 74 22 C71 34 50 32 42 30 Z" style="fill: #B8322B; stroke: #E9C46A; stroke-width: 2"></path><circle cx="42" cy="30" r="7" style="fill: #E9C46A"></circle></svg>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
 <h3 class="serif" style="margin: 0; font-size: 46px; line-height: 1">Print &amp; play</h3>
-<span class="mono" style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: #1E5A47">FREE · READY TONIGHT</span>
 </div>
 <ol style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16.5px; line-height: 1.55; color: #24433A">
 <li style="display: flex; gap: 14px"><b class="mono" style="color: #B8322B">1</b><span>Download the PDF in A4 or US Letter.</span></li>
 <li style="display: flex; gap: 14px"><b class="mono" style="color: #B8322B">2</b><span>Print the 4 sheets on card stock, 160 to 250 g/m² (about 60 to 90 lb cover).</span></li>
-<li style="display: flex; gap: 14px"><b class="mono" style="color: #B8322B">3</b><span>Backs are optional. Print them on the reverse and flip on the long edge, or skip them.</span></li>
+<li style="display: flex; gap: 14px"><b class="mono" style="color: #B8322B">3</b><span>Backs are optional. Print pages 1–8 double-sided, flip on the long edge (or odd pages first, then even), or skip them.</span></li>
 <li style="display: flex; gap: 14px"><b class="mono" style="color: #B8322B">4</b><span>Cut along the marks. You get 32 game cards plus title, rules, sources and “What can I do?”.</span></li>
 </ol>
 <div class="h-gift-ctas" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
@@ -413,9 +412,8 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <h3 class="serif" style="margin: 0; font-size: 46px; line-height: 1">Printed deck</h3>
 <span class="serif h-gift-price" style="font-size: 52px; line-height: 1; color: #B8322B">$7.99</span>
 </div>
-<p class="mono h-gift-sub" style="margin: 6px 0 0; font-size: 12.5px; color: #3E5A4F; text-align: right">plus shipping &amp; sales tax</p>
+<p class="mono h-gift-sub" style="margin: 6px 0 0; font-size: 12.5px; color: #B8322B; text-align: right">plus shipping &amp; sales tax</p>
 <span class="mono h-soon" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 12px; border: 1.5px solid #B8322B; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #B8322B; rotate: -2deg"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #B8322B"></span>COMING SOON</span>
-<p style="margin: 16px 0 0; font-size: 17.5px; line-height: 1.6; color: #24433A">We are still finishing the printed edition. It will be printed on demand by The Game Crafter in Madison, Wisconsin, and shipped from the US, so it will not make it under this year’s tree. The PDF is ready tonight.</p>
 <div class="h-notify" style="margin-top: 26px; padding-top: 22px; border-top: 1px dashed #C9BFA9">
 <sc-if value="{{ nNotSent }}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{ submitNotify }}" noValidate="" aria-labelledby="notify-title">
@@ -640,13 +638,13 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <input type="checkbox" checked="{{ includeBacks }}" onChange="{{ toggleBacks }}">
 <span style="display: flex; flex-direction: column; gap: 3px">
 <span style="font-size: 16px; font-weight: 600; color: #F6EFE2">+ card backs (optional)</span>
-<span style="font-size: 13.5px; line-height: 1.45; color: #A9B8B1">Also download the matching card backs PDF to print on the reverse (flip on the long edge).</span>
+<span style="font-size: 13.5px; line-height: 1.45; color: #A9B8B1">Download a single PDF with card backs interleaved after each sheet. Print pages 1–8 double-sided, flip on the long edge (or odd pages first, then even).</span>
 </span>
 </label>
 <sc-if value="{{ hasDlLast }}" hint-placeholder-val="{{ false }}">
 <div role="status" style="margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(155,227,106,.1); border: 1px solid rgba(155,227,106,.35); font-size: 13.5px; line-height: 1.55; color: #DCE3DF">
 <span style="color: #9BE36A; font-weight: 600">{{ dlLast.msg }}</span>
-<span style="display: block; margin-top: 4px; color: #A9B8B1; font-size: 12.5px">Direct links: <a href="{{ dlLast.mainUrl }}" download="{{ dlLast.mainName }}" style="color: #E9C46A">{{ dlLast.mainName }}</a><sc-if value="{{ dlLast.hasBacks }}" hint-placeholder-val="{{ false }}"> · <a href="{{ dlLast.backsUrl }}" download="{{ dlLast.backsName }}" style="color: #E9C46A">{{ dlLast.backsName }}</a></sc-if></span>
+<span style="display: block; margin-top: 4px; color: #A9B8B1; font-size: 12.5px">Direct link: <a href="{{ dlLast.url }}" download="{{ dlLast.name }}" style="color: #E9C46A">{{ dlLast.name }}</a></span>
 </div>
 </sc-if>
 </div>
@@ -742,23 +740,19 @@ class Component extends DCLogic {
 
   startDownload(fmt) {
     const isLetter = fmt === 'letter'
-    const mainName = isLetter ? 'TopDoom_Letter.pdf' : 'TopDoom_A4.pdf'
-    const backsName = isLetter ? 'TopDoom_Letter_Rueckseiten.pdf' : 'TopDoom_A4_Rueckseiten.pdf'
-    const mainUrl = './assets/pdf/' + mainName
-    const backsUrl = './assets/pdf/' + backsName
     const withBacks = !!this.state.includeBacks
-    this.triggerFileDownload(mainUrl, mainName)
+    const name = isLetter
+      ? (withBacks ? 'TopDoom_Letter_Duplex.pdf' : 'TopDoom_Letter.pdf')
+      : (withBacks ? 'TopDoom_A4_Duplex.pdf' : 'TopDoom_A4.pdf')
+    const url = './assets/pdf/' + name
+    this.triggerFileDownload(url, name)
     this.track(isLetter ? 'dl_letter' : 'dl_a4')
     if (withBacks) this.track(isLetter ? 'dl_letter_backs' : 'dl_a4_backs')
-    if (withBacks) {
-      setTimeout(() => this.triggerFileDownload(backsUrl, backsName), 250)
-    }
     const label = isLetter ? 'US Letter' : 'A4'
     this.setState({
       dlLast: {
         msg: withBacks ? 'Downloading ' + label + ' + card backs…' : 'Downloading ' + label + '…',
-        mainUrl, mainName,
-        hasBacks: withBacks, backsUrl, backsName,
+        url, name,
       },
     })
   }
