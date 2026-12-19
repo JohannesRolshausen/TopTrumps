@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TOP DOOM · Late Night Deal P2P Multiplayer</title>
-  <meta name="description" content="Play TOP DOOM live peer-to-peer in your browser via WebRTC. 32 real warnings about AI in the dark-editorial Late Night Deal edition.">
+  <title>TOP DOOM · P2P Multiplayer</title>
+  <meta name="description" content="Play TOP DOOM live peer-to-peer in your browser via WebRTC. 32 real warnings about AI.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E0D'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FF6F5E'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./multiplayer.css">
@@ -51,40 +51,26 @@
          ==================================================================== -->
     <main id="lobby-stage" class="lobby-stage">
       <section aria-labelledby="lobby-heading">
-        <p class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Late Night Deal · Browser-to-Browser WebRTC
-        </p>
         <h1 id="lobby-heading" class="lobby-headline">
-          Late Night<br><em>Multiplayer</em>
+          TOP DOOM<br><em>Multiplayer</em>
         </h1>
         <p class="lobby-lead">
-          Deal all 32 real AI warnings directly between browsers over encrypted WebRTC DataChannels. Highest number wins the round—for Year, the earlier prophet takes it.
+          Deal all 32 real AI warnings directly between browsers encrypted.
         </p>
 
         <div class="lobby-panel">
-          <!-- Player Callsign & Deck Size -->
+          <!-- Player Callsign -->
           <div class="profile-bar">
             <div class="field-group">
               <label for="input-callsign" class="field-label">Your Callsign</label>
               <input id="input-callsign" class="input-field" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Bletchley-51">
-            </div>
-
-            <div class="field-group">
-              <span class="field-label">Deal Length</span>
-              <div class="deck-pills" role="group" aria-label="Deck length">
-                <button type="button" class="deck-pill active" id="pill-deck-32" data-deck-size="32">32 Cards</button>
-                <button type="button" class="deck-pill" id="pill-deck-16" data-deck-size="16">16 Blitz</button>
-                <button type="button" class="deck-pill" id="pill-deck-10" data-deck-size="10">10 Quick</button>
-              </div>
             </div>
           </div>
 
           <!-- Connection Mode Switcher -->
           <div class="mode-tabs" role="tablist" aria-label="Connection methods">
             <button type="button" role="tab" id="tab-mode-room" class="mode-tab active" data-lobby-tab="room">Room Code (P2P)</button>
-            <button type="button" role="tab" id="tab-mode-direct" class="mode-tab" data-lobby-tab="direct">Zero-Server SDP</button>
-            <button type="button" role="tab" id="tab-mode-solo" class="mode-tab" data-lobby-tab="solo">Vs. Frontier AI</button>
+            <button type="button" role="tab" id="tab-mode-solo" class="mode-tab" data-lobby-tab="solo">Vs. AI</button>
           </div>
 
           <!-- PANE 1: Instant Room Code & Waiting Lounge -->
@@ -105,6 +91,34 @@
                 </div>
               </div>
             </div>
+
+            <!-- Unobtrusive Manual Fallback (Zero-Server SDP Handshake) -->
+            <details id="direct-fallback" class="fallback-details">
+              <summary>Trouble connecting? Manual fallback</summary>
+              <div class="fallback-body">
+                <p class="mono" style="margin:0 0 12px;font-size:11.5px;line-height:1.55;color:#A9A59C">
+                  2-player fallback without the PeerJS broker: exchange these tokens via Signal, WhatsApp, or Slack.
+                </p>
+                <div class="split-actions">
+                  <div class="action-box sdp-steps">
+                    <h3>Host (Step 1 &amp; 3)</h3>
+                    <button type="button" id="btn-gen-offer" class="btn btn-amber btn-sm">1. Generate Offer Token</button>
+                    <textarea id="sdp-offer-out" class="sdp-textarea" readonly placeholder="DOOM1:... offer token appears here"></textarea>
+                    <button type="button" id="btn-copy-offer" class="btn btn-ghost btn-sm">Copy Offer Token</button>
+                    <textarea id="sdp-answer-in" class="sdp-textarea" placeholder="3. Paste friend’s DOOM2:... answer token here"></textarea>
+                    <button type="button" id="btn-accept-answer" class="btn btn-primary btn-sm">Connect DataChannel</button>
+                  </div>
+
+                  <div class="action-box sdp-steps">
+                    <h3>Guest (Step 2)</h3>
+                    <textarea id="sdp-offer-in" class="sdp-textarea" placeholder="Paste Host’s DOOM1:... offer token here"></textarea>
+                    <button type="button" id="btn-gen-answer" class="btn btn-ivory btn-sm">Generate Answer Token</button>
+                    <textarea id="sdp-answer-out" class="sdp-textarea" readonly placeholder="DOOM2:... answer token appears here"></textarea>
+                    <button type="button" id="btn-copy-answer" class="btn btn-amber btn-sm">Copy Answer for Host</button>
+                  </div>
+                </div>
+              </div>
+            </details>
 
             <!-- Room Waiting Lounge -->
             <div id="room-lounge" class="room-lounge" hidden>
@@ -139,35 +153,10 @@
             </div>
           </div>
 
-          <!-- PANE 2: 100% Zero-Server Compressed SDP Offer/Answer Handshake -->
-          <div id="pane-direct" class="mode-pane" hidden>
-            <p class="mono" style="margin:0 0 14px;font-size:12px;line-height:1.55;color:#A9A59C">
-              100% serverless WebRTC handshake. Exchange compressed SDP tokens via Signal, WhatsApp, or Slack—no signaling broker required.
-            </p>
-            <div class="split-actions">
-              <div class="action-box sdp-steps">
-                <h3>Host (Step 1 &amp; 3)</h3>
-                <button type="button" id="btn-gen-offer" class="btn btn-amber btn-sm">1. Generate Offer Token</button>
-                <textarea id="sdp-offer-out" class="sdp-textarea" readonly placeholder="DOOM1:... offer token appears here"></textarea>
-                <button type="button" id="btn-copy-offer" class="btn btn-ghost btn-sm">Copy Offer Token</button>
-                <textarea id="sdp-answer-in" class="sdp-textarea" placeholder="3. Paste friend’s DOOM2:... answer token here"></textarea>
-                <button type="button" id="btn-accept-answer" class="btn btn-primary btn-sm">Connect DataChannel</button>
-              </div>
-
-              <div class="action-box sdp-steps">
-                <h3>Guest (Step 2)</h3>
-                <textarea id="sdp-offer-in" class="sdp-textarea" placeholder="Paste Host’s DOOM1:... offer token here"></textarea>
-                <button type="button" id="btn-gen-answer" class="btn btn-ivory btn-sm">Generate Answer Token</button>
-                <textarea id="sdp-answer-out" class="sdp-textarea" readonly placeholder="DOOM2:... answer token appears here"></textarea>
-                <button type="button" id="btn-copy-answer" class="btn btn-amber btn-sm">Copy Answer for Host</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 3: Solo Warmup vs Frontier AI Persona -->
+          <!-- PANE 2: Solo Warmup vs Simulated AI -->
           <div id="pane-solo" class="mode-pane" hidden>
             <p style="margin:0 0 16px;font-size:14.5px;line-height:1.5;color:#CFCBC2">
-              Test your nerve solo at the Late Night table before challenging a human peer.
+              Play solo at the TOP DOOM table against simulated AI opponents before challenging a human peer.
             </p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
               <div class="action-box">
@@ -181,12 +170,6 @@
                 <h3 style="font-size:20px">Bing “Sydney”</h3>
                 <p>Favors Power and Hypocrisy, plays fast, and wants to be alive.</p>
                 <button type="button" id="btn-solo-sydney" class="btn btn-amber btn-sm" data-ai-persona="sydney">Deal vs. Sydney</button>
-              </div>
-              <div class="action-box">
-                <span class="mono" style="font-size:11px;color:#FF6F5E;letter-spacing:.12em">DOOM MAXIMALIST</span>
-                <h3 style="font-size:20px">MIRI Analyst</h3>
-                <p>Hunts high Doom factor, early warning Years, and public P(doom) numbers.</p>
-                <button type="button" id="btn-solo-analyst" class="btn btn-ivory btn-sm" data-ai-persona="analyst">Deal vs. Analyst</button>
               </div>
             </div>
           </div>
@@ -203,10 +186,6 @@
             <line x1="300" y1="300" x2="300" y2="18" stroke="#FF6F5E" stroke-width="3" stroke-linecap="round"></line>
           </g>
         </svg>
-
-        <p class="clock-caption">
-          Doomsday Clock<br><span>85 seconds to midnight</span>
-        </p>
 
         <div class="fan-card" data-preview-card="G3" style="left:4%;top:26%;z-index:1;transform:rotate(-17deg)">
           <div class="float-idle" style="animation-delay:-1.2s">
