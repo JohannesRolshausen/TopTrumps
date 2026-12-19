@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Doom Top Trumps · Paperclip Christmas</title>
+<title>TOP DOOM · Paperclip Christmas</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -49,28 +49,48 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .h-cards-toggle:hover{background:#163B2F}
 .h-cards-toggle-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#E9C46A;color:#0F2B22;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .h-cards-toggle.is-expanded .h-cards-toggle-arrow{transform:rotate(180deg)}
+#cards,#play,#faq,#get{scroll-margin-top:78px}
+.h-header-bar{position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.h-header-bar.is-scrolled,.h-header-bar.is-menu-open{background:rgba(15,43,34,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(233,196,106,.16);box-shadow:0 8px 30px -16px rgba(0,0,0,.65)}
+.h-header{max-width:1320px;margin:0 auto;padding:20px 48px;display:flex;flex-wrap:nowrap;gap:16px 32px;align-items:center;justify-content:space-between;box-sizing:border-box;transition:padding .25s ease}
+.h-header-bar.is-scrolled .h-header{padding-top:13px;padding-bottom:13px}
+.h-brand-link{display:inline-flex;align-items:center;color:#E9C46A;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease;flex:0 0 auto}
+.h-header-bar.is-scrolled .h-brand-link{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.h-nav-links{display:inline-flex;align-items:center;gap:24px}
+.h-burger{display:none;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid rgba(233,196,106,.35);background:rgba(15,43,34,.65);color:#F6EFE2;cursor:pointer;flex:0 0 auto;transition:background .2s,border-color .2s}
+.h-burger:hover{background:rgba(233,196,106,.14);border-color:#E9C46A}
+.h-mob-backdrop{position:fixed;inset:0;z-index:38;background:rgba(5,16,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .18s ease both}
+.h-mob-menu{position:fixed;top:60px;right:16px;z-index:41;min-width:210px;padding:8px;border-radius:16px;background:#0A1F18;border:1px solid rgba(233,196,106,.28);box-shadow:0 24px 60px -16px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:2px;animation:fade .18s ease both}
+.h-mob-menu a{display:flex;align-items:center;padding:12px 16px;border-radius:10px;color:#F6EFE2;text-decoration:none;font-size:15.5px;font-weight:500;transition:background .15s,color .15s}
+.h-mob-menu a:hover,.h-mob-menu a:active{background:rgba(233,196,106,.12);color:#E9C46A}
 @media (max-width:768px){
   /* Soften falling paperclips on small screens so text stays crisp */
   .snow-layer{opacity:.42}
-  /* Header: compact top bar + clean secondary nav row */
-  .h-header{padding:16px 20px!important;gap:12px 16px!important}
-  .h-brand{font-size:22px!important}
-  .h-nav{width:100%;justify-content:space-between;gap:10px 12px!important;padding-top:10px;border-top:1px solid rgba(233,196,106,.18);font-size:14px!important}
-  .h-nav-ctas{width:100%;display:flex;gap:10px!important}
-  .h-nav-cta{flex:1 1 0;justify-content:center;text-align:center;padding:9px 14px!important;font-size:13.5px!important}
+  /* Header: single compact top bar with scroll-revealed brand, compact CTAs, and top-right burger */
+  .h-header{padding:11px 12px!important;gap:6px!important}
+  .h-header-bar.is-scrolled .h-header{padding:9px 12px!important}
+  .h-brand{font-size:18px!important}
+  .h-nav{width:auto!important;margin-left:auto;justify-content:flex-end;gap:5px!important;padding-top:0!important;border-top:0!important;font-size:12px!important;flex-wrap:nowrap!important}
+  .h-nav-links{display:none!important}
+  .h-nav-ctas{width:auto!important;display:inline-flex!important;gap:5px!important}
+  .h-nav-cta{flex:0 0 auto!important;justify-content:center;text-align:center;padding:6px 9px!important;font-size:11.5px!important;white-space:nowrap}
+  .h-nav-mp{padding:5px 8px!important;gap:4px!important;font-size:11.5px!important}
+  .h-nav-mp .twinkle{width:5px!important;height:5px!important}
+  .h-burger{display:inline-flex!important;width:34px!important;height:34px!important}
   /* Hero: tighter mobile padding, vertical rhythm */
-  .h-hero-sec{padding-bottom:44px!important}
+  .h-hero-sec{padding-top:64px!important;padding-bottom:44px!important}
   .h-hero-grid{padding:0 20px!important;gap:28px!important}
-  .h-hero-copy{padding-top:18px!important;flex-basis:100%!important}
+  .h-hero-copy{padding-top:10px!important;flex-basis:100%!important}
   .h-eyebrow{margin-bottom:14px!important;font-size:11px!important}
   .h-h1{font-size:clamp(48px,14.5vw,76px)!important;line-height:.9!important}
-  .h-lead{margin-top:18px!important;font-size:17.5px!important;line-height:1.5!important}
+  .h-lead{margin-top:16px!important;max-width:100%!important;white-space:nowrap;font-size:clamp(11.5px,3.8vw,17px)!important;line-height:1.4!important}
   .h-subnote{font-size:11.5px!important}
   /* Hero CTAs: vertical full-width mobile-native buttons */
-  .h-cta-wrap{margin-top:24px!important;flex-direction:column;gap:12px!important}
+  .h-cta-wrap{margin-top:22px!important;flex-direction:column;gap:12px!important}
   .h-pdf-btn{width:100%;justify-content:center;border-radius:18px!important;min-height:54px!important}
   .h-order-btn{width:100%;border-radius:18px!important;padding:13px 20px!important;align-items:center;text-align:center}
-  .h-unwrap-btn{width:100%;justify-content:center;margin-top:12px!important;background:rgba(233,196,106,.09)!important;border:1px solid rgba(233,196,106,.35)!important;border-radius:999px;padding:10px 18px!important;box-sizing:border-box}
+  .h-unwrap-btn{width:auto!important;justify-content:flex-start!important;margin-top:10px!important;background:none!important;border:0!important;border-radius:0!important;padding:6px 0!important;min-height:36px!important;font-size:13.5px!important;gap:8px!important;text-align:left}
+  .h-unwrap-btn svg{width:18px;height:18px;flex:0 0 auto}
   /* Hero ornaments: vertical 3-tier Christmas cascade instead of cramped horizontal row */
   .h-hero-visual{flex-basis:100%!important;gap:20px!important}
   .h-garland{width:100%!important;aspect-ratio:360 / 880!important}
@@ -186,7 +206,37 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </helmet>
 <div data-page-root="" class="{{ rootClass }}" style="background: #0F2B22; color: #F6EFE2; font-family: 'Bricolage Grotesque', system-ui, sans-serif; min-height: 100vh; position: relative; overflow-x: clip">
 
-<section id="top" class="h-hero-sec" style="position: relative; overflow: clip; padding-bottom: 64px">
+<div class="{{ headerBarClass }}">
+<header class="h-header">
+<a href="#top" class="h-brand-link" onClick="{{ closeMenu }}"><span class="serif h-brand" style="font-size: 26px; color: #E9C46A; white-space: nowrap; letter-spacing: -.01em">TOP DOOM</span></a>
+<nav class="h-nav" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 500; align-items: center">
+<div class="h-nav-links">
+<a href="#cards" style="color: #DCE3DF; text-decoration: none">Cards</a>
+<a href="#play" style="color: #DCE3DF; text-decoration: none">How to play</a>
+<a href="#faq" style="color: #DCE3DF; text-decoration: none">FAQ</a>
+</div>
+<div class="h-nav-ctas" style="display: inline-flex; align-items: center; gap: 10px">
+<a href="./multiplayer.html" class="btn h-nav-cta h-nav-mp" style="color: #F6EFE2; background: rgba(233,196,106,.12); border: 1.5px solid #E9C46A; padding: 9.5px 17px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box"><span class="twinkle" aria-hidden="true" style="width: 7px; height: 7px; rotate: 45deg; background: #E9C46A; flex: 0 0 auto"></span>Multiplayer</a>
+<a href="#get" class="btn h-nav-cta" style="color: #0F2B22; background: #E9C46A; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center">Get the deck</a>
+</div>
+<button type="button" class="h-burger" onClick="{{ toggleMenu }}" aria-label="{{ menuAriaLabel }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu">
+<sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if>
+</button>
+</nav>
+</header>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="h-mob-backdrop" onClick="{{ closeMenu }}"></div>
+<nav id="mobile-menu" class="h-mob-menu" aria-label="Mobile sections">
+<a href="#cards" onClick="{{ closeMenu }}">Cards</a>
+<a href="#play" onClick="{{ closeMenu }}">How to play</a>
+<a href="#faq" onClick="{{ closeMenu }}">FAQ</a>
+</nav>
+</sc-if>
+
+<section id="top" class="h-hero-sec" style="position: relative; overflow: clip; padding-top: 84px; padding-bottom: 64px">
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 50% 58% at 74% 30%, rgba(233,196,106,.12), transparent 72%), radial-gradient(ellipse 42% 46% at 6% 96%, rgba(184,50,43,.17), transparent 72%)"></div>
 <div style="position: absolute; inset: 0; transform: translateY(calc(var(--sy, 0) * .15px))">
@@ -204,19 +254,6 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="snow-layer" style="position: absolute; inset: 0; transform: translateY(calc(var(--sy, 0) * .25px))"><sc-for list="{{ snowMid }}" as="f" hint-placeholder-count="10"><svg class="fall" viewBox="-1 -1 14 30" style="{{ f.style }}"><path d="M9 8 V21 A3 3 0 0 1 3 21 V6 A4.5 4.5 0 0 1 12 6 V22 A6 6 0 0 1 0 22 V9" style="fill: none; stroke: #DCE3E0; stroke-width: 1.3; stroke-linecap: round"></path></svg></sc-for></div>
 <div class="snow-layer" style="position: absolute; inset: 0; transform: translateY(calc(var(--sy, 0) * .45px))"><sc-for list="{{ snowNear }}" as="f" hint-placeholder-count="6"><svg class="fall" viewBox="-1 -1 14 30" style="{{ f.style }}"><path d="M9 8 V21 A3 3 0 0 1 3 21 V6 A4.5 4.5 0 0 1 12 6 V22 A6 6 0 0 1 0 22 V9" style="fill: none; stroke: #EEF2F0; stroke-width: 1.2; stroke-linecap: round"></path></svg></sc-for></div>
 </div>
-
-<header class="h-header" style="position: relative; z-index: 5; max-width: 1320px; margin: 0 auto; padding: 22px 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #F6EFE2; text-decoration: none"><svg width="22" height="30" viewBox="-1 -1 14 30" aria-hidden="true"><path d="M9 8 V21 A3 3 0 0 1 3 21 V6 A4.5 4.5 0 0 1 12 6 V22 A6 6 0 0 1 0 22 V9" style="fill: none; stroke: #E9C46A; stroke-width: 1.8; stroke-linecap: round"></path></svg><span class="serif h-brand" style="font-size: 26px">AI Doom <em style="color: #E9C46A">Top Trumps</em></span></a>
-<nav class="h-nav" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 500; align-items: center">
-<a href="#cards" style="color: #DCE3DF; text-decoration: none">Cards</a>
-<a href="#play" style="color: #DCE3DF; text-decoration: none">How to play</a>
-<a href="#faq" style="color: #DCE3DF; text-decoration: none">FAQ</a>
-<div class="h-nav-ctas" style="display: inline-flex; align-items: center; gap: 10px">
-<a href="./multiplayer.html" class="btn h-nav-cta h-nav-mp" style="color: #F6EFE2; background: rgba(233,196,106,.12); border: 1.5px solid #E9C46A; padding: 9.5px 17px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box"><span class="twinkle" aria-hidden="true" style="width: 7px; height: 7px; rotate: 45deg; background: #E9C46A; flex: 0 0 auto"></span>Multiplayer</a>
-<a href="#get" class="btn h-nav-cta" style="color: #0F2B22; background: #E9C46A; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center">Get the deck</a>
-</div>
-</nav>
-</header>
 
 <div class="h-hero-grid" style="position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; padding: 0 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div class="h-hero-copy" style="flex: 1 1 460px; min-width: 0; padding-top: 56px; transform: translateY(calc(var(--sy, 0) * -.06px))">
@@ -478,7 +515,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 
 <footer class="h-footer" style="border-top: 1px solid #1E3F33; background: #0A1F18; padding: 44px 48px 52px">
 <div style="max-width: 1224px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center">
-<div><p class="serif" style="margin: 0; font-size: 28px">AI Doom <em style="color: #E9C46A">Top Trumps</em></p><p style="margin: 6px 0 0; font-size: 15.5px; color: #A9B8B1">Made with gallows humour in 2026. Not affiliated with anyone on the cards.</p></div>
+<div><p class="serif" style="margin: 0; font-size: 28px; color: #E9C46A">TOP DOOM</p><p style="margin: 6px 0 0; font-size: 15.5px; color: #A9B8B1">Made with gallows humour in 2026. Not affiliated with anyone on the cards.</p></div>
 <nav class="h-footer-nav" aria-label="Links and Legal" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500"><a href="./multiplayer.html" style="color: #F6EFE2">Multiplayer</a><a href="mailto:johannes.rolshausen@gmail.com" style="color: #E9C46A">Contact</a><a href="./impressum.html" style="color: #E9C46A">Imprint / Impressum</a><a href="./datenschutz.html" style="color: #E9C46A">Privacy / Datenschutz</a></nav>
 </div>
 </footer>
@@ -539,7 +576,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <span style="position: absolute; left: 43%; top: 0; bottom: 0; width: 14%; background: #E9C46A"></span>
 <span style="position: absolute; top: 40%; left: 0; right: 0; height: 9%; background: #E9C46A"></span>
 <span style="position: absolute; left: 50%; top: 44.5%; width: 32%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 7px solid #F3D98B; box-sizing: border-box"></span>
-<span class="mono" style="position: absolute; left: 8%; right: 8%; bottom: 8%; padding: 10px; background: #F6EFE2; color: #0F2B22; font-size: 12px; letter-spacing: .12em; text-align: center; border-radius: 6px">TO: YOU · FROM: AI DOOM TOP TRUMPS</span>
+<span class="mono" style="position: absolute; left: 8%; right: 8%; bottom: 8%; padding: 10px; background: #F6EFE2; color: #0F2B22; font-size: 12px; letter-spacing: .12em; text-align: center; border-radius: 6px">TO: YOU · FROM: TOP DOOM</span>
 </div>
 <img class="face" src="{{ dc.img }}" alt="Card {{ dc.code }}: {{ dc.name }}" style="width: 100%; height: 100%; display: block; box-shadow: 0 30px 80px -20px {{ dc.color }}">
 </div>
@@ -591,7 +628,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
-  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, dlLast: null }
+  state = { data: null, open: null, drawn: null, drawN: 0, share: '', cardsExpanded: false, downloadOpen: false, includeBacks: false, dlLast: null, scrolled: false, menuOpen: false }
 
   componentDidMount() {
     fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json').then((r) => r.json()).then((d) => {
@@ -610,6 +647,8 @@ class Component extends DCLogic {
     this.onScroll = () => {
       const el = document.querySelector('[data-page-root]')
       if (el) sy = Math.max(0, -el.getBoundingClientRect().top)
+      const nextScrolled = sy > 80
+      if (nextScrolled !== this.state.scrolled) this.setState({ scrolled: nextScrolled })
       ask()
     }
     this.onMove = (e) => {
@@ -620,7 +659,8 @@ class Component extends DCLogic {
     this.onHash = () => this.fromHash()
     this.onKeyDown = (e) => {
       if (e.key !== 'Escape') return
-      if (this.state.downloadOpen) this.closeDownload()
+      if (this.state.menuOpen) this.closeMenu()
+      else if (this.state.downloadOpen) this.closeDownload()
       else if (this.state.drawn) this.setState({ drawn: null })
       else if (this.state.open) this.closeCard()
     }
@@ -628,6 +668,7 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', this.onMove, { passive: true })
     window.addEventListener('hashchange', this.onHash)
     window.addEventListener('keydown', this.onKeyDown)
+    this.onScroll()
   }
 
   componentWillUnmount() {
@@ -635,6 +676,14 @@ class Component extends DCLogic {
     window.removeEventListener('pointermove', this.onMove)
     window.removeEventListener('hashchange', this.onHash)
     window.removeEventListener('keydown', this.onKeyDown)
+  }
+
+  toggleMenu() {
+    this.setState({ menuOpen: !this.state.menuOpen })
+  }
+
+  closeMenu() {
+    if (this.state.menuOpen) this.setState({ menuOpen: false })
   }
 
   openDownload(e) {
@@ -740,7 +789,7 @@ class Component extends DCLogic {
     const url = window.location.href.split('#')[0] + '#' + c.code
     try {
       if (navigator.share) {
-        await navigator.share({ title: c.name + ' · AI Doom Top Trumps', text: '“' + c.quote + '” ' + c.name, url })
+        await navigator.share({ title: c.name + ' · TOP DOOM', text: '“' + c.quote + '” ' + c.name, url })
         return
       }
       await navigator.clipboard.writeText(url)
@@ -821,8 +870,16 @@ class Component extends DCLogic {
     const snow = this.snow()
     const days = this.xmas()
     const exp = !!this.state.cardsExpanded
+    const menuOpen = !!this.state.menuOpen
+    const scrolled = !!this.state.scrolled
     return {
       rootClass: on ? 'page' : 'page still',
+      headerBarClass: 'h-header-bar' + (scrolled ? ' is-scrolled' : '') + (menuOpen ? ' is-menu-open' : ''),
+      menuOpen,
+      menuClosed: !menuOpen,
+      menuAriaLabel: menuOpen ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.toggleMenu(),
+      closeMenu: () => this.closeMenu(),
       op,
       groups,
       cardsExpanded: exp,

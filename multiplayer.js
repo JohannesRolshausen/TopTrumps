@@ -3010,8 +3010,7 @@
         <div class="card-face card-back">
           <div class="card-back-pattern"></div>
           <div class="card-back-emblem">
-            <div class="em-top">AI Doom</div>
-            <div class="em-main">Top Trumps</div>
+            <div class="em-main">TOP DOOM</div>
             <div class="card-back-dots">
               <span style="background:#FF6F5E"></span>
               <span style="background:#FFB648"></span>
