@@ -1512,6 +1512,14 @@ h1, h2, h3, blockquote, .disp {
   animation: fadeSlideUp 0.35s var(--ease-spring) both;
 }
 
+.verdict-called-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
 .verdict-eyebrow {
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -1522,7 +1530,7 @@ h1, h2, h3, blockquote, .disp {
 }
 
 .verdict-headline {
-  margin: 0;
+  margin: 14px 0 0;
   font-size: 30px;
   line-height: 1.15;
   font-weight: 700;
@@ -1596,7 +1604,7 @@ h1, h2, h3, blockquote, .disp {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
 }
 
@@ -1615,13 +1623,6 @@ h1, h2, h3, blockquote, .disp {
   padding: 0 32px;
   font-size: 16px;
   border-radius: 12px;
-}
-
-.manual-step-hint {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  letter-spacing: 0.04em;
-  flex: 1 1 180px;
 }
 
 .round-log-list {
@@ -2250,6 +2251,9 @@ h1, h2, h3, blockquote, .disp {
     padding: 12px 14px;
     margin-bottom: 12px;
   }
+  .verdict-called-header {
+    padding-bottom: 12px;
+  }
   .called-stat-name {
     font-size: 23px;
   }
@@ -2260,6 +2264,7 @@ h1, h2, h3, blockquote, .disp {
     font-size: 11.5px;
   }
   .verdict-headline {
+    margin-top: 12px;
     font-size: 24px;
   }
   .duel-bars {
@@ -2291,12 +2296,6 @@ h1, h2, h3, blockquote, .disp {
     min-height: 48px;
     font-size: 15px;
   }
-  .manual-step-hint {
-    flex: none;
-    text-align: center;
-    font-size: 11.5px;
-  }
-
   /* Multi-opponents grid on mobile */
   .opponents-multi-grid {
     grid-template-columns: minmax(0, 1fr);
