@@ -1,19 +1,24 @@
 """Build the one-file duplex PDFs: fronts and card backs interleaved.
 
-Usage (from the repo root), after copying new PDFs into assets/pdf:
-    uv run --no-project --with pypdf python tools/build_duplex.py
+Usage (from the repo root):
+    uv run --no-project --with pypdf python tools/build_duplex.py [EXPORT_DIR]
+
+EXPORT_DIR holds the rendered fronts and the *_Rueckseiten.pdf card backs.
 
 Page order: front 1, back 1, ... front 4, back 4, image credits.
 """
+import sys
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-PDF = Path(__file__).resolve().parent.parent / "assets" / "pdf"
+ROOT = Path(__file__).resolve().parent.parent
+PDF = ROOT / "assets" / "pdf"
+EXPORT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent.parent / "export"
 
 for name in ("TopDoom_A4", "TopDoom_Letter", "TopDoom_A4_InkSaver", "TopDoom_Letter_InkSaver"):
-    fronts = PdfReader(PDF / f"{name}.pdf")
-    backs = PdfReader(PDF / f"{name}_Rueckseiten.pdf")
+    fronts = PdfReader(EXPORT / f"{name}.pdf")
+    backs = PdfReader(EXPORT / f"{name}_Rueckseiten.pdf")
     if (len(fronts.pages), len(backs.pages)) != (5, 4):
         raise SystemExit(f"{name}: expected 5 fronts and 4 backs")
     out = PdfWriter()

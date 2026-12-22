@@ -254,7 +254,7 @@
       case 'pdoom': {
         const val = card.pdoomValue;
         if (typeof val !== 'number') {
-          return { display: '?', score: -1, barPct: 4, why: `${card.pdoomNote} (“?” loses to any number.)` };
+          return { display: '?', score: -1, barPct: 4, why: card.pdoomNote === '?' ? '?' : `${card.pdoomNote} (“?” loses to any number.)` };
         }
         const legend = card.pdoomOwn === false ? ' “≈” = estimated from public statements and actual actions.' : '';
         return {

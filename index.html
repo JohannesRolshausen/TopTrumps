@@ -938,7 +938,7 @@ class Component extends DCLogic {
     })
     const date = String(c.date), year = String(c.year)
     const said = date === year ? 'Said in ' + year + '.' : 'Said on ' + date + '.'
-    const pd = c.pdoomNote + (c.pdoomValue === '?' ? ' In the game, “?” loses against any number.'
+    const pd = c.pdoomNote + (c.pdoomNote === '?' ? '' : c.pdoomValue === '?' ? ' In the game, “?” loses against any number.'
       : c.pdoomOwn === false ? ' “≈” = estimated from public statements and actual actions.' : '')
     return {
       ...c,

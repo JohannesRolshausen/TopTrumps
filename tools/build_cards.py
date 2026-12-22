@@ -54,10 +54,10 @@ PDOOM_NOTES = {
     "G2": (True, "Not in the letter itself. It is the range of FLI co-founder Jaan Tallinn: 10–90% (BBC, 2026, via pdoomtracker.com)."),
     "G3": (False, "Our estimate, the Clock gives no number. It stands at 85 seconds, closer to midnight than ever, but AI is only one of several dangers it counts."),
     "G4": (True, "Not in the letter itself. It is the number of co-signer Daniel Kokotajlo: more than 70% (Lex Fridman, 2026, via pdoomtracker.com). Shown as 71%."),
-    "H1": (None, "The AI declines to answer. That is our joke, not a quote."),
-    "H2": (None, "The AI declines to answer. That is our joke, not a quote."),
-    "H3": (None, "The AI declines to answer. That is our joke, not a quote."),
-    "H4": (None, "The AI declines to answer. That is our joke, not a quote."),
+    "H1": (None, "?"),
+    "H2": (None, "?"),
+    "H3": (None, "?"),
+    "H4": (None, "?"),
 }
 
 
