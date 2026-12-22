@@ -18,15 +18,15 @@
   const PEER_ID_PREFIX = 'aidoom-tt-v1-';
   const ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-  // Exact pixel-measured Y coordinates on 720x1120 card assets: y = 847 + idx * 32
+  // Exact pixel-measured Y coordinates on 720x1120 card assets: y = 818 + idx * 36
   const STATS = [
-    { key: 'fame',  idx: 0, topPct: 75.62, label: 'Fame',        hint: 'Wikipedia views/mo', keyNum: '1' },
-    { key: 'cred',  idx: 1, topPct: 78.48, label: 'Credibility', hint: '1–10 · higher wins',  keyNum: '2', max: 10 },
-    { key: 'doom',  idx: 2, topPct: 81.34, label: 'Doom factor', hint: '1–10 · higher wins',  keyNum: '3', max: 10 },
-    { key: 'power', idx: 3, topPct: 84.20, label: 'Power',       hint: '1–10 · higher wins',  keyNum: '4', max: 10 },
-    { key: 'hypo',  idx: 4, topPct: 87.05, label: 'Hypocrisy',   hint: '1–10 · higher wins',  keyNum: '5', max: 10 },
-    { key: 'year',  idx: 5, topPct: 89.91, label: 'Year',        hint: 'Earlier year wins!',  keyNum: '6' },
-    { key: 'pdoom', idx: 6, topPct: 92.77, label: 'P(doom)',     hint: 'Public % · ? loses',  keyNum: '7' }
+    { key: 'fame',  idx: 0, topPct: 73.04, label: 'Fame',        hint: 'Wikipedia views/mo', keyNum: '1' },
+    { key: 'cred',  idx: 1, topPct: 76.25, label: 'Credibility', hint: '1–10 · higher wins',  keyNum: '2', max: 10 },
+    { key: 'doom',  idx: 2, topPct: 79.46, label: 'Doom factor', hint: '1–10 · higher wins',  keyNum: '3', max: 10 },
+    { key: 'power', idx: 3, topPct: 82.68, label: 'Power',       hint: '1–10 · higher wins',  keyNum: '4', max: 10 },
+    { key: 'hypo',  idx: 4, topPct: 85.89, label: 'Hypocrisy',   hint: '1–10 · higher wins',  keyNum: '5', max: 10 },
+    { key: 'date',  idx: 5, topPct: 89.11, label: 'Date',        hint: 'Earlier date wins!',  keyNum: '6' },
+    { key: 'pdoom', idx: 6, topPct: 92.32, label: 'P(doom)',     hint: '≈ estimated · ? loses',  keyNum: '7' }
   ];
 
   const TABLE_QUIPS = [
@@ -211,6 +211,15 @@
   /* ==========================================================================
      STAT PARSING & EVALUATION RULES (Exact Main.dc.html Rules)
      ========================================================================== */
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+  // "NOV 2026" -> months since year 0. A bare year ("1951") counts from its January.
+  function dateToMonths(cardDate) {
+    const parts = String(cardDate).split(' ');
+    const month = parts.length > 1 ? MONTHS.indexOf(parts[0]) : 0;
+    return Number(parts[parts.length - 1]) * 12 + month;
+  }
+
   function evaluateStat(card, statKey) {
     switch (statKey) {
       case 'fame': {
@@ -231,36 +240,28 @@
         return { display: String(card.power), score: card.power, barPct: card.power * 10, why: card.whyPower };
       case 'hypo':
         return { display: String(card.hypo), score: card.hypo, barPct: card.hypo * 10, why: card.whyHypo };
-      case 'year': {
-        // Earlier year wins! (1863 -> 2026)
-        const yr = Number(card.year);
-        const pct = Math.max(12, Math.min(100, Math.round(((2030 - yr) / (2030 - 1860)) * 100)));
+      case 'date': {
+        // Earlier date wins, month included (JUN 1863 beats 1951 beats NOV 2026)
+        const months = dateToMonths(card.cardDate);
+        const pct = Math.max(12, Math.min(100, Math.round(((2030 - months / 12) / (2030 - 1860)) * 100)));
         return {
-          display: String(yr),
-          score: -yr,
+          display: card.cardDate,
+          score: -months,
           barPct: pct,
-          why: `Warned in ${yr} (${card.short}). Earlier year wins!`
+          why: `Warned in ${card.cardDate} (${card.short}). Earlier date wins!`
         };
       }
       case 'pdoom': {
-        const raw = String(card.pdoom || '?').trim();
-        if (!raw || raw === '?') {
-          return { display: '?', score: -1, barPct: 4, why: `${card.pdoomNote || 'No public number.'} (“?” loses to any number.)` };
+        const val = card.pdoomValue;
+        if (typeof val !== 'number') {
+          return { display: '?', score: -1, barPct: 4, why: `${card.pdoomNote} (“?” loses to any number.)` };
         }
-        let val = 0;
-        if (raw.startsWith('>')) {
-          val = parseFloat(raw.slice(1)) + 0.5;
-        } else if (raw.includes('–') || raw.includes('-')) {
-          const parts = raw.replace('%', '').split(/[–-]/).map((n) => parseFloat(n));
-          val = (parts[0] + parts[1]) / 2;
-        } else {
-          val = parseFloat(raw);
-        }
+        const legend = card.pdoomOwn === false ? ' “≈” = estimated from public statements and actual actions.' : '';
         return {
-          display: raw,
+          display: card.pdoom,
           score: val,
-          barPct: Math.max(12, Math.min(100, Math.round(val))),
-          why: `Public estimate: ${raw} (${card.pdoomNote}).`
+          barPct: Math.max(12, Math.min(100, val)),
+          why: card.pdoomNote + legend
         };
       }
       default:
@@ -838,7 +839,7 @@
       this.updateClockHands(85);
 
       try {
-        const res = await fetch('./assets/967882dc38cac91b71d33c0e1ce6eac5.json');
+        const res = await fetch('./assets/cards/cards-r22.json');
         const json = await res.json();
         this.cardsData = json.cards || [];
         this.groupsData = json.groups || [];
@@ -2321,7 +2322,7 @@
             <div class="deck-thickness" style="opacity:${stackOpacity};--stack-x:${offset}px;--stack-y:${offset}px"></div>
             <div class="card-flipper is-facedown ${isCaller ? 'opponent-thinking' : ''}" data-opp-flipper="${opp.id}">
               <div class="card-face card-front">
-                <img data-opp-img="${opp.id}" src="./assets/fc5127362afc742043bdeb51c9c4a3e6.webp" alt="Opponent card">
+                <img data-opp-img="${opp.id}" src="./assets/cards/A1.webp" alt="Opponent card">
                 <div class="oncard-stats-layer" data-opp-oncard="${opp.id}"></div>
                 <div data-opp-stamp="${opp.id}"></div>
               </div>
@@ -2954,12 +2955,12 @@
       const esc = (s) => this.escapeHtml(s);
       const rows = STATS.map((s, idx) => {
         const ev = evaluateStat(card, s.key);
-        const y = 847 + idx * 32;
-        const band = idx % 2 === 1 ? `<rect x="38" y="${y}" width="644" height="32" fill="#181816"/>` : '';
+        const y = 818 + idx * 36;
+        const band = idx % 2 === 1 ? `<rect x="38" y="${y}" width="644" height="36" fill="#181816"/>` : '';
         return `
           ${band}
-          <text x="54" y="${y + 22}" fill="#DAD6CD" font-family="monospace" font-size="20" letter-spacing="1.5">${esc(s.label.toUpperCase())}</text>
-          <text x="666" y="${y + 22}" fill="#EDEAE3" font-family="monospace" font-size="22" font-weight="700" text-anchor="end">${esc(ev.display)}</text>
+          <text x="54" y="${y + 25}" fill="#DAD6CD" font-family="monospace" font-size="20" letter-spacing="1.5">${esc(s.label.toUpperCase())}</text>
+          <text x="666" y="${y + 25}" fill="#EDEAE3" font-family="monospace" font-size="22" font-weight="700" text-anchor="end">${esc(ev.display)}</text>
         `;
       }).join('');
 
@@ -2976,7 +2977,7 @@
         <text x="56" y="566" fill="#EDEAE3" font-family="Georgia,serif" font-size="40" font-weight="700">${esc(card.name)}</text>
         <text x="56" y="624" fill="${acc}" font-family="Georgia,serif" font-style="italic" font-size="25">“${esc(quoteShort)}”</text>
         <text x="56" y="676" fill="#8C887F" font-family="monospace" font-size="18" letter-spacing="2">${esc(String(card.short || card.year).toUpperCase())}</text>
-        <line x1="42" y1="840" x2="678" y2="840" stroke="${acc}" stroke-width="2.5"/>
+        <line x1="42" y1="812" x2="678" y2="812" stroke="${acc}" stroke-width="2.5"/>
         ${rows}
         <line x1="42" y1="1076" x2="678" y2="1076" stroke="${acc}" stroke-width="2.5"/>
       </svg>`;
