@@ -138,8 +138,6 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
   .gift{flex-basis:100%!important;padding:54px 20px 26px!important;border-radius:16px!important}
   .gift h3{font-size:36px!important}
   .gift ol{font-size:15.5px!important;gap:10px!important}
-  .h-gift-price{font-size:42px!important}
-  .h-gift-sub{text-align:left!important}
   .h-gift-ctas{flex-direction:column!important;gap:10px!important;margin-top:22px!important}
   .h-gift-ctas a,.h-gift-ctas button{width:100%;justify-content:center;box-sizing:border-box;text-align:center;min-height:48px!important}
   .h-notify-row input,.h-notify-row button{flex-basis:100%!important;width:100%}
@@ -274,7 +272,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="h-cta-wrap" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; align-items: stretch">
 <button type="button" onClick="{{ openDownload }}" class="btn h-pdf-btn" style="display: inline-flex; align-items: center; gap: 10px; padding: 0 26px; background: #E9C46A; color: #0F2B22; border: 0; border-radius: 999px; min-height: 56px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download free PDF</button>
 <a href="#notify" onClick="{{ trackOrder }}" class="btn h-order-btn" style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 24px; border: 1.5px solid #E9C46A; border-radius: 999px; text-decoration: none; min-height: 56px; box-sizing: border-box; color: #F6EFE2">
-<span style="font-size: 16px; font-weight: 700">Printed deck <span style="color: #E9C46A">$7.99</span></span>
+<span style="font-size: 16px; font-weight: 700">Printed deck</span>
 <span style="font-size: 12px; color: #B9C6BF">coming soon · get notified</span>
 </a>
 </div>
@@ -312,10 +310,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <div class="swing orn-tag" style="position: absolute; left: -.8%; top: 4.1%; width: 22%; animation-duration: 4.6s; animation-delay: -1s; z-index: 3">
 <div style="transform-origin: 50% 0; transform: rotate(calc(var(--mx, 0) * -5deg)); transition: transform .8s ease-out">
 <span class="orn-string" style="display: block; margin: 0 auto; width: 1.5px; height: 0; padding-top: 44%; background: #E9C46A"></span>
-<a href="#get" onClick="{{ openDownload }}" aria-label="Free print-and-play PDF. Printed deck, 7.99 dollars, coming soon." style="position: relative; display: block; container-type: inline-size; background: #F6EFE2; color: #0F2B22; text-decoration: none; clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); padding: 22% 9% 12%; text-align: center">
+<a href="#get" onClick="{{ openDownload }}" aria-label="Free print-and-play PDF. Printed deck coming soon." style="position: relative; display: block; container-type: inline-size; background: #F6EFE2; color: #0F2B22; text-decoration: none; clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); padding: 22% 9% 12%; text-align: center">
 <span aria-hidden="true" style="position: absolute; left: calc(50% - 5%); top: 6%; width: 10%; aspect-ratio: 1; border-radius: 50%; background: #0F2B22"></span>
 <span class="serif" style="display: block; font-size: 27cqw; line-height: .9; letter-spacing: .01em; color: #B8322B">FREE<br>PRINT</span>
-<span style="display: block; margin-top: 7cqw; padding-top: 6cqw; border-top: 1px dashed rgba(15,43,34,.28); font-size: 8.8cqw; font-weight: 700; line-height: 1.25; color: #0F2B22">$7.99<br>printed deck</span>
+<span style="display: block; margin-top: 7cqw; padding-top: 6cqw; border-top: 1px dashed rgba(15,43,34,.28); font-size: 8.8cqw; font-weight: 700; line-height: 1.25; color: #0F2B22">Printed deck</span>
 <span class="mono" style="display: block; margin-top: 3.5cqw; font-size: 7.2cqw; line-height: 1.3; letter-spacing: .09em; color: #3E5A4F">COMING SOON</span>
 </a>
 </div>
@@ -411,9 +409,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 <svg width="84" height="48" viewBox="0 0 84 48" aria-hidden="true" style="position: absolute; left: calc(50% - 42px); top: -18px"><path d="M42 30 C30 4 6 6 10 22 C13 34 34 32 42 30 Z" style="fill: #1E5A47; stroke: #E9C46A; stroke-width: 2"></path><path d="M42 30 C54 4 78 6 74 22 C71 34 50 32 42 30 Z" style="fill: #1E5A47; stroke: #E9C46A; stroke-width: 2"></path><circle cx="42" cy="30" r="7" style="fill: #E9C46A"></circle></svg>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
 <h3 class="serif" style="margin: 0; font-size: 46px; line-height: 1">Printed deck</h3>
-<span class="serif h-gift-price" style="font-size: 52px; line-height: 1; color: #B8322B">$7.99</span>
 </div>
-<p class="mono h-gift-sub" style="margin: 6px 0 0; font-size: 12.5px; color: #B8322B; text-align: right">plus shipping &amp; sales tax</p>
 <span class="mono h-soon" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 12px; border: 1.5px solid #B8322B; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #B8322B; rotate: -2deg"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #B8322B"></span>COMING SOON</span>
 <div class="h-notify" style="margin-top: 26px; padding-top: 22px; border-top: 1px dashed #C9BFA9">
 <sc-if value="{{ nNotSent }}" hint-placeholder-val="{{ true }}">
