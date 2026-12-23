@@ -66,7 +66,8 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .h-mob-menu a:hover,.h-mob-menu a:active{background:rgba(233,196,106,.12);color:#E9C46A}
 @media (max-width:768px){
   /* Soften falling paperclips on small screens so text stays crisp */
-  .snow-layer{opacity:.42}
+  .snow-layer{opacity:.36}
+  .snow-layer .fall:nth-of-type(5n){display:none}
   /* Header: single compact top bar with scroll-revealed brand, compact CTAs, and top-right burger */
   .h-header{padding:11px 12px!important;gap:6px!important}
   .h-header-bar.is-scrolled .h-header{padding:9px 12px!important}
@@ -914,7 +915,7 @@ class Component extends DCLogic {
     const layer = (n, w, dmin, dmax, op) => Array.from({ length: n }, () => ({
       style: 'left: ' + (rnd() * 98).toFixed(1) + '%; width: ' + (w * (0.8 + rnd() * 0.4)).toFixed(1) + 'px; animation-duration: ' + (dmin + rnd() * (dmax - dmin)).toFixed(1) + 's; animation-delay: -' + (rnd() * dmax).toFixed(1) + 's; opacity: ' + op,
     }))
-    this._snow = { far: layer(14, 8, 24, 34, 0.3), mid: layer(10, 12, 15, 22, 0.5), near: layer(6, 17, 10, 14, 0.75) }
+    this._snow = { far: layer(14, 8, 28, 39, 0.3), mid: layer(10, 12, 17.5, 25, 0.5), near: layer(6, 17, 11.5, 16, 0.75) }
     return this._snow
   }
 
